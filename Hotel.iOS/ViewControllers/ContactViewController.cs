@@ -5,8 +5,8 @@ using Framework.Helpers;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Services;
 using Microsoft.AppCenter.Analytics;
+using Microsoft.Maui.ApplicationModel;
 using UIKit;
-using Xamarin.Essentials;
 
 namespace Hotel.iOS
 {

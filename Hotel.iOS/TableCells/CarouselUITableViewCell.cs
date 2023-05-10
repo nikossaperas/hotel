@@ -6,7 +6,7 @@ using CoreGraphics;
 using UIKit;
 using Hotel.iOS.Helpers;
 using ObjCRuntime;
-using FFImageLoading;
+//using FFImageLoading;
 using System.Reactive.Linq;
 using Framework.Models;
 
@@ -127,6 +127,10 @@ namespace Hotel.iOS
                 //    .LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle).Retry(Framework.Common.Constants.ImageRetryAttempts)
                 //    .FadeAnimation(true)
                 //    .Into(this.ImageView);
+                ImageCaching.Nuke.ImagePipeline.Shared.LoadImageWithUrl(NSUrl.FromString(UIHelpers.GetHouseImageUrl(this.ImageName)), (image, somestring) =>
+                {
+                	this.ImageView.Image = image;
+                });
             }
 
             public override bool CanPerform(Selector action, NSObject withSender)

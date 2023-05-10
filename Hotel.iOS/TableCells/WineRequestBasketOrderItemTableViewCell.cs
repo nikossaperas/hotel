@@ -1,31 +1,31 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
-using FFImageLoading;
+//using FFImageLoading;
 using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Services;
+using Microsoft.Maui.ApplicationModel;
 using UIKit;
-using Xamarin.Essentials;
 using static Hotel.iOS.Helpers.NativeDisposer;
 
 namespace Hotel.iOS
 {
-	public partial class WineRequestBasketOrderItemTableViewCell : AbstractTableViewCell, ISpecialDisposable
-	{
+    public partial class WineRequestBasketOrderItemTableViewCell : AbstractTableViewCell, ISpecialDisposable
+    {
         private string OrderItemId { get; set; }
-        public WineRequestBasketOrderItemTableViewCell (IntPtr handle) : base (handle)
-		{
+        public WineRequestBasketOrderItemTableViewCell(IntPtr handle) : base(handle)
+        {
 
-		}
+        }
 
-		public override void BindSubscriptions()
-		{
+        public override void BindSubscriptions()
+        {
             this.OrderItemRemoveButton.TouchUpInside += OrderItemRemoveButton_TouchUpInside;
-			base.BindSubscriptions();
-		}
+            base.BindSubscriptions();
+        }
 
         private void OrderItemRemoveButton_TouchUpInside(object sender, EventArgs e)
         {
@@ -33,7 +33,7 @@ namespace Hotel.iOS
             var basketItem = ServicesProvider.MealRequestBasket.GetBasketItems().ElementAtOrDefault((int)basketItemIndex);
             if (basketItem != null)
             {
-                ServicesProvider.WineRequestBasket.RemoveItemFromBasket(basketItem.Id);                 
+                ServicesProvider.WineRequestBasket.RemoveItemFromBasket(basketItem.Id);
             }
         }
 
@@ -48,15 +48,15 @@ namespace Hotel.iOS
 
             this.OrderItemRemoveButton.Tag = ServicesProvider.WineRequestBasket.GetBasketItems().FindIndex(i => i.Id == barBasketProduct.Id);
 
-            if(barBasketProduct.IsAvailable)
+            if (barBasketProduct.IsAvailable)
                 this.OrderItemTitleLabel.TextColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(190f, 204f, 219f));
             else
                 this.OrderItemTitleLabel.TextColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27f, 49f, 71f));
 
-            SetImage(barBasketProduct.Image, barBasketProduct.Id,barBasketProduct.IsAvailable);
+            SetImage(barBasketProduct.Image, barBasketProduct.Id, barBasketProduct.IsAvailable);
         }
 
-        private void SetImage(string image, string id,bool isAvailable)
+        private void SetImage(string image, string id, bool isAvailable)
         {
             //Use the same dimensions as in the item details activity - on the imageView the ScaleType is Aspectfit.
             var imagePixelsWidth = (int)(UIHelpers.GetPixelsFromPoints((int)UIHelpers.GetScreenWidth()) * 0.4);
@@ -67,30 +67,46 @@ namespace Hotel.iOS
             else
                 this.OrderItemImageView.Image = null;
 
-            Task.Run(async () =>
-            {
-                UIImage uiImage = null; //await ImageService.Instance
-                         //.LoadUrl(Urls.GetBarProductImageUrl(image, imagePixelsWidth, imagePixelsHeight))
-                         //.DownSample(imagePixelsWidth, imagePixelsHeight)
-                         //.Retry(Constants.ImageRetryAttempts)
-                         //.AsUIImageAsync();
 
-                if (uiImage.CGImage != null)
-                    ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.BarProduct.ToString(), $"{image}_{imagePixelsWidth}_{imagePixelsHeight}");
+            //await ImageService.Instance
+            //.LoadUrl(Urls.GetBarProductImageUrl(image, imagePixelsWidth, imagePixelsHeight))
+            //.DownSample(imagePixelsWidth, imagePixelsHeight)
+            //.Retry(Constants.ImageRetryAttempts)
+            //.AsUIImageAsync();
+
+            ImageCaching.Nuke.ImagePipeline.Shared.LoadImageWithUrl(NSUrl.FromString(Urls.GetBarProductImageUrl(image, imagePixelsWidth, imagePixelsHeight)), (image, somestring) =>
+            {
+                if (image != null)
+                    Task.Run(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.BarProduct.ToString(), $"{image}_{imagePixelsWidth}_{imagePixelsHeight}"); });
 
                 if (!isAvailable)
-                    uiImage = uiImage.Grayscale();
-
-                if (this.OrderItemId != id)
-                    return;
-
-                MainThread.BeginInvokeOnMainThread(() =>
                 {
+                    Task.Run(() =>
+                    {
+                        image = image.Grayscale();
+
+                        MainThread.BeginInvokeOnMainThread(() =>
+                        {
+                            if (this.OrderItemId != id)
+                                return;
+
+                            if (this.OrderItemImageView.IsDisposedOrNull())
+                                return;
+
+                            this.OrderItemImageView.Image = image;
+                        });
+                    });
+                }
+                else
+                {
+                    if (this.OrderItemId != id)
+                        return;
+
                     if (this.OrderItemImageView.IsDisposedOrNull())
                         return;
 
-                    this.OrderItemImageView.Image = uiImage;
-                });
+                    this.OrderItemImageView.Image = image;
+                }
             });
         }
 

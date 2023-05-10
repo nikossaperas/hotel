@@ -1,16 +1,17 @@
 ﻿using CoreGraphics;
-using FFImageLoading;
+//using FFImageLoading;
 using Framework.Common;
 using Hotel.iOS.Helpers;
 using System;
 using UIKit;
 using Framework.Models;
 using Framework.Helpers;
-using Xamarin.Essentials;
 using System.Threading.Tasks;
 using Microsoft.AppCenter.Crashes;
 using IdGen;
 using Hotel.iOS.Services;
+using Microsoft.Maui.ApplicationModel.DataTransfer;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.iOS
 {
@@ -120,11 +121,11 @@ namespace Hotel.iOS
                         if (this.InfoItemUILoadingImageView == null)
                             return;
 
-                       // ImageService.Instance
-                       //.LoadUrl(Urls.GetGifImageUrl("ImageLoading", default(int), height))
-                       //.CacheKey($"ImageLoading_{default(int)}_{height}")
-                       //.DownSample(default(int), height)
-                       //.Retry(Constants.ImageRetryAttempts).Into(this.InfoItemUILoadingImageView);
+                        // ImageService.Instance
+                        //.LoadUrl(Urls.GetGifImageUrl("ImageLoading", default(int), height))
+                        //.CacheKey($"ImageLoading_{default(int)}_{height}")
+                        //.DownSample(default(int), height)
+                        //.Retry(Constants.ImageRetryAttempts).Into(this.InfoItemUILoadingImageView);
 
                     });
                 }
@@ -137,50 +138,41 @@ namespace Hotel.iOS
 
         private void SetImage(string imageName, int id)
         {
-            Task.Run(async () =>
+            try
             {
-                try
+                int infoItemId = id;
+
+                // FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
+                //.LoadUrl(Urls.GetInfoItemImageUrl(imageName))
+                //.DownSample(0, (int)CellHeightinPixels)
+                //.Retry(Constants.ImageRetryAttempts)
+                //.Success(() => {
+                //    Task.Run(() => {
+                //        ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Info.ToString(), this.InfoItem.ImageName);
+                //    });
+                //});
+
+                ImageCaching.Nuke.ImagePipeline.Shared.LoadImageWithUrl(NSUrl.FromString(Urls.GetInfoItemImageUrl(imageName)), (image, somestring) =>
                 {
-                    int infoItemId = id;
-
-                    FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
-                   .LoadUrl(Urls.GetInfoItemImageUrl(imageName))
-                   .DownSample(0, (int)CellHeightinPixels)
-                   .Retry(Constants.ImageRetryAttempts)
-                   .Success(() => {
-                       Task.Run(() => {
-                           ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Info.ToString(), this.InfoItem.ImageName);
-                       });
-                   });
-
-                    UIImage uiImage = null; //await getImageTask.AsUIImageAsync();
+                    if (image != null)
+                        Task.Run(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Info.ToString(), this.InfoItem.ImageName); });
 
                     if (this.InfoItem == null || this.InfoItem.Id != infoItemId)
                         return;
 
-                    await MainThread.InvokeOnMainThreadAsync(() =>
-                    {
-                        if (this.InfoItemUIImageView == null)
-                            return;
+                    if (this.InfoItemUIImageView == null)
+                        return;
 
-                        this.InfoItemUIImageView.Image = uiImage;
+                    this.InfoItemUIImageView.Image = image;
+                    this.InfoItemUIImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
 
-                    });
+                });
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
 
-                    //await MainThread.InvokeOnMainThreadAsync(() =>
-                    //{
-                    //    if (this.InfoItemUILoadingImageView == null)
-                    //        return;
-
-                    //    this.InfoItemUILoadingImageView.Image = null;
-
-                    //});
-                }
-                catch (Exception ex)
-                {
-                    Crashes.TrackError(ex);
-                }
-            });
         }
 
         public override void DisposeSubscriptions()

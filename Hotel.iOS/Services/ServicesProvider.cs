@@ -1,4 +1,5 @@
 ﻿using Hotel.iOS.Interfaces;
+using Hotel.iOS.Interfaces.Notifications;
 
 namespace Hotel.iOS.Services
 {
@@ -16,5 +17,8 @@ namespace Hotel.iOS.Services
         public static IAccount Account => DependencyFactory.Resolve<IAccount>();
         public static ICache Cache => DependencyFactory.Resolve<ICache>();
         public static IECheckInService ECheckInService => DependencyFactory.Resolve<IECheckInService>();
+        public static IDeviceInstallationService DeviceInstallationService => DependencyFactory.Resolve<IDeviceInstallationService>();
+        public static INotificationRegistrationService NotificationRegistrationService => DependencyFactory.Resolve<INotificationRegistrationService>();
+        public static INotificationService NotificationHubService => DependencyFactory.Resolve<INotificationService>();
     }
 }

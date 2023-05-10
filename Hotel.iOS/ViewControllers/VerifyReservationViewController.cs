@@ -7,7 +7,6 @@ using Hotel.iOS.Helpers;
 using Microsoft.AppCenter;
 using Microsoft.AppCenter.Crashes;
 using UIKit;
-using Xamarin.Essentials;
 using ZXing.Mobile;
 using CoreGraphics;
 using Hotel.iOS.Interfaces;
@@ -17,7 +16,9 @@ using System.Collections.Generic;
 using Framework.Common;
 using CoreFoundation;
 using System.Text.RegularExpressions;
-//using TTGSnackBar;
+using TTGSnackBar;
+using Microsoft.Maui.Storage;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.iOS
 {
@@ -131,13 +132,13 @@ namespace Hotel.iOS
                 await SecureStorage.SetAsync("QRCodeHelpTextShown", Boolean.TrueString);
                 MainThread.BeginInvokeOnMainThread(() =>
                 {
-                    //TTGSnackbar messageSnackBar = new TTGSnackbar("Tap the QR code icon to scan!")
-                    //{
-                    //    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
-                    //    BottomMargin = UIHelpers.GetSnackBarBottomMargin(),
-                    //    MessageTextAlign = UITextAlignment.Center
-                    //};
-                    //messageSnackBar.Show();
+                    TTGSnackbar messageSnackBar = new TTGSnackbar("Tap the QR code icon to scan!")
+                    {
+                        Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+                        BottomMargin = UIHelpers.GetSnackBarBottomMargin(),
+                        MessageTextAlign = UITextAlignment.Center
+                    };
+                    messageSnackBar.Show();
                 });
             }
         }

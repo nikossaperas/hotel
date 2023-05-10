@@ -5,6 +5,7 @@ using System.Reactive.Subjects;
 using System.Threading;
 using Framework.Common;
 using Hotel.iOS.Interfaces;
+using Microsoft.Maui.ApplicationModel;
 using UIKit;
 
 namespace Hotel.iOS.Helpers
@@ -56,7 +57,7 @@ namespace Hotel.iOS.Helpers
             {
                 if(ex is TimeoutException)
                 {
-                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() => {
+                    MainThread.BeginInvokeOnMainThread(() => {
                         if (!this.GenericAlertController?.IsBeingDismissed ?? false)
                             this.GenericAlertController?.DismissViewController(animated: true, completionHandler: null);
 

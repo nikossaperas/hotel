@@ -1,6 +1,6 @@
 ﻿using Hotel.iOS.Models;
 using System;
-using FFImageLoading;
+//using FFImageLoading;
 using Hotel.iOS.Helpers;
 using System.Threading.Tasks;
 using System.Threading;
@@ -12,6 +12,7 @@ using Framework.Common;
 using Framework.Helpers;
 using Hotel.iOS.Services;
 using Microsoft.AppCenter.Analytics;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.iOS
 {
@@ -104,7 +105,7 @@ namespace Hotel.iOS
                         this.Events = Newtonsoft.Json.JsonConvert.DeserializeObject<List<Notification>>(eventsJsonString);
                         this.Event = this.Events.FirstOrDefault(e => e.Id.ToString() == this.EventId);
 
-                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                        MainThread.BeginInvokeOnMainThread(() =>
                         {
                             if (!UIHelpers.IsViewControllerVisible(this))
                                 return;
@@ -123,7 +124,7 @@ namespace Hotel.iOS
                     {
                         Crashes.TrackError(ex);
 
-                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                        MainThread.BeginInvokeOnMainThread(() =>
                         {
                             if (!UIHelpers.IsViewControllerVisible(this))
                                 return;
@@ -151,6 +152,11 @@ namespace Hotel.iOS
             //    .Retry(Constants.ImageRetryAttempts)
             //    .FadeAnimation(true)
             //    .Into(this.EventUIImageView);
+
+            ImageCaching.Nuke.ImagePipeline.Shared.LoadImageWithUrl(NSUrl.FromString(Urls.GetEventsImageUrl(Event.ImageName)), (image, somestring) =>
+            {
+                this.EventUIImageView.Image = image;
+            });
         }
 
         public override void Activated()

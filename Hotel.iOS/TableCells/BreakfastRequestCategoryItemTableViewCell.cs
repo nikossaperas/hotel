@@ -1,14 +1,14 @@
 using System;
 using System.Threading.Tasks;
 using CoreGraphics;
-using FFImageLoading;
+//using FFImageLoading;
 using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
 using Hotel.iOS.Helpers;
 using Microsoft.AppCenter.Crashes;
+using Microsoft.Maui.ApplicationModel;
 using UIKit;
-using Xamarin.Essentials;
 using static Hotel.iOS.Helpers.NativeDisposer;
 
 namespace Hotel.iOS
@@ -58,10 +58,10 @@ namespace Hotel.iOS
             {
                 try
                 {
-                    FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
-                     .LoadUrl(Urls.GetBreakfastImageUrl(categoryFilename, 0, heightPixelsSize))
-                     .DownSample(0, heightPixelsSize)
-                     .Retry(Constants.ImageRetryAttempts);
+                    //FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
+                    // .LoadUrl(Urls.GetBreakfastImageUrl(categoryFilename, 0, heightPixelsSize))
+                    // .DownSample(0, heightPixelsSize)
+                    // .Retry(Constants.ImageRetryAttempts);
 
                     UIImage uiImageOne = null; //await getImageTask.AsUIImageAsync();
 

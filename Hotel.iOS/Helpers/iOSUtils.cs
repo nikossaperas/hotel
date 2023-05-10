@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 using Foundation;
 using Framework.Common;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
+using Microsoft.Maui.Devices.Sensors;
 
 namespace Hotel.iOS.Helpers
 {
@@ -349,6 +349,21 @@ namespace Hotel.iOS.Helpers
         {
             return new DateTimeOffset(GetCurrentLocalDateTime().Date.AddDays(1)).ToUnixTimeMilliseconds();
         }
+
+        public static string ToHexString(NSData data)
+        {
+            var bytes = data.ToArray();
+
+            if (bytes == null)
+                return null;
+
+            StringBuilder sb = new StringBuilder(bytes.Length * 2);
+
+            foreach (byte b in bytes)
+                sb.AppendFormat("{0:x2}", b);
+
+            return sb.ToString().ToUpperInvariant();
+        }
     }
 
     public static class PolylineDecoder
@@ -423,4 +438,5 @@ namespace Hotel.iOS.Helpers
             return date;
         }
     }
+
 }

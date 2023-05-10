@@ -17,10 +17,11 @@ using Hotel.iOS.Interfaces;
 using Hotel.iOS.Services;
 using Microsoft.AppCenter.Analytics;
 using Microsoft.AppCenter.Crashes;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Storage;
 using Newtonsoft.Json;
-//using TTGSnackBar;
+using TTGSnackBar;
 using UIKit;
-using Xamarin.Essentials;
 using static Hotel.iOS.Helpers.NativeDisposer;
 
 namespace Hotel.iOS
@@ -254,12 +255,12 @@ namespace Hotel.iOS
 					DisposeSubscriptions();
 					InitFlow();
 
-					//TTGSnackbar messageSnackBar = new TTGSnackbar(!string.IsNullOrEmpty(message) ? message : iOSConstants.WineRequestItemsNotAvailable)
-					//{
-					//	Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
-					//	BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-					//};
-					//messageSnackBar.Show();
+					TTGSnackbar messageSnackBar = new TTGSnackbar(!string.IsNullOrEmpty(message) ? message : iOSConstants.WineRequestItemsNotAvailable)
+					{
+						Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+						BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+					};
+					messageSnackBar.Show();
 				}
 			}
 			else
@@ -268,12 +269,12 @@ namespace Hotel.iOS
 
 				WineRequestButtonStopLoading();
 
-				//TTGSnackbar messageSnackBar = new TTGSnackbar(!string.IsNullOrEmpty(message) ? message : iOSConstants.GeneralErrorMessage)
-				//{
-				//	Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
-				//	BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-				//};
-				//messageSnackBar.Show();
+				TTGSnackbar messageSnackBar = new TTGSnackbar(!string.IsNullOrEmpty(message) ? message : iOSConstants.GeneralErrorMessage)
+				{
+					Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+					BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+				};
+				messageSnackBar.Show();
 			}
 		}
 
@@ -389,7 +390,7 @@ namespace Hotel.iOS
 					Task.Run(async () =>
 					{
 						var currentFirebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
-						Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+						MainThread.BeginInvokeOnMainThread(() =>
 						{
 							//goto PaymentMethodSelectionViewController
 							if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
@@ -450,7 +451,7 @@ namespace Hotel.iOS
 					var minutes = (TimeSpan.FromSeconds(this.WineRequestNoPartnerResponseEllapsedTime)).Minutes;
 					var keepwaiting = minutes < 3;
 
-					Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+					MainThread.BeginInvokeOnMainThread(() =>
 					{
 						var minutesString = string.Empty;
 
@@ -533,7 +534,7 @@ namespace Hotel.iOS
 			.Timeout(TimeSpan.FromSeconds(15))
 			.Catch(myExceptionHandler);
 
-			Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+			MainThread.BeginInvokeOnMainThread(() =>
 			{
 				this.WineRequestSubscription = this.WineRequestObservable.SubscribeOn(TaskPoolScheduler.Default).ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (response) =>

@@ -4,9 +4,9 @@ using System.Reactive.Linq;
 using Hotel.iOS.Helpers;
 using MapKit;
 using UIKit;
-using Xamarin.Essentials;
 using CoreLocation;
 using Framework.Common;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.iOS
 {

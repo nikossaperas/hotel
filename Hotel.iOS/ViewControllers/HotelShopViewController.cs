@@ -11,10 +11,10 @@ using Hotel.iOS.Helpers;
 using Hotel.iOS.Interfaces;
 using Hotel.iOS.Services;
 using Microsoft.AppCenter.Crashes;
+using Microsoft.Maui.ApplicationModel;
 using Newtonsoft.Json;
-//using TTGSnackBar;
+using TTGSnackBar;
 using UIKit;
-using Xamarin.Essentials;
 
 namespace Hotel.iOS
 {
@@ -212,12 +212,12 @@ namespace Hotel.iOS
 				MainThread.BeginInvokeOnMainThread(() =>
 				{
 					//Show Snackbar!
-					//TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
-					//{
-					//	Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
-					//	BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-					//};
-					//messageSnackBar.Show();
+					TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
+					{
+						Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+						BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+					};
+					messageSnackBar.Show();
 				});
 				return;
 			}
@@ -344,12 +344,12 @@ namespace Hotel.iOS
 			var categoryProductsJson = ServicesProvider.Cache.Get(Enums.CacheItem.HotelShopProducts.ToString());
 			if (string.IsNullOrEmpty(categoryProductsJson) || this.SelectedCategoryIndex == null)
 			{
-				//TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
-				//{
-				//	Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
-				//	BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-				//};
-				//messageSnackBar.Show();
+				TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
+				{
+					Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+					BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+				};
+				messageSnackBar.Show();
 				return;
 			}
 

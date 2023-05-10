@@ -15,14 +15,15 @@ using Hotel.iOS.Listeners;
 using Microsoft.AppCenter.Analytics;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
-//using TTGSnackBar;
+using TTGSnackBar;
 using UIKit;
-using Xamarin.Essentials;
 using Hotel.iOS.Factories;
 using Firebase.Database;
 using System.Reactive.Subjects;
 using Hotel.iOS.Services;
 using System.Net;
+using Microsoft.Maui.Storage;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.iOS
 {
@@ -161,12 +162,12 @@ namespace Hotel.iOS
             else
             {
                 //Show Snackbar!
-                //TTGSnackbar messageSnackBar = new TTGSnackbar(!string.IsNullOrEmpty(message) ? message : iOSConstants.GeneralErrorMessage)
-                //{
-                //    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
-                //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                //};
-                //messageSnackBar.Show();
+                TTGSnackbar messageSnackBar = new TTGSnackbar(!string.IsNullOrEmpty(message) ? message : iOSConstants.GeneralErrorMessage)
+                {
+                    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+                    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                };
+                messageSnackBar.Show();
             }
         }
 
@@ -216,12 +217,12 @@ namespace Hotel.iOS
 
                             BreakfastRequestButtonStopLoading();
 
-                            //TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.BreakfastItemsUnavailable)
-                            //{
-                            //    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
-                            //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                            //};
-                            //messageSnackBar.Show();
+                            TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.BreakfastItemsUnavailable)
+                            {
+                                Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+                                BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                            };
+                            messageSnackBar.Show();
 
                         });
 
@@ -309,12 +310,12 @@ namespace Hotel.iOS
                 this.BreakfastRequestNoPartnerResponseEllapsedTime = default(int);
                 this.SubmitButtonRequlator?.Reset(nameof(SubmitBreakfastRequestButton_TouchUpInside));
 
-                //TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
-                //{
-                //    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
-                //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                //};
-                //messageSnackBar.Show();
+                TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
+                {
+                    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+                    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                };
+                messageSnackBar.Show();
             }
             else
             {
@@ -346,7 +347,7 @@ namespace Hotel.iOS
                         }
                         else
                         {
-                            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                            MainThread.BeginInvokeOnMainThread(() =>
                             {
                                 BreakfastRequestButtonStopLoading();
                             });
@@ -364,12 +365,12 @@ namespace Hotel.iOS
 
                         InitFlow();
 
-                        //TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.BreakfastSubmitReviewBasket)
-                        //{
-                        //    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
-                        //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                        //};
-                        //messageSnackBar.Show();
+                        TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.BreakfastSubmitReviewBasket)
+                        {
+                            Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+                            BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                        };
+                        messageSnackBar.Show();
                     }
                 }
             }
@@ -414,7 +415,7 @@ namespace Hotel.iOS
                     var minutes = (TimeSpan.FromSeconds(this.BreakfastRequestNoPartnerResponseEllapsedTime)).Minutes;
                     var keepwaiting = minutes < 3;
 
-                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                    MainThread.BeginInvokeOnMainThread(() =>
                     {
                         var minutesString = string.Empty;
 
@@ -496,7 +497,7 @@ namespace Hotel.iOS
             .Timeout(TimeSpan.FromSeconds(15))
             .Catch(myExceptionHandler);
 
-            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+            MainThread.BeginInvokeOnMainThread(() =>
             {
                 this.ServiceRequestSubscription = this.ServiceRequestObservable.SubscribeOn(TaskPoolScheduler.Default).ObserveOn(SynchronizationContext.Current)
                 .Subscribe(onNext: (response) =>
@@ -605,34 +606,34 @@ namespace Hotel.iOS
                             if (this.BreakfastRequest != null)
                                 this.BreakfastRequest.Status = Enums.BasicServiceRequestsStatus.Keep;
 
-                            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                            MainThread.BeginInvokeOnMainThread(() =>
                             {
                                 if (!UIHelpers.IsViewControllerVisible(this))
                                     return;
 
                                 BreakfastRequestButtonStopLoading();
 
-                                //TTGSnackbar messageSnackbar = new TTGSnackbar($"{Constants.HotelName} will notify you about your request.")
-                                //{
-                                //    Duration = TimeSpan.FromDays(365),
-                                //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                                //};
-                                //messageSnackbar.ActionText = "OK";
-                                //messageSnackbar.ActionTextColor = UIColor.White;
-                                //messageSnackbar.ActionBlock = (snackBar) =>
-                                //{
-                                //    ServicesProvider.BreakfastRequestBasket.CompleteBreakfastRequest();
-                                //    snackBar.Dismiss();
-                                //    InitFlow();
-                                //};
-                                //messageSnackbar.Show();
+                                TTGSnackbar messageSnackbar = new TTGSnackbar($"{Constants.HotelName} will notify you about your request.")
+                                {
+                                    Duration = TimeSpan.FromDays(365),
+                                    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                                };
+                                messageSnackbar.ActionText = "OK";
+                                messageSnackbar.ActionTextColor = UIColor.White;
+                                messageSnackbar.ActionBlock = (snackBar) =>
+                                {
+                                    ServicesProvider.BreakfastRequestBasket.CompleteBreakfastRequest();
+                                    snackBar.Dismiss();
+                                    InitFlow();
+                                };
+                                messageSnackbar.Show();
                             });
                         }
                         else
                         {
                             this.SubmitButtonRequlator?.Reset(nameof(SubmitBreakfastRequestButton_TouchUpInside));
 
-                            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                            MainThread.BeginInvokeOnMainThread(() =>
                             {
                                 BreakfastRequestButtonStopLoading();
                             });

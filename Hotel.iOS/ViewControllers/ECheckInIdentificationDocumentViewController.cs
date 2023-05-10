@@ -3,10 +3,12 @@ using Hotel.iOS.Helpers;
 using UIKit;
 using Foundation;
 using Hotel.iOS.Services;
-using Xamarin.Essentials;
 using System.Threading.Tasks;
 using Microsoft.AppCenter.Crashes;
 using System.IO;
+using Microsoft.Maui.Storage;
+using Microsoft.Maui.Media;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.iOS
 {

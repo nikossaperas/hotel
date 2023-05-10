@@ -1,10 +1,10 @@
 ﻿using System;
 using Microsoft.AppCenter.Crashes;
 using MonkeyCache.FileStore;
-using Xamarin.Essentials;
 using Hotel.iOS.Interfaces;
 using System.Collections.Generic;
 using System.Linq;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.iOS.Services
 {

@@ -13,10 +13,11 @@ using Hotel.iOS.Helpers;
 using Hotel.iOS.Interfaces;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
-//using TTGSnackBar;
+using TTGSnackBar;
 using UIKit;
 using Microsoft.AppCenter.Analytics;
 using Hotel.iOS.Services;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.iOS
 {
@@ -153,19 +154,19 @@ namespace Hotel.iOS
 
                     if (ServicesProvider.MealRequestBasket.GetMenuModel() != null)
                     {
-                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                        MainThread.BeginInvokeOnMainThread(() =>
                         {
                             if (!UIHelpers.IsViewControllerVisible(this))
                                 return;
 
                             if(mealMenuUpdated)
                             {
-                                //TTGSnackbar messageSnackBar = new TTGSnackbar("Meal Menu has just been updated!")
-                                //{
-                                //    Duration = TimeSpan.FromSeconds(4),
-                                //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                                //};
-                                //messageSnackBar.Show();
+                                TTGSnackbar messageSnackBar = new TTGSnackbar("Meal Menu has just been updated!")
+                                {
+                                    Duration = TimeSpan.FromSeconds(4),
+                                    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                                };
+                                messageSnackBar.Show();
                             }
                             else
                             {
@@ -179,7 +180,7 @@ namespace Hotel.iOS
                     }
                     else
                     {
-                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                        MainThread.BeginInvokeOnMainThread(() =>
                         {
                             if (!UIHelpers.IsViewControllerVisible(this))
                                 return;

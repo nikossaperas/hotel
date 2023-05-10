@@ -4,9 +4,9 @@ using System.Linq;
 using Firebase.Database;
 using Foundation;
 using Hotel.iOS.Helpers;
-using Xamarin.Essentials;
 using Framework.Common;
 using Framework.Models;
+using Microsoft.Maui.Devices.Sensors;
 
 namespace Hotel.iOS.Factories
 {

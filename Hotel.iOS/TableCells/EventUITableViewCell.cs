@@ -1,13 +1,14 @@
-﻿using FFImageLoading;
+﻿//using FFImageLoading;
 using Framework.Common;
 using Hotel.iOS.Models;
 using System;
 using UIKit;
 using Framework.Helpers;
 using System.Threading.Tasks;
-using Xamarin.Essentials;
 using Microsoft.AppCenter.Crashes;
 using Framework.Models;
+using Microsoft.Maui.ApplicationModel;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {
@@ -15,11 +16,11 @@ namespace Hotel.iOS
     {
         private string ItemId { get; set; }
 
-        public EventUITableViewCell (IntPtr handle) : base (handle)
+        public EventUITableViewCell(IntPtr handle) : base(handle)
         {
         }
 
-        public void UpdateContent(EventItem eventItem) 
+        public void UpdateContent(EventItem eventItem)
         {
             this.ItemId = eventItem.Id.ToString();
             this.EventTitleUILabel.Text = eventItem.Title;
@@ -29,33 +30,29 @@ namespace Hotel.iOS
 
         private void Setimage(string imageName, string id)
         {
-            Task.Run(async () => {
+            try
+            {
+                // FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
+                //.LoadUrl(Urls.GetEventsImageUrl(imageName))
+                //.Retry(Constants.ImageRetryAttempts);
+                //UIImage uiImage = null; //await getImageTask.AsUIImageAsync();
 
-                try
+                ImageCaching.Nuke.ImagePipeline.Shared.LoadImageWithUrl(NSUrl.FromString(Urls.GetEventsImageUrl(imageName)), (image, somestring) =>
                 {
-                    FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
-                   .LoadUrl(Urls.GetEventsImageUrl(imageName))
-                   .Retry(Constants.ImageRetryAttempts);
-
-                    UIImage uiImage = null; //await getImageTask.AsUIImageAsync();
-
                     if (this.ItemId != id)
                         return;
 
-                    MainThread.BeginInvokeOnMainThread(() =>
-                    {
-                        if (this.EventUIImageView == null)
-                            return;
+                    if (this.EventUIImageView == null)
+                        return;
 
-                        this.EventUIImageView.Image = uiImage;
-                        this.EventUIImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
-                    });
-                }
-                catch(Exception ex)
-                {
-                    Crashes.TrackError(ex);
-                }
-            });
+                    this.EventUIImageView.Image = image;
+                    this.EventUIImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
+                });
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
         }
     }
 }

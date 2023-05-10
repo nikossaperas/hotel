@@ -1,5 +1,5 @@
 ﻿using System;
-using Xamarin.Essentials;
+using Microsoft.Maui.Devices.Sensors;
 
 namespace Hotel.iOS.Models
 {

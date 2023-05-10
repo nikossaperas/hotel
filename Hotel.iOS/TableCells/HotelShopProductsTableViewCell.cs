@@ -1,26 +1,26 @@
 using System;
 using System.Threading.Tasks;
-using FFImageLoading;
+//using FFImageLoading;
 using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
 using Hotel.iOS.Helpers;
 using Microsoft.AppCenter.Crashes;
+using Microsoft.Maui.ApplicationModel;
 using UIKit;
-using Xamarin.Essentials;
 using static Hotel.iOS.Helpers.NativeDisposer;
 
 namespace Hotel.iOS
 {
-	public partial class HotelShopProductsTableViewCell : AbstractTableViewCell, ISpecialDisposable
-	{
+    public partial class HotelShopProductsTableViewCell : AbstractTableViewCell, ISpecialDisposable
+    {
         private string FirstItemId { get; set; }
         private string SecondItemId { get; set; }
 
-        public HotelShopProductsTableViewCell (IntPtr handle) : base (handle)
-		{
+        public HotelShopProductsTableViewCell(IntPtr handle) : base(handle)
+        {
 
-		}
+        }
 
         public void MakeLayout()
         {
@@ -31,9 +31,9 @@ namespace Hotel.iOS
             this.HotelShopProductTwoPriceLabel.Font = UIFont.FromName("Laila SemiBold", 17);
         }
 
-        public void UpdateContent(HotelShopProduct firstProduct,HotelShopProduct secondProduct)
+        public void UpdateContent(HotelShopProduct firstProduct, HotelShopProduct secondProduct)
         {
-            if(firstProduct != null)
+            if (firstProduct != null)
             {
                 this.FirstItemId = firstProduct.Id;
                 this.HotelShopProductOneTitleLabel.Text = firstProduct.Title;
@@ -78,40 +78,56 @@ namespace Hotel.iOS
 
             this.HotelShopProductOneImageView.Image = null;
 
-            Task.Run(async () =>
+            try
             {
-                try
+                if (string.IsNullOrEmpty(imageName))
+                    return;
+
+                //FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
+                // .LoadUrl(Urls.GetHotelShopProductImageUrl(imageName, 0, heightPixelsSize))
+                // .DownSample(0, heightPixelsSize)
+                // .Retry(Constants.ImageRetryAttempts);
+
+                ImageCaching.Nuke.ImagePipeline.Shared.LoadImageWithUrl(NSUrl.FromString(Urls.GetHotelShopProductImageUrl(imageName, 0, heightPixelsSize)), (image, somestring) =>
                 {
-                    if (string.IsNullOrEmpty(imageName))
-                        return;
-
-                    FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
-                     .LoadUrl(Urls.GetHotelShopProductImageUrl(imageName, 0, heightPixelsSize))
-                     .DownSample(0, heightPixelsSize)
-                     .Retry(Constants.ImageRetryAttempts);
-
-                    UIImage uiImageOne = null; //await getImageTask.AsUIImageAsync();
-
-                    if (this.FirstItemId != id)
-                        return;
-
                     if (!isAvailable)
-                        uiImageOne = uiImageOne.Grayscale();
-
-                    MainThread.BeginInvokeOnMainThread(() =>
                     {
+                        Task.Run(() =>
+                        {
+
+                            image = image.Grayscale();
+
+                            MainThread.BeginInvokeOnMainThread(() =>
+                            {
+                                if (this.FirstItemId != id)
+                                    return;
+
+                                if (!this.HotelShopProductOneImageView.IsDisposedOrNull())
+                                {
+                                    this.HotelShopProductOneImageView.Image = image;
+                                    this.HotelShopProductOneImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
+                                }
+                            });
+
+                        });
+                    }
+                    else
+                    {
+                        if (this.FirstItemId != id)
+                            return;
+
                         if (!this.HotelShopProductOneImageView.IsDisposedOrNull())
                         {
-                            this.HotelShopProductOneImageView.Image = uiImageOne;
+                            this.HotelShopProductOneImageView.Image = image;
                             this.HotelShopProductOneImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
                         }
-                    });
-                }
-                catch (Exception ex)
-                {
-                    Crashes.TrackError(ex);
-                }
-            });
+                    }
+                });
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
         }
 
         private void SetImageTwo(string imageName, string id, bool isAvailable)
@@ -120,40 +136,55 @@ namespace Hotel.iOS
 
             this.HotelShopProductTwoImageView.Image = null;
 
-            Task.Run(async () =>
+
+            try
             {
-                try
+                if (string.IsNullOrEmpty(imageName))
+                    return;
+
+                //FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
+                //     .LoadUrl(Urls.GetHotelShopProductImageUrl(imageName, 0, heightPixelsSize))
+                //     .DownSample(0, heightPixelsSize)
+                //     .Retry(Constants.ImageRetryAttempts);
+
+                ImageCaching.Nuke.ImagePipeline.Shared.LoadImageWithUrl(NSUrl.FromString(Urls.GetHotelShopProductImageUrl(imageName, 0, heightPixelsSize)), (image, somestring) =>
                 {
-                    if (string.IsNullOrEmpty(imageName))
-                        return;
-
-                    FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
-                         .LoadUrl(Urls.GetHotelShopProductImageUrl(imageName, 0, heightPixelsSize))
-                         .DownSample(0, heightPixelsSize)
-                         .Retry(Constants.ImageRetryAttempts);
-
-                    UIImage uiImageTwo = null; //await getImageTask.AsUIImageAsync();
-
                     if (!isAvailable)
-                        uiImageTwo = uiImageTwo.Grayscale();
-
-                    if (this.SecondItemId != id)
-                        return;
-
-                    MainThread.BeginInvokeOnMainThread(() =>
                     {
+                        Task.Run(() =>
+                        {
+                            image = image.Grayscale();
+
+                            MainThread.BeginInvokeOnMainThread(() =>
+                            {
+                                if (this.SecondItemId != id)
+                                    return;
+
+                                if (!this.HotelShopProductTwoImageView.IsDisposedOrNull())
+                                {
+                                    this.HotelShopProductTwoImageView.Image = image;
+                                    this.HotelShopProductTwoImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
+                                }
+                            });
+                        });
+                    }
+                    else
+                    {
+                        if (this.SecondItemId != id)
+                            return;
+
                         if (!this.HotelShopProductTwoImageView.IsDisposedOrNull())
                         {
-                            this.HotelShopProductTwoImageView.Image = uiImageTwo;
+                            this.HotelShopProductTwoImageView.Image = image;
                             this.HotelShopProductTwoImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
                         }
-                    });
-                }
-                catch (Exception ex)
-                {
-                    Crashes.TrackError(ex);
-                }
-            });
+                    }
+                });
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
         }
 
         public override void BindSubscriptions()
@@ -161,7 +192,7 @@ namespace Hotel.iOS
 
         }
 
-		public override void DisposeSubscriptions()
+        public override void DisposeSubscriptions()
         {
 
         }

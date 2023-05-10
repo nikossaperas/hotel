@@ -8,14 +8,13 @@ using Firebase.Database;
 using Hotel.iOS.Helpers;
 using Microsoft.AppCenter.Crashes;
 using UIKit;
-using Xamarin.Essentials;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
 using Framework.Models;
 using Hotel.iOS.Factories;
 using Framework.Helpers;
 using System.Collections.Generic;
-//using TTGSnackBar;
+using TTGSnackBar;
 using Foundation;
 using Microsoft.AppCenter.Analytics;
 using static Hotel.iOS.Helpers.NativeDisposer;
@@ -23,6 +22,8 @@ using Hotel.iOS.Services;
 using Newtonsoft.Json;
 using System.Net;
 using Framework.Interfaces;
+using Microsoft.Maui.Storage;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.iOS.ViewControllers
 {
@@ -234,7 +235,7 @@ namespace Hotel.iOS.ViewControllers
 
                 if (string.IsNullOrEmpty(this.BasicServiceRequest.Key))
                 {
-                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                    MainThread.BeginInvokeOnMainThread(() =>
                     {
                         if (!UIHelpers.IsViewControllerVisible(this))
                             return;
@@ -364,7 +365,7 @@ namespace Hotel.iOS.ViewControllers
                     var minutes = (TimeSpan.FromSeconds(this.ServiceRequestNoPartnerResponseEllapsedTime)).Minutes;
                     var keepwaiting = minutes < 3;
 
-                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                    MainThread.BeginInvokeOnMainThread(() =>
                     {
                         var minutesString = string.Empty;
 
@@ -781,21 +782,21 @@ namespace Hotel.iOS.ViewControllers
 
                                 ServiceRequestButtonStopLoading();
 
-                                //TTGSnackbar messageSnackbar = new TTGSnackbar($"{Constants.HotelName} will notify you about your request.")
-                                //{
-                                //    Duration = TimeSpan.FromDays(365),
-                                //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                                //};
+                                TTGSnackbar messageSnackbar = new TTGSnackbar($"{Constants.HotelName} will notify you about your request.")
+                                {
+                                    Duration = TimeSpan.FromDays(365),
+                                    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                                };
 
-                                //messageSnackbar.ActionText = "OK";
-                                //messageSnackbar.ActionTextColor = UIColor.White;
-                                //messageSnackbar.ActionBlock = (snackBar) =>
-                                //{
-                                //    this.Completed = true;
-                                //    snackBar.Dismiss();
-                                //    InitFlow();
-                                //};
-                                //messageSnackbar.Show();
+                                messageSnackbar.ActionText = "OK";
+                                messageSnackbar.ActionTextColor = UIColor.White;
+                                messageSnackbar.ActionBlock = (snackBar) =>
+                                {
+                                    this.Completed = true;
+                                    snackBar.Dismiss();
+                                    InitFlow();
+                                };
+                                messageSnackbar.Show();
 
                             });
                         }
@@ -847,12 +848,12 @@ namespace Hotel.iOS.ViewControllers
             }
             else
             {
-                //TTGSnackbar messageSnackbar = new TTGSnackbar(iOSConstants.ServiceRequestLimitReached)
-                //{
-                //    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
-                //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                //};           
-                //messageSnackbar.Show();
+                TTGSnackbar messageSnackbar = new TTGSnackbar(iOSConstants.ServiceRequestLimitReached)
+                {
+                    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+                    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                };
+                messageSnackbar.Show();
 
                 this.SubmitButtonClickRequlator.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
 

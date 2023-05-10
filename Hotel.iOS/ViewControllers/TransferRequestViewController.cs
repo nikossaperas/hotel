@@ -12,7 +12,6 @@ using MapKit;
 using Microsoft.AppCenter.Crashes;
 using ObjCRuntime;
 using UIKit;
-using Xamarin.Essentials;
 using System.Reactive.Linq;
 using System.Reactive.Concurrency;
 using System.Reactive.Subjects;
@@ -24,10 +23,13 @@ using Framework.Common;
 using Framework.Models;
 using Hotel.iOS.Factories;
 using Framework.Helpers;
-//using TTGSnackBar;
+using TTGSnackBar;
 using Microsoft.AppCenter.Analytics;
 using Hotel.iOS.Services;
 using Newtonsoft.Json;
+using Microsoft.Maui.Devices.Sensors;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Storage;
 
 namespace Hotel.iOS
 {
@@ -835,7 +837,7 @@ namespace Hotel.iOS
             Task.Run(async () =>
             {
                 List<Location> route = await GetRoute();
-                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                MainThread.BeginInvokeOnMainThread(() =>
                 {
                     if (route != null && this.CurrentMode == Enums.TransferRequestMode.RequestTransfer)
                     {
@@ -987,14 +989,14 @@ namespace Hotel.iOS
         {
             if (!string.IsNullOrWhiteSpace(transferRequestInProgressKey))
             {
-                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                MainThread.BeginInvokeOnMainThread(() =>
                 {
-                    //TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.TransferRequestInProgressFound)
-                    //{
-                    //    Duration = TimeSpan.FromSeconds(8),
-                    //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                    //};
-                    //messageSnackBar.Show();
+                    TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.TransferRequestInProgressFound)
+                    {
+                        Duration = TimeSpan.FromSeconds(8),
+                        BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                    };
+                    messageSnackBar.Show();
                 });
             }
         }
@@ -1189,7 +1191,7 @@ namespace Hotel.iOS
 
         public void EvaluateTransferRequestCost(int passengers, int laguage)
         {
-            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+            MainThread.BeginInvokeOnMainThread(() =>
             {
                 EnableProgressBar();
             });
@@ -1238,7 +1240,7 @@ namespace Hotel.iOS
 
                 if (!string.IsNullOrEmpty(this.TransferRequestCost))
                 {
-                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                    MainThread.BeginInvokeOnMainThread(() =>
                     {
                         var euroSymbol = new NSString(NSData.FromString(new NSString("\\u20AC"), NSStringEncoding.UTF8), NSStringEncoding.NonLossyASCII);
                         SetText(this.PickUpAddress, this.DestinationAddress, $"Cost \n {this.TransferRequestCost} {euroSymbol}");
@@ -1248,16 +1250,16 @@ namespace Hotel.iOS
                 }
                 else
                 {
-                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                    MainThread.BeginInvokeOnMainThread(() =>
                     {
                         DisableProgressBar();
                         DisableButton();
-                        //TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
-                        //{
-                        //    Duration = TimeSpan.FromSeconds(8),
-                        //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                        //};
-                        //messageSnackBar.Show();
+                        TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
+                        {
+                            Duration = TimeSpan.FromSeconds(8),
+                            BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                        };
+                        messageSnackBar.Show();
                     });
                 }
             });

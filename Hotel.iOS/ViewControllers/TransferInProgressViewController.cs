@@ -15,9 +15,8 @@ using MapKit;
 using Microsoft.AppCenter.Crashes;
 using Plugin.Geolocator;
 using Plugin.Geolocator.Abstractions;
-//using TTGSnackBar;
+using TTGSnackBar;
 using UIKit;
-using Xamarin.Essentials;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
 using Framework.Models;
@@ -25,6 +24,9 @@ using Hotel.iOS.Factories;
 using System.Collections.Generic;
 using Framework.Helpers;
 using Hotel.iOS.Services;
+using Microsoft.Maui.Devices.Sensors;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Storage;
 
 namespace Hotel.iOS
 {
@@ -55,7 +57,7 @@ namespace Hotel.iOS
 		private int TransferRequestNoDriverResponseEllapsedTime = default(int);
 
 		private CustomAlertViewController TransferRequestInProgressDialog { get; set; }
-		//private TTGSnackbar MessageSnackBar { get; set; }
+		private TTGSnackbar MessageSnackBar { get; set; }
 
 		public TransferInProgressViewController(IntPtr handle) : base(handle)
 		{
@@ -160,7 +162,7 @@ namespace Hotel.iOS
 				Location currentLocation = await GetCurrentLocation();
 				if (currentLocation != null)
 				{
-					Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+					MainThread.BeginInvokeOnMainThread(() =>
 					{
 						InitializeMap(currentLocation);
 					});
@@ -346,7 +348,7 @@ namespace Hotel.iOS
 					//if the driver's location has not updated or is null after one minutes show message - options "keep waiting the driver.." - cancel!
 					if (this.DriverLatestLocation == null || ((iOSUtils.GetCurrentLocalDateTime() - this.DriverLatestLocation.LatestUpdate).TotalMinutes >= 1))
 					{
-						Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+						MainThread.BeginInvokeOnMainThread(() =>
 						{
 							TransferRequestNoDriverResponseEllapsedTime += 1;
 
@@ -419,22 +421,22 @@ namespace Hotel.iOS
 							}
 
 							//Show snackbar
-							//if (this.MessageSnackBar == null)
-							//{
-							//	//this.MessageSnackBar = new TTGSnackbar(message)
-							//	//{
-							//	//	Duration = TimeSpan.FromDays(360),//Timeout.InfiniteTimeSpan not working
-							//	//	BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-							//	//};
-							//	//this.MessageSnackBar.Show();
-							//}
-							//else
-							//{
-							//	if (this.MessageSnackBar.Message != message)
-							//	{
-							//		this.MessageSnackBar.Message = message;
-							//	}
-							//}
+							if (this.MessageSnackBar == null)
+							{
+								//this.MessageSnackBar = new TTGSnackbar(message)
+								//{
+								//	Duration = TimeSpan.FromDays(360),//Timeout.InfiniteTimeSpan not working
+								//	BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+								//};
+								//this.MessageSnackBar.Show();
+							}
+							else
+							{
+								if (this.MessageSnackBar.Message != message)
+								{
+									this.MessageSnackBar.Message = message;
+								}
+							}
 						}
 					}
 

@@ -3,14 +3,14 @@ using System.Globalization;
 using System.Threading.Tasks;
 using CoreGraphics;
 using CoreImage;
-using FFImageLoading;
+//using FFImageLoading;
 using Foundation;
 using Framework.Common;
 using Framework.Helpers;
 using Hotel.iOS.Services;
 using Microsoft.AppCenter.Crashes;
+using Microsoft.Maui.ApplicationModel;
 using UIKit;
-using Xamarin.Essentials;
 
 namespace Hotel.iOS.Helpers
 {
@@ -383,19 +383,21 @@ namespace Hotel.iOS.Helpers
         {
             try
             {
-                Task.Run(async () =>
-                {
-                 FFImageLoading.Work.TaskParameter getLoadingImageTask = ImageService.Instance
-                .LoadUrl(Urls.GetGifImageUrl(imageName, width, height))
-                .CacheKey($"{imageName}_{width}_{height}")
-                .DownSample(width, height)
-                .Retry(Constants.ImageRetryAttempts)
-                .Success(() =>
-                {
-                    ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Common.ToString(), $"{imageName}_{width}_{height}");
-                });
-                    await getLoadingImageTask.PreloadAsync();
+                // FFImageLoading.Work.TaskParameter getLoadingImageTask = ImageService.Instance
+                //.LoadUrl(Urls.GetGifImageUrl(imageName, width, height))
+                //.CacheKey($"{imageName}_{width}_{height}")
+                //.DownSample(width, height)
+                //.Retry(Constants.ImageRetryAttempts)
+                //.Success(() =>
+                //{
+                //    ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Common.ToString(), $"{imageName}_{width}_{height}");
+                //});
+                //    await getLoadingImageTask.PreloadAsync();
 
+                ImageCaching.Nuke.ImagePipeline.Shared.LoadImageWithUrl(NSUrl.FromString(Urls.GetGifImageUrl(imageName, width, height)), (image, somestring) =>
+                {
+                    if (image != null)
+                        Task.Run(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Common.ToString(), $"{imageName}_{width}_{height}"); });
                 });
             }
             catch (Exception ex)

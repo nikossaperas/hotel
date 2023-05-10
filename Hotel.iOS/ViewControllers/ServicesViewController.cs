@@ -6,10 +6,11 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using UIKit;
-using Xamarin.Essentials;
 using Framework.Common;
 using Framework.Helpers;
 using Hotel.iOS.Services;
+using Microsoft.Maui.Devices.Sensors;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.iOS
 {
@@ -345,7 +346,7 @@ namespace Hotel.iOS
             catch (Exception ex)
             {
                 Crashes.TrackError(ex);
-                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                MainThread.BeginInvokeOnMainThread(() =>
                 {
                     ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.DisabledLocationPermissions);
                 });

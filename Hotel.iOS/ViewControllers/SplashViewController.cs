@@ -5,12 +5,14 @@ using System.Threading.Tasks;
 using UIKit;
 using Framework.Models;
 using Framework.Helpers;
-using Xamarin.Essentials;
 using Microsoft.AppCenter.Crashes;
 using Microsoft.AppCenter;
 using Microsoft.AppCenter.Analytics;
 using Hotel.iOS.Services;
 using Framework.Common;
+using Microsoft.Maui.ApplicationModel.DataTransfer;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Storage;
 
 namespace Hotel.iOS
 {

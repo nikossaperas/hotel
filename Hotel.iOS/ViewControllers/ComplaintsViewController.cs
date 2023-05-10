@@ -5,7 +5,6 @@ using Foundation;
 using CoreGraphics;
 using Microsoft.AppCenter.Crashes;
 using System.Threading.Tasks;
-using Xamarin.Essentials;
 using Hotel.iOS.Services;
 using Framework.Models;
 using Framework.Helpers;
@@ -13,9 +12,11 @@ using Newtonsoft.Json;
 using System.Threading;
 using System.Collections.Generic;
 using Hotel.iOS.Interfaces;
-//using TTGSnackBar;
+using TTGSnackBar;
 using Framework.Common;
 using Microsoft.AppCenter;
+using Microsoft.Maui.Storage;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.iOS
 {
@@ -170,12 +171,12 @@ namespace Hotel.iOS
                             }
                             else
                             {
-                                //TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
-                                //{
-                                //    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
-                                //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                                //};
-                                //messageSnackBar.Show();
+                                TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
+                                {
+                                    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+                                    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                                };
+                                messageSnackBar.Show();
                             }
                         });
                 });

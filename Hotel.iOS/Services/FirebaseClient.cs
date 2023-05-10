@@ -3,8 +3,8 @@ using System.Threading.Tasks;
 using Firebase.Auth;
 using Firebase.Database;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
 using Hotel.iOS.Interfaces;
+using Microsoft.Maui.Storage;
 
 namespace Hotel.iOS.Services
 {

@@ -6,7 +6,7 @@ using Framework.Helpers;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Interfaces;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
+using Microsoft.Maui.Storage;
 
 namespace Hotel.iOS.Services
 {

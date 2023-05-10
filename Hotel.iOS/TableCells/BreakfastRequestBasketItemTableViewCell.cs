@@ -2,15 +2,15 @@ using System;
 using System.Linq;
 using System.Reactive.Linq;
 using System.Threading.Tasks;
-using FFImageLoading;
+//using FFImageLoading;
 using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Services;
 using Microsoft.AppCenter.Crashes;
+using Microsoft.Maui.ApplicationModel;
 using UIKit;
-using Xamarin.Essentials;
 using static Hotel.iOS.Helpers.NativeDisposer;
 
 namespace Hotel.iOS
@@ -59,37 +59,44 @@ namespace Hotel.iOS
         {
             int heightPixelsSize = UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageHeight());
 
-            Task.Run(async () =>
+            try
             {
-                try
+                //FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
+                // .LoadUrl(Urls.GetBreakfastImageUrl(imageName, 0, heightPixelsSize))
+                // .DownSample(0, heightPixelsSize)
+                // .Retry(Constants.ImageRetryAttempts);
+
+                ImageCaching.Nuke.ImagePipeline.Shared.LoadImageWithUrl(NSUrl.FromString(Urls.GetBreakfastImageUrl(imageName, 0, heightPixelsSize)), (image, somestring) =>
                 {
-                    FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
-                     .LoadUrl(Urls.GetBreakfastImageUrl(imageName, 0, heightPixelsSize))
-                     .DownSample(0, heightPixelsSize)
-                     .Retry(Constants.ImageRetryAttempts);
-
-                    UIImage uiImageOne = null; //await getImageTask.AsUIImageAsync();
-
                     if (this.ItemId != id)
                         return;
 
+                    if (this.ItemImageView == null)
+                        return;
+
                     if (!isAvailable)
-                        uiImageOne = uiImageOne.Grayscale();
-
-                    MainThread.BeginInvokeOnMainThread(() =>
                     {
-                        if (this.ItemImageView == null)
-                            return;
-
-                        this.ItemImageView.Image = uiImageOne;
+                        Task.Run(() =>
+                        {
+                            image = image.Grayscale();
+                            MainThread.BeginInvokeOnMainThread(() =>
+                            {
+                                this.ItemImageView.Image = image;
+                                this.ItemImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
+                            });
+                        });
+                    }
+                    else
+                    {
+                        this.ItemImageView.Image = image;
                         this.ItemImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
-                    });
-                }
-                catch (Exception ex)
-                {
-                    Crashes.TrackError(ex);
-                }
-            });
+                    }
+                });
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
         }
 
         public override void BindSubscriptions()

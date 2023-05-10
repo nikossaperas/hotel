@@ -4,7 +4,6 @@ using System.Threading.Tasks;
 using Firebase.Database;
 using System.Collections.Generic;
 using Foundation;
-using Xamarin.Essentials;
 using System.Collections.Concurrent;
 using System.Linq;
 using UIKit;
@@ -13,6 +12,8 @@ using Framework.Common;
 using Framework.Models;
 using Framework.Interfaces;
 using Hotel.iOS.Services;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Storage;
 
 namespace Hotel.iOS
 {

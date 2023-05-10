@@ -12,13 +12,13 @@ using Hotel.iOS.CustomViews;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Services;
 using Newtonsoft.Json;
-//using TTGSnackBar;
+using TTGSnackBar;
 using UIKit;
-using Xamarin.Essentials;
 using ObjCRuntime;
-using FFImageLoading;
+//using FFImageLoading;
 using Microsoft.AppCenter.Crashes;
 using static Hotel.iOS.Helpers.NativeDisposer;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.iOS
 {
@@ -146,12 +146,12 @@ namespace Hotel.iOS
                 MainThread.BeginInvokeOnMainThread(() =>
                 {
                     //Show Snackbar!
-                    //TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
-                    //{
-                    //    Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSecondsShort),
-                    //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                    //};
-                    //messageSnackBar.Show();
+                    TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
+                    {
+                        Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSecondsShort),
+                        BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                    };
+                    messageSnackBar.Show();
                 });
                 return;
             }
@@ -347,17 +347,17 @@ namespace Hotel.iOS
                 (this.WinesCollectionView.DataSource as BarproductsViewDataSource)?.SetModel(new BarProducts() { ProductCategories = new List<BarProductCategory>() });
 
             this.WinesCollectionView.ReloadData();
-            
+
             BarProducts barProducts = ServicesProvider.WineRequestBasket.GetMenuModel();
             if (barProducts?.ProductCategories == null || this.SelectedCategoryIndex == null)
             {
                 //Show Snackbar!
-                //TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
-                //{
-                //    Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSecondsShort),
-                //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                //};
-                //messageSnackBar.Show();
+                TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
+                {
+                    Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSecondsShort),
+                    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                };
+                messageSnackBar.Show();
                 return;
             }
 
@@ -365,7 +365,7 @@ namespace Hotel.iOS
             (this.WinesCollectionView.DataSource as BarproductsViewDataSource)?.SetSelectedCategoryIndex((int)this.SelectedCategoryIndex);
 
             if ((this.WinesCollectionView.DataSource as BarproductsViewDataSource).GetCategoryProductsCount() > 0)
-             this.WinesCollectionView.ScrollToItem(this.WineRequestCollectionViewSelectedIndex ?? NSIndexPath.FromRowSection(default, default), UICollectionViewScrollPosition.CenteredHorizontally, false);           
+                this.WinesCollectionView.ScrollToItem(this.WineRequestCollectionViewSelectedIndex ?? NSIndexPath.FromRowSection(default, default), UICollectionViewScrollPosition.CenteredHorizontally, false);
         }
 
         private void SetSelectedCategoryButton(int selectedIndex)
@@ -463,12 +463,12 @@ namespace Hotel.iOS
         public void ShowItemNotAvailableSnackbar()
         {
             //Show Snackbar!
-            //TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.CategoryItemNotAvailiable)
-            //{
-            //    Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSecondsShort),
-            //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-            //};
-            //messageSnackBar.Show();
+            TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.CategoryItemNotAvailiable)
+            {
+                Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSecondsShort),
+                BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+            };
+            messageSnackBar.Show();
         }
 
         private void FadeOut(UIView view, double duration, Action onFinished)
@@ -532,33 +532,47 @@ namespace Hotel.iOS
                     else
                         this.BarProductsCell.ImageViewOne.Image = null;
 
-                    Task.Run(async () =>
+                    //await ImageService.Instance
+                    // .LoadUrl(Urls.GetBarProductImageUrl(imageOneName, imagePixelsWidth, imagePixelsHeight))
+                    // .DownSample(imagePixelsWidth, imagePixelsHeight)
+                    // .Retry(Framework.Common.Constants.ImageRetryAttempts)
+                    // .AsUIImageAsync();
+
+                    ImageCaching.Nuke.ImagePipeline.Shared.LoadImageWithUrl(NSUrl.FromString(Urls.GetBarProductImageUrl(imageOneName, imagePixelsWidth, imagePixelsHeight)), (image, somestring) =>
                     {
-                        UIImage uiImageOne = null; //await ImageService.Instance
-                        // .LoadUrl(Urls.GetBarProductImageUrl(imageOneName, imagePixelsWidth, imagePixelsHeight))
-                        // .DownSample(imagePixelsWidth, imagePixelsHeight)
-                        // .Retry(Framework.Common.Constants.ImageRetryAttempts)
-                        // .AsUIImageAsync();
-
-                        if (uiImageOne.CGImage != null)
-                            ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.BarProduct.ToString(), $"{imageOneName}_{imagePixelsWidth}_{imagePixelsHeight}");
-
-                        if (this.BarProductOneId != barProducOneId)
-                            return;
+                        if (image != null)
+                            Task.Run(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.BarProduct.ToString(), $"{imageOneName}_{imagePixelsWidth}_{imagePixelsHeight}"); });
 
                         if (!isAvailable)
-                            uiImageOne = uiImageOne.Grayscale();
-
-                        MainThread.BeginInvokeOnMainThread(() =>
                         {
+                            Task.Run(() =>
+                            {
+                                image = image.Grayscale();
+
+                                MainThread.BeginInvokeOnMainThread(() =>
+                                {
+                                    if (this.BarProductOneId != barProducOneId)
+                                        return;
+
+                                    if (this.BarProductsCell?.ImageViewOne == null)
+                                        return;
+
+                                    this.BarProductsCell.ImageViewOne.Image = image;
+                                    this.BarProductsCell.ImageViewOne.ContentMode = UIViewContentMode.ScaleAspectFit;
+                                });
+                            });
+                        }
+                        else
+                        {
+                            if (this.BarProductOneId != barProducOneId)
+                                return;
 
                             if (this.BarProductsCell?.ImageViewOne == null)
                                 return;
 
-                            this.BarProductsCell.ImageViewOne.Image = uiImageOne;
+                            this.BarProductsCell.ImageViewOne.Image = image;
                             this.BarProductsCell.ImageViewOne.ContentMode = UIViewContentMode.ScaleAspectFit;
-                        });
-
+                        }
                     });
                 }
                 catch (Exception ex)
@@ -588,34 +602,47 @@ namespace Hotel.iOS
                     else
                         this.BarProductsCell.ImageViewTwo.Image = null;
 
-                    Task.Run(async () =>
+                    // await ImageService.Instance
+                    //.LoadUrl(Urls.GetBarProductImageUrl(imageTwoName, imagePixelsWidth, imagePixelsHeight))
+                    //.DownSample(imagePixelsWidth, imagePixelsHeight)
+                    //.Retry(Framework.Common.Constants.ImageRetryAttempts)
+                    //.AsUIImageAsync();
+
+                    ImageCaching.Nuke.ImagePipeline.Shared.LoadImageWithUrl(NSUrl.FromString(Urls.GetBarProductImageUrl(imageTwoName, imagePixelsWidth, imagePixelsHeight)), (image, somestring) =>
                     {
-                        UIImage uiImageTwo = null; // await ImageService.Instance
-                         //.LoadUrl(Urls.GetBarProductImageUrl(imageTwoName, imagePixelsWidth, imagePixelsHeight))
-                         //.DownSample(imagePixelsWidth, imagePixelsHeight)
-                         //.Retry(Framework.Common.Constants.ImageRetryAttempts)
-                         //.AsUIImageAsync();
-
-                        if (uiImageTwo.CGImage != null)
-                            ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.BarProduct.ToString(), $"{imageTwoName}_{imagePixelsWidth}_{imagePixelsHeight}");
-
-                        if (this.BarProductTwoId != barProducTwoId)
-                            return;
+                        if (image != null)
+                            Task.Run(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.BarProduct.ToString(), $"{imageTwoName}_{imagePixelsWidth}_{imagePixelsHeight}"); });
 
                         if (!isAvailable)
-                            uiImageTwo = uiImageTwo.Grayscale();
-
-                        MainThread.BeginInvokeOnMainThread(() =>
                         {
+                            Task.Run(() =>
+                            {
+                                image = image.Grayscale();
+
+                                MainThread.BeginInvokeOnMainThread(() =>
+                                {
+                                    if (this.BarProductTwoId != barProducTwoId)
+                                        return;
+
+                                    if (this.BarProductsCell?.ImageViewTwo == null)
+                                        return;
+
+                                    this.BarProductsCell.ImageViewTwo.Image = image;
+                                    this.BarProductsCell.ImageViewTwo.ContentMode = UIViewContentMode.ScaleAspectFit;
+                                });
+                            });
+                        }
+                        else
+                        {
+                            if (this.BarProductTwoId != barProducTwoId)
+                                return;
 
                             if (this.BarProductsCell?.ImageViewTwo == null)
                                 return;
 
-                            this.BarProductsCell.ImageViewTwo.Image = uiImageTwo;
+                            this.BarProductsCell.ImageViewTwo.Image = image;
                             this.BarProductsCell.ImageViewTwo.ContentMode = UIViewContentMode.ScaleAspectFit;
-
-                        });
-
+                        }
                     });
                 }
                 catch (Exception ex)

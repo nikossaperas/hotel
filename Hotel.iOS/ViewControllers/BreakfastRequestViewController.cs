@@ -15,6 +15,7 @@ using Hotel.iOS.Interfaces;
 using Microsoft.AppCenter.Crashes;
 using Microsoft.AppCenter.Analytics;
 using Hotel.iOS.Services;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.iOS
 {
@@ -164,7 +165,7 @@ namespace Hotel.iOS
                     if (!string.IsNullOrEmpty(jsonResult))
                     {
                         BreakfastMenu breakfastMenuModel = JsonConvert.DeserializeObject<BreakfastMenu>(jsonResult);
-                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() => {
+                        MainThread.BeginInvokeOnMainThread(() => {
 
                             if (!UIHelpers.IsViewControllerVisible(this))
                                 return;
@@ -174,7 +175,7 @@ namespace Hotel.iOS
                     }
                     else
                     {
-                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() => {
+                        MainThread.BeginInvokeOnMainThread(() => {
 
                             if (!UIHelpers.IsViewControllerVisible(this))
                                 return;

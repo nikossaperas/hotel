@@ -12,9 +12,8 @@ using System.Reactive.Linq;
 using System.Reactive.Subjects;
 using System.Threading;
 using System.Threading.Tasks;
-//using TTGSnackBar;
+using TTGSnackBar;
 using UIKit;
-using Xamarin.Essentials;
 using Framework.Common;
 using Framework.Models;
 using Hotel.iOS.Factories;
@@ -22,6 +21,8 @@ using Framework.Helpers;
 using Hotel.iOS.Listeners;
 using Microsoft.AppCenter.Analytics;
 using Hotel.iOS.Services;
+using Microsoft.Maui.Storage;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.iOS
 {
@@ -221,12 +222,12 @@ namespace Hotel.iOS
 				{
 					MainThread.BeginInvokeOnMainThread(() =>
 					{
-						//TTGSnackbar messageSnackBar = new TTGSnackbar("Some items in your order are not available")
-						//{
-						//	Duration = TimeSpan.FromSeconds(4),
-						//	BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-						//};
-						//messageSnackBar.Show();
+						TTGSnackbar messageSnackBar = new TTGSnackbar("Some items in your order are not available")
+						{
+							Duration = TimeSpan.FromSeconds(4),
+							BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+						};
+						messageSnackBar.Show();
 					});
 
 					return false;
@@ -485,7 +486,7 @@ namespace Hotel.iOS
 					Task.Run(async () =>
 					{
 						var currentFirebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
-						Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+						MainThread.BeginInvokeOnMainThread(() =>
 						{
 							//goto PaymentMethodSelectionViewController
 							if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))

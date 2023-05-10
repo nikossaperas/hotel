@@ -13,8 +13,8 @@ using Hotel.iOS.Services;
 using Framework.Common;
 using Hotel.iOS.Interfaces;
 using Framework.Models;
-using Xamarin.Essentials;
 using Microsoft.AppCenter.Analytics;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.iOS
 {

@@ -13,6 +13,7 @@ using Hotel.iOS.Interfaces;
 using Hotel.iOS.Services;
 using Framework.Common;
 using Microsoft.AppCenter.Analytics;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.iOS
 {
@@ -78,7 +79,7 @@ namespace Hotel.iOS
                     if (!string.IsNullOrEmpty(informationItemsJsonString))
                     {
                         infoItems = Newtonsoft.Json.JsonConvert.DeserializeObject<List<InformationItem>>(informationItemsJsonString);
-                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                        MainThread.BeginInvokeOnMainThread(() =>
                         {
                             HandleModel(infoItems);
                             InformationItemsUIActivityIndicator.Hidden = true;
@@ -96,7 +97,7 @@ namespace Hotel.iOS
                         ServicesProvider.Cache.Set(Enums.CacheItem.InformationItems.ToString() + this.Option.ToString(), informationItemsJsonString, iOSUtils.GetTimespanUntilStaticContentExpiration());
                     }
 
-                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                    MainThread.BeginInvokeOnMainThread(() =>
                     {
                         if (infoItems != null && infoItems.Any())
                             HandleModel(infoItems);
@@ -109,7 +110,7 @@ namespace Hotel.iOS
                 {
                     Crashes.TrackError(ex);
 
-                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                    MainThread.BeginInvokeOnMainThread(() =>
                     {
                         InformationItemsUIActivityIndicator.Hidden = true;
                         InformationItemsUIActivityIndicator.StopAnimating();

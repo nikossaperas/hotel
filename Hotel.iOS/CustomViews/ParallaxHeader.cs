@@ -1,14 +1,13 @@
 ﻿using System;
 using System.Drawing;
 using System.Threading.Tasks;
-using FFImageLoading;
 using Framework.Common;
 using Framework.Helpers;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Services;
 using Microsoft.AppCenter.Crashes;
+using Microsoft.Maui.ApplicationModel;
 using UIKit;
-using Xamarin.Essentials;
 
 namespace Hotel.iOS.CustomViews
 {
@@ -73,11 +72,12 @@ namespace Hotel.iOS.CustomViews
 
             this.AddSubview(this.ImageView);
 
-            if (this.LoadingImageView != null) {
+            if (this.LoadingImageView != null)
+            {
                 this.AddSubview(this.LoadingImageView);
                 this.BringSubviewToFront(this.ImageView);
             }
-            
+
             SetLoadingImage(imageName);
             SetImage(imageName);
         }
@@ -108,13 +108,12 @@ namespace Hotel.iOS.CustomViews
                         if (this.LoadingImageView == null)
                             return;
 
-                       // ImageService.Instance
-                       //.LoadUrl(Urls.GetGifImageUrl("ImageLoading", default(int), height))
-                       //.CacheKey($"ImageLoading_{default(int)}_{height}")
-                       //.DownSample(default(int), height)
-                       //.Retry(Constants.ImageRetryAttempts)
-                       //.Into(this.LoadingImageView);
-
+                        // ImageService.Instance
+                        //.LoadUrl(Urls.GetGifImageUrl("ImageLoading", default(int), height))
+                        //.CacheKey($"ImageLoading_{default(int)}_{height}")
+                        //.DownSample(default(int), height)
+                        //.Retry(Constants.ImageRetryAttempts)
+                        //.Into(this.LoadingImageView);
                     });
                 }
             }
@@ -130,29 +129,32 @@ namespace Hotel.iOS.CustomViews
             {
                 int downSampleWidth = (int)UIScreen.MainScreen.Bounds.Size.Width;
 
-                Task.Run(async () =>
-                {
-                    string thingsToDoImageName = imageName;
+                string thingsToDoImageName = imageName;
 
-                    if (string.IsNullOrEmpty(thingsToDoImageName) || this.ImageView == null)
+                if (string.IsNullOrEmpty(thingsToDoImageName) || this.ImageView == null)
+                    return;
+
+                //FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance.LoadUrl(UIHelpers.GetThingsToDoItemsImage(thingsToDoImageName))
+                //.DownSampleInDip(width: downSampleWidth)
+                //.Retry(Constants.ImageRetryAttempts)
+                //.Success(() => {
+                //    Task.Run(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.ThingsToDo.ToString(), thingsToDoImageName); });
+                //});
+
+                //UIImage uiImage = null;//await getImageTask.AsUIImageAsync();
+
+                string imageUrl = UIHelpers.GetThingsToDoItemsImage(thingsToDoImageName);
+
+                //https://settlecode.com/nuke-simple-and-efficient-way-to-download-and-display-images-in-your-app/
+                ImageCaching.Nuke.ImagePipeline.Shared.LoadImageWithUrl(NSUrl.FromString(imageUrl), (image, somestring) =>
+                {
+                    if (image != null)
+                        Task.Run(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.ThingsToDo.ToString(), thingsToDoImageName); });
+
+                    if (this.ImageView == null || this.ImageName != thingsToDoImageName)
                         return;
 
-                    FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance.LoadUrl(UIHelpers.GetThingsToDoItemsImage(thingsToDoImageName))
-                    .DownSampleInDip(width: downSampleWidth)
-                    .Retry(Constants.ImageRetryAttempts)
-                    .Success(() => {
-                        Task.Run(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.ThingsToDo.ToString(), thingsToDoImageName); });
-                    });
-
-                    UIImage uiImage = null;//await getImageTask.AsUIImageAsync();
-
-                    await MainThread.InvokeOnMainThreadAsync(() =>
-                    {
-                        if (this.ImageView == null || this.ImageName!= thingsToDoImageName)
-                            return;
-
-                        this.ImageView.Image = uiImage;
-                    });
+                    this.ImageView.Image = image;
                 });
             }
             catch (Exception ex)

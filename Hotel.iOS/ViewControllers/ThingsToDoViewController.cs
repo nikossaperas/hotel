@@ -7,7 +7,7 @@ using System.Reactive.Linq;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
 using Microsoft.AppCenter.Analytics;
-using FFImageLoading;
+//using FFImageLoading;
 using System.Threading.Tasks;
 
 namespace Hotel.iOS

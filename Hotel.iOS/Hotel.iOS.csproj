@@ -7,10 +7,15 @@
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <CreatePackage>false</CreatePackage>
+    <CodesignProvision>2024 ImperiaHotel Development Provisioning Profile</CodesignProvision>
+    <CodesignKey>Apple Development: Stamatina Kontou (SB7QRMRYK3)</CodesignKey>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <CreatePackage>false</CreatePackage>
   </PropertyGroup>
+  <PropertyGroup>
+  <UseMauiEssentials>true</UseMauiEssentials>
+</PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageReference Include="Autofac" Version="7.0.0" />
@@ -21,24 +26,26 @@
     <PackageReference Include="Microcharts" Version="0.9.5.9" />
     <PackageReference Include="SkiaSharp" Version="2.88.3" />
     <PackageReference Include="SkiaSharp.Views" Version="2.88.3" />
-    <PackageReference Include="Xamarin.Essentials" Version="1.7.5" />
     <PackageReference Include="Xam.Plugin.Geolocator" Version="4.5.0.6" />
-    <PackageReference Include="Xamarin.FFImageLoading" Version="2.4.11.982" />
     <PackageReference Include="Stripe.net" Version="41.12.0" />
     <PackageReference Include="System.Reactive" Version="5.0.0" />
     <PackageReference Include="System.Threading.Tasks.Extensions" Version="4.5.4" />
     <PackageReference Include="Microsoft.AppCenter.Analytics" Version="5.0.1" />
     <PackageReference Include="Microsoft.AppCenter.Crashes" Version="5.0.1" />
-    <PackageReference Include="ZXing.Net.Mobile" Version="3.0.0-beta5" />
     <PackageReference Include="Lottie.iOS" Version="1.0.0" />
     <PackageReference Include="Xamarin.Firebase.iOS.Database" Version="8.10.0.3" />
     <PackageReference Include="Xamarin.Firebase.iOS.Auth" Version="8.10.0.3" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Framework\Framework.csproj" />
+    <PackageReference Include="ZXing.Net.Mobile" Version="2.4.1" />
+    <PackageReference Include="ImageCaching.Nuke" Version="3.0.0" />
+    <PackageReference Include="Microsoft.Azure.NotificationHubs" Version="4.1.0" />
   </ItemGroup>
   <ItemGroup>
     <None Remove="Assets.xcassets\.DS_Store" />
+    <None Remove="CustomViews\TTGSnackbar\" />
+    <None Remove="GoogleService-Info.plist" />
+    <None Remove="Interfaces\Notifications\" />
+    <None Remove="Models\Notificatins\" />
+    <None Remove="Services\Notifications\" />
   </ItemGroup>
   <ItemGroup>
     <None Update="GoogleService-Info.plist">
@@ -266,4 +273,19 @@
       <Link>Assets.xcassets\Info.imageset\Info%402x.png</Link>
     </ImageAsset>
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Framework\Framework.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="CustomViews\TTGSnackbar\" />
+    <Folder Include="Interfaces\Notifications\" />
+    <Folder Include="Models\Notifications\" />
+    <Folder Include="Services\Notifications\" />
+  </ItemGroup>
+  <ItemGroup>
+    <BundleResource Include="GoogleService-Info.plist">
+      <Link>GoogleService-Info.plist</Link>
+    </BundleResource>
+  </ItemGroup>
+  
 </Project>

@@ -1,14 +1,14 @@
 using System;
 using System.Threading.Tasks;
-using FFImageLoading;
+//using FFImageLoading;
 using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Interfaces;
 using Microsoft.AppCenter.Crashes;
+using Microsoft.Maui.ApplicationModel;
 using UIKit;
-using Xamarin.Essentials;
 using static Hotel.iOS.Helpers.NativeDisposer;
 
 namespace Hotel.iOS
@@ -54,7 +54,7 @@ namespace Hotel.iOS
                 this.FirstImageView.Image = null;
             }
 
-            if (secondCategoryItem!=null)
+            if (secondCategoryItem != null)
             {
                 this.SecondItemId = secondCategoryItem.Id;
                 this.SecondLabel.Text = secondCategoryItem.Title;
@@ -71,83 +71,111 @@ namespace Hotel.iOS
         }
 
         private void SetImageOne(string imageName, string id, bool isAvailable)
-        {            
+        {
             int heightPixelsSize = UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageHeight());
 
-            Task.Run(async () =>
+            try
             {
-                try
+                if (string.IsNullOrEmpty(imageName))
+                    return;
+
+                //FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
+                // .LoadUrl(Urls.GetBreakfastImageUrl(imageName, 0, heightPixelsSize))
+                // .DownSample(0, heightPixelsSize)
+                // .Retry(Constants.ImageRetryAttempts);
+
+                ImageCaching.Nuke.ImagePipeline.Shared.LoadImageWithUrl(NSUrl.FromString(Urls.GetBreakfastImageUrl(imageName, 0, heightPixelsSize)), (image, somestring) =>
                 {
-                    if (string.IsNullOrEmpty(imageName))
-                        return;
-
-                    FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
-                     .LoadUrl(Urls.GetBreakfastImageUrl(imageName, 0, heightPixelsSize))
-                     .DownSample(0, heightPixelsSize)
-                     .Retry(Constants.ImageRetryAttempts);
-
-                    UIImage uiImageOne = null; //await getImageTask.AsUIImageAsync();
-
-                    if (this.FirstItemId != id)
-                        return;
-
                     if (!isAvailable)
-                        uiImageOne = uiImageOne.Grayscale();
-
-                    MainThread.BeginInvokeOnMainThread(() =>
                     {
+                        Task.Run(() =>
+                        {
+                            image = image.Grayscale();
+                            MainThread.BeginInvokeOnMainThread(() =>
+                            {
+                                if (this.FirstItemId != id)
+                                    return;
+
+                                if (!this.FirstImageView.IsDisposedOrNull())
+                                {
+                                    this.FirstImageView.Image = image;
+                                    this.FirstImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
+                                }
+                            });
+                        });
+                    }
+                    else
+                    {
+                        if (this.FirstItemId != id)
+                            return;
+
                         if (!this.FirstImageView.IsDisposedOrNull())
                         {
-                            this.FirstImageView.Image = uiImageOne;
+                            this.FirstImageView.Image = image;
                             this.FirstImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
                         }
-                    });
-                }
-                catch (Exception ex)
-                {
-                    Crashes.TrackError(ex);
-                }
-            });
+                    }
+                });
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
+
         }
 
         private void SetImageTwo(string imageName, string id, bool isAvailable)
-        {            
+        {
             int heightPixelsSize = UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageHeight());
 
-            Task.Run(async () =>
+            try
             {
-                try
+                if (string.IsNullOrEmpty(imageName))
+                    return;
+
+                //FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
+                //     .LoadUrl(Urls.GetBreakfastImageUrl(imageName, 0, heightPixelsSize))
+                //     .DownSample(0, heightPixelsSize)
+                //     .Retry(Constants.ImageRetryAttempts);
+
+                ImageCaching.Nuke.ImagePipeline.Shared.LoadImageWithUrl(NSUrl.FromString(Urls.GetBreakfastImageUrl(imageName, 0, heightPixelsSize)), (image, somestring) =>
                 {
-                    if (string.IsNullOrEmpty(imageName))
-                        return;
-
-                    FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
-                         .LoadUrl(Urls.GetBreakfastImageUrl(imageName, 0, heightPixelsSize))
-                         .DownSample(0, heightPixelsSize)
-                         .Retry(Constants.ImageRetryAttempts);
-
-                    UIImage uiImageTwo = null; // await getImageTask.AsUIImageAsync();
-
                     if (!isAvailable)
-                        uiImageTwo = uiImageTwo.Grayscale();
-
-                    if (this.SecondItemId != id)
-                        return;
-
-                    MainThread.BeginInvokeOnMainThread(() =>
                     {
+                        Task.Run(() =>
+                        {
+                            image = image.Grayscale();
+                            MainThread.BeginInvokeOnMainThread(() =>
+                            {
+                                if (this.SecondItemId != id)
+                                    return;
+
+                                if (!this.SecondImageView.IsDisposedOrNull())
+                                {
+                                    this.SecondImageView.Image = image;
+                                    this.SecondImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
+                                }
+                            });
+
+                        });
+                    }
+                    else
+                    {
+                        if (this.SecondItemId != id)
+                            return;
+
                         if (!this.SecondImageView.IsDisposedOrNull())
                         {
-                            this.SecondImageView.Image = uiImageTwo;
+                            this.SecondImageView.Image = image;
                             this.SecondImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
                         }
-                    });
-                }
-                catch (Exception ex)
-                {
-                    Crashes.TrackError(ex);
-                }
-            });
+                    }
+                });
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
         }
 
         public void SetClickListener(IOnClickListener clickListener)

@@ -10,9 +10,8 @@ using System.Linq;
 using System.Reactive.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-//using TTGSnackBar;
+using TTGSnackBar;
 using UIKit;
-using Xamarin.Essentials;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
 using Framework.Models;
@@ -21,6 +20,8 @@ using Hotel.iOS.Factories;
 using Framework.Helpers;
 using Microsoft.AppCenter.Analytics;
 using Hotel.iOS.Services;
+using Microsoft.Maui.Storage;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.iOS
 {
@@ -199,7 +200,7 @@ namespace Hotel.iOS
 
 					if (string.IsNullOrWhiteSpace(stripePaymentId))
 					{
-						Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+						MainThread.BeginInvokeOnMainThread(() =>
 						{
 							ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
 							HideLoader();
@@ -212,7 +213,7 @@ namespace Hotel.iOS
 						var submitPaymentSuccess = await SubmitPayment(stripePaymentId);
 						if (!submitPaymentSuccess)
 						{
-							Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+							MainThread.BeginInvokeOnMainThread(() =>
 							{
 								ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
 								HideLoader();
@@ -431,12 +432,12 @@ namespace Hotel.iOS
 					this.WebViewController = CustomWebViewController.Create();
 					this.WebViewController?.Show(redirectTo);
 
-					//TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.ThreeDSecureinProgress)
-					//{
-					//	Duration = TimeSpan.FromSeconds(8),
-					//	BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-					//};
-					//messageSnackBar.Show();
+					TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.ThreeDSecureinProgress)
+					{
+						Duration = TimeSpan.FromSeconds(8),
+						BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+					};
+					messageSnackBar.Show();
 				}
 				else
 				{
@@ -448,12 +449,12 @@ namespace Hotel.iOS
 			}
 			else if (currentStatus == Enums.MealRequestStatus.Paid)
 			{
-				//TTGSnackbar messageSnackBar = new TTGSnackbar("The Restaurant's stuff will prepare your order!")
-				//{
-				//	Duration = TimeSpan.FromSeconds(8),
-				//	BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-				//};
-				//messageSnackBar.Show();
+				TTGSnackbar messageSnackBar = new TTGSnackbar("The Restaurant's stuff will prepare your order!")
+				{
+					Duration = TimeSpan.FromSeconds(8),
+					BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+				};
+				messageSnackBar.Show();
 			}
 			else
 			{
@@ -520,12 +521,12 @@ namespace Hotel.iOS
 					this.WebViewController = CustomWebViewController.Create();
 					this.WebViewController?.Show(redirectTo);
 
-					//TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.ThreeDSecureinProgress)
-					//{
-					//	Duration = TimeSpan.FromSeconds(8),
-					//	BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-					//};
-					//messageSnackBar.Show();
+					TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.ThreeDSecureinProgress)
+					{
+						Duration = TimeSpan.FromSeconds(8),
+						BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+					};
+					messageSnackBar.Show();
 				}
 				else
 				{

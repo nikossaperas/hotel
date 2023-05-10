@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Globalization;
 using System.Threading.Tasks;
-using Xamarin.Essentials;
 using Hotel.iOS.Interfaces;
 using Hotel.iOS.Helpers;
 using Framework.Common;
@@ -10,6 +9,7 @@ using Microsoft.AppCenter.Crashes;
 using System.Net.Http;
 using System.Threading;
 using System.Collections.Generic;
+using Microsoft.Maui.Storage;
 
 namespace Hotel.iOS.Services
 {

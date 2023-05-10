@@ -8,11 +8,12 @@ using Framework.Helpers;
 using Framework.Interfaces;
 using Framework.Models;
 using Newtonsoft.Json;
-using Xamarin.Essentials;
 using Hotel.iOS.Interfaces;
 using Hotel.iOS.Services;
 using Foundation;
 using System.Linq;
+using Microsoft.Maui.Storage;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.iOS.Helpers
 {

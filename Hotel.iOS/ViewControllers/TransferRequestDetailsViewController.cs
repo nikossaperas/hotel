@@ -7,11 +7,11 @@ using System;
 using System.Linq; 
 using System.Reactive.Linq; 
 using UIKit;
-using Xamarin.Essentials;
 using Hotel.iOS.Interfaces;
 using Framework.Helpers;
 using Framework.Common;
 using Framework.Models;
+using Microsoft.Maui.Devices.Sensors;
 
 namespace Hotel.iOS
 {

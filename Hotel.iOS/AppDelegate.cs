@@ -5,22 +5,22 @@ using Microsoft.AppCenter.Analytics;
 using Microsoft.AppCenter.Crashes;
 using Microsoft.AppCenter;
 using Hotel.iOS.Helpers;
-using FFImageLoading;
-using FFImageLoading.Config;
 using System.Net.Http;
 using System.Threading.Tasks;
 using Plugin.Geolocator;
 //using WindowsAzure.Messaging;
 using UserNotifications;
-//using TTGSnackBar;
+using TTGSnackBar;
 using Hotel.iOS.Models;
 using Hotel.iOS.Services;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
 using Framework.Helpers;
 using System.IO;
-using Xamarin.Essentials;
 using System.Security.Policy;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Storage;
+
 
 namespace Hotel.iOS
 {
@@ -62,18 +62,18 @@ namespace Hotel.iOS
             HttpClient httpClient = new HttpClient(new NSUrlSessionHandler());
             httpClient.Timeout = TimeSpan.FromMinutes(10);
 
-            Configuration config = new Configuration
-            {
-                HttpHeadersTimeout = 300,
-                HttpReadTimeout = 300,
-                DiskCacheDuration = TimeSpan.FromDays(360d),
-                TryToReadDiskCacheDurationFromHttpHeaders = false,
-                HttpClient = httpClient,
-                ExecuteCallbacksOnUIThread = true,
-                ClearMemoryCacheOnOutOfMemory = true
-            };
+            //Configuration config = new Configuration
+            //{
+            //    HttpHeadersTimeout = 300,
+            //    HttpReadTimeout = 300,
+            //    DiskCacheDuration = TimeSpan.FromDays(360d),
+            //    TryToReadDiskCacheDurationFromHttpHeaders = false,
+            //    HttpClient = httpClient,
+            //    ExecuteCallbacksOnUIThread = true,
+            //    ClearMemoryCacheOnOutOfMemory = true
+            //};
 
-            ImageService.Instance.Initialize(config);
+            //ImageService.Instance.Initialize(config);
 
             SetUpGeolocation();
 
@@ -102,7 +102,7 @@ namespace Hotel.iOS
         private void CheckLaunchComesFromNotification(NSDictionary launchOptions)
         {
             //Results to true when app launches from a notification
-            if (launchOptions != null && (launchOptions[UIApplication.LaunchOptionsRemoteNotificationKey] != null))
+            if (launchOptions != null && launchOptions.ContainsKey(UIApplication.LaunchOptionsRemoteNotificationKey) && (launchOptions[UIApplication.LaunchOptionsRemoteNotificationKey] != null))
             {
                 //Analytics.TrackEvent("Notification came and the app was closed");
 
@@ -194,13 +194,31 @@ namespace Hotel.iOS
 
         private void SetUpNotifications()
         {
+            //https://stackoverflow.com/questions/69121716/shiny-notificationdelegate-onreceived-not-being-called-on-ios
+
+            //Use Plugin.AzureNotificationhubs
+            //https://github.com/CrossGeeks/AzurePushNotificationPlugin
+
+            //Use Shiny https://github.com/shinyorg/shiny
+
+
+            //https://allanritchie.com/posts/shiny20
+            //https://stackoverflow.com/questions/69121716/shiny-notificationdelegate-onreceived-not-being-called-on-ios
+            //https://github.com/orgs/shinyorg/discussions/1194
+
+            //GitHub: https://github.com/shinyorg/Shiny
+            //Samples: https://samples.shinylib.net
+            //Docs: https://shinylib.net
+            //Blog: https://allanritchie.com
+            //Discussions: https://github.com/shinyorg/shiny/discussions
+
             if (UIDevice.CurrentDevice.CheckSystemVersion(10, 0))
             {
                 UNUserNotificationCenter.Current.RequestAuthorization(UNAuthorizationOptions.Alert | UNAuthorizationOptions.Badge | UNAuthorizationOptions.Sound,
                                                                         (granted, error) =>
                                                                         {
                                                                             if (granted)
-                                                                                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(UIApplication.SharedApplication.RegisterForRemoteNotifications);
+                                                                                MainThread.BeginInvokeOnMainThread(UIApplication.SharedApplication.RegisterForRemoteNotifications);
                                                                         });
             }
             else if (UIDevice.CurrentDevice.CheckSystemVersion(8, 0))
@@ -223,8 +241,21 @@ namespace Hotel.iOS
         {
             try
             {
-                string installationId = AppCenter.GetInstallIdAsync().GetAwaiter().GetResult().ToString();
+                Task.Run(async () => {
 
+                    string token = iOSUtils.ToHexString(deviceToken);
+
+                    ServicesProvider.DeviceInstallationService.Token = token;
+
+                    string installationId = (await AppCenter.GetInstallIdAsync()).ToString();
+
+                    await ServicesProvider.NotificationRegistrationService.RegisterDeviceAsync(new string[] { installationId });
+
+                    await ServicesProvider.NotificationRegistrationService.RefreshRegistrationAsync();
+
+                });
+
+                
                 //Hub = new SBNotificationHub(Urls.GetAzureNotificationHubUrl(), Constants.AzureNotificationHubPath);
 
                 //Hub.UnregisterAll(deviceToken, (error) =>
@@ -252,11 +283,11 @@ namespace Hotel.iOS
         //ProcessNotification(userInfo, false);
         //}
 
-        //https://github.com/MicrosoftDocs/azure-docs/issues/58976
+        //https://github.com/MicrosoftDocs/azure-docs/issues/58976 //Udpate .net7: seems to be working without the export attribute
         [Export("application:didReceiveRemoteNotification:fetchCompletionHandler:")]
         public override void DidReceiveRemoteNotification(UIApplication application, NSDictionary userInfo, Action<UIBackgroundFetchResult> completionHandler)
         {
-            //Notification came and the app is open or closed             
+            //Notification came and the app is open or closed
 
             //if the app is open
             if (UIApplication.SharedApplication.ApplicationState == UIApplicationState.Active)
@@ -295,17 +326,17 @@ namespace Hotel.iOS
                         //If an AlertViewController is visible show snackbar 
                         else if (!string.IsNullOrEmpty(notification.Message))
                         {
-                            //var notificationSnackBar = new TTGSnackbar(notification.Message)
-                            //{
-                            //    BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(255f, 255f, 245f)),
-                            //    MessageTextColor = UIColor.Black,
-                            //    MessageTextAlign = UITextAlignment.Center,
-                            //    Duration = TimeSpan.FromSeconds(5),
-                            //    AnimationType = TTGSnackbarAnimationType.FadeInFadeOut,
-                            //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                            //};
+                            var notificationSnackBar = new TTGSnackbar(notification.Message)
+                            {
+                                BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(255f, 255f, 245f)),
+                                MessageTextColor = UIColor.Black,
+                                MessageTextAlign = UITextAlignment.Center,
+                                Duration = TimeSpan.FromSeconds(5),
+                                AnimationType = TTGSnackbarAnimationType.FadeInFadeOut,
+                                BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                            };
 
-                            //notificationSnackBar.Show();
+                            notificationSnackBar.Show();
                         }
                         else
                         {
@@ -343,7 +374,7 @@ namespace Hotel.iOS
             // This can occur for certain types of temporary interruptions (such as an incoming phone call or SMS message)
             // or when the user quits the application and it begins the transition to the background state.
             // Games should use this method to pause the game.
-            ImageService.Instance.SetExitTasksEarly(true);
+            //ImageService.Instance.SetExitTasksEarly(true);
             DeActivated();
         }
 
@@ -366,7 +397,7 @@ namespace Hotel.iOS
         {
             // Restart any tasks that were paused (or not yet started) while the application was inactive.
             // If the application was previously in the background, optionally refresh the user interface.
-            ImageService.Instance.SetExitTasksEarly(false);
+            //ImageService.Instance.SetExitTasksEarly(false);
             Activated();
             RetryECheckInDocumentsUpload();
         }
@@ -380,13 +411,13 @@ namespace Hotel.iOS
         {
             _ = Task.Run(async () =>
             {
-                await ImageService.Instance.InvalidateCacheAsync(FFImageLoading.Cache.CacheType.Memory);
+                //await ImageService.Instance.InvalidateCacheAsync(FFImageLoading.Cache.CacheType.Memory);
             });
         }
 
         private void SetUpAppCenter()
         {
-            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+            MainThread.BeginInvokeOnMainThread(() =>
             {
                 AppCenter.Start("5f255914-8c24-4302-b67a-84d0d9d62669", new[] { typeof(Crashes), typeof(Analytics) });
             });
