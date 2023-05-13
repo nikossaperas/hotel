@@ -98,15 +98,16 @@ namespace Hotel.iOS.Helpers
                         associatedViewsToDispose.Add(collectionViewCell.BackgroundView);
                     }
                 }
-                else if (view is UIWebView)
-                {
-                    var webView = (UIWebView)view;
-                    if (webView.IsLoading)
-                        webView.StopLoading();
-                    webView.LoadHtmlString(string.Empty, null); // clear display
-                    webView.Delegate = null;
-                    webView.WeakDelegate = null;
-                }
+                //https://github.com/xamarin/Xamarin.Forms/issues/7323
+                //else if (view is UIWebView)
+                //{
+                //    var webView = (UIWebView)view;
+                //    if (webView.IsLoading)
+                //        webView.StopLoading();
+                //    webView.LoadHtmlString(string.Empty, null); // clear display
+                //    webView.Delegate = null;
+                //    webView.WeakDelegate = null;
+                //}
                 else if (view is UIImageView)
                 {
                     var imageView = (UIImageView)view;
