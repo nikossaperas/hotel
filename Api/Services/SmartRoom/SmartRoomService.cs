@@ -135,13 +135,13 @@ namespace Api.Services.SmartRoom
                 headers.Add("loginsession", "9c02e64d4653789a9b21736869662ddc");
                 headers.Add("lid", "5eda600025ae5057181daaa2124f79b7");
                 headers.Add("licenseid", "5eda600025ae5057181daaa2124f79b7");
-                headers.Add("userid", this.ApiConfiguration.Settings.SmartRoomSettings.UserIdPerRoomNumber[roomNumber]);
+                headers.Add("userid", " 0c5223c1b7f53822dd61e21ccaeefa94");
                 headers.Add("User-Agent", "Dalvik/2.1.0 (Linux; U; Android 7.1.2; SM-N975F Build/N2G48H)");
                 headers.Add("Host", "app-service-deu-6dc239d5.ibroadlink.com");
                 headers.Add("Connection", "Keep-Alive");
                 headers.Add("Accept-Encoding", "gzip");
 
-                string url = "https://app-service-deu-6dc239d5.ibroadlink.com/device/control/v2/sdkcontrol?license=XtpgACWuUFcYHaqiEk95t2wiEUaVgDbdm0MtQp5owJTWQbqjHLP46QRO/uZNfe0oclcgXAAAAAAygcbadDq9A72sMSyv3i+zUDfIrMkRKPdWOeDfqdEWwCTBt6/f7KAScKhmP5XJhzUJgVPNWb8gShFuD8z4NFgAsEkbxXTfoUSQjDzWcfVjcAAAAAA=";
+                string url = "https://app-service-deu-6dc239d5.ibroadlink.com/device/control/v2/sdkcontrol?license=XtpgACWuUFcYHaqiEk95t2wiEUaVgDbdm0MtQp5owJTWQbqjHLP46QRO/uZNfe0oclcgXAAAAAAygcbadDq9A72sMSyv3i+zUDfIrMkRKPdWOeDfqdEWwCTBt6/f7KAScKhmP5XJhzUJgVPNWb8gShFuD8z4NFgAsEkbxXTfoUSQjDzWcfVjcAAAAAA=HTTP/1.1";
                 string body = @"{""directive"":{""header"":{""namespace"":""DNA.TransmissionControl"",""name"":""commonControl"",""interfaceVersion"":""2"",""messageId"":""00000000000000000000ec0bae6a9728-1683998827"",""timstamp"":""1683998827""},""endpoint"":{""devicePairedInfo"":{""did"":""00000000000000000000ec0bae6a9728"",""pid"":""0000000000000000000000003a650000"",""mac"":""ec:0b:ae:6a:97:28"",""devicetypeflag"":0,""cookie"":""eyJkZXZpY2UiOnsiaWQiOjEsImtleSI6ImNlNTEzNGFmYTQxODRiNzZkNWMxZDZlNGI1MmFiOWQ3IiwiYWVza2V5IjoiY2U1MTM0YWZhNDE4NGI3NmQ1YzFkNmU0YjUyYWI5ZDciLCJkaWQiOiIwMDAwMDAwMDAwMDAwMDAwMDAwMGVjMGJhZTZhOTcyOCIsInBpZCI6IjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDNhNjUwMDAwIiwibWFjIjoiZWM6MGI6YWU6NmE6OTc6MjgifX0=""},""endpointId"":""00000000000000000000ec0bae6a9728"",""cookie"":{}},""payload"":{""data"":""AgAAACYAygCNkRE2EhISNhE2EhISEhI1EhITERI2ERISEhI2EjUSEhI2EjUSEhISEjYRNhI2ETYSNhMRETYSNhESEhISEhISEhITERI1EhISNhISEhISEhESFDQSEhI1EhISNhI2ETYSNROrko4SNhESEjYSNhISERISNhISExESNRISEhISNRI2EhMRNhM0EhISEhI1EjYSNRI2EjUTERI2EjUSEhISEhISEhISExERNhISEjYREhISEhISEhM1ERISNhISEjYRNhI2ETYSAA0F"",""notpadding"":0}}}";
                 string contentType = "application/x-java-serialized-object";
 
