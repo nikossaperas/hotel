@@ -193,21 +193,40 @@ namespace Api.Services.SmartRoom
             {
                 Dictionary<string, string> headers = new Dictionary<string, string>();
 
+                //Matina
+                //headers.Add("timestamp", "1678545287");
+                //headers.Add("messageId", "1678545287696");
+                //headers.Add("appVersion", "1.7.14");
+                //headers.Add("familyId", "0c5223c10203e1ed2e441af2f29ebd87");
+                //headers.Add("language", "en-us");
+                //headers.Add("licenseid", "5eda600025ae5057181daaa2124f79b7");
+                //headers.Add("requserid", this.ApiConfiguration.Settings.SmartRoomSettings.UserIdPerRoomNumber[roomNumber]);
+                //headers.Add("Accept-Encoding", "gzip");
+                //headers.Add("User-Agent", "okhttp/3.12.1");
+                //headers.Add("loginsession", this.ApiConfiguration.Settings.SmartRoomSettings.LoginSessionPerRoomNumber[roomNumber]);
+                //headers.Add("userid", this.ApiConfiguration.Settings.SmartRoomSettings.UserIdPerRoomNumber[roomNumber]);
+                //headers.Add("Host", "app-service-deu-6dc239d5.ibroadlink.com");
+
+                //string url = "https://app-service-deu-6dc239d5.ibroadlink.com/appsync/group/userprivatedata?action=query";
+                //string body = @"{""mtagList"":[""12345678912345678912345678912345""]}";
+                //string contentType = "application/json";
+
+                //Maou
                 headers.Add("timestamp", "1678545287");
                 headers.Add("messageId", "1678545287696");
                 headers.Add("appVersion", "1.7.14");
                 headers.Add("familyId", "0c5223c10203e1ed2e441af2f29ebd87");
                 headers.Add("language", "en-us");
                 headers.Add("licenseid", "5eda600025ae5057181daaa2124f79b7");
-                headers.Add("requserid", this.ApiConfiguration.Settings.SmartRoomSettings.UserIdPerRoomNumber[roomNumber]);
+                headers.Add("requserid", "0c5223c1b7f53822dd61e21ccaeefa94");
                 headers.Add("Accept-Encoding", "gzip");
                 headers.Add("User-Agent", "okhttp/3.12.1");
-                headers.Add("loginsession", this.ApiConfiguration.Settings.SmartRoomSettings.LoginSessionPerRoomNumber[roomNumber]);
-                headers.Add("userid", this.ApiConfiguration.Settings.SmartRoomSettings.UserIdPerRoomNumber[roomNumber]);
+                headers.Add("loginsession", "9c02e64d4653789a9b21736869662ddc");
+                headers.Add("userid", "0c5223c1b7f53822dd61e21ccaeefa94");
                 headers.Add("Host", "app-service-deu-6dc239d5.ibroadlink.com");
 
                 string url = "https://app-service-deu-6dc239d5.ibroadlink.com/appsync/group/userprivatedata?action=query";
-                string body = @"{""mtagList"":[""12345678912345678912345678912345""]}";
+                string body = @"{""mtagList"":[""0c5223c1b7f53822dd61e21ccaeefa94""]}";
                 string contentType = "application/json";
 
                 var jsonresult = await this.HttpRequestService.PostContnetAsync(url, body, contentType, headers);
