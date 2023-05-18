@@ -11,7 +11,11 @@
     <CodesignKey>Apple Development: Stamatina Kontou (SB7QRMRYK3)</CodesignKey>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <CreatePackage>false</CreatePackage>
+     <CreatePackage>false</CreatePackage>
+    <MtouchLink>SdkOnly</MtouchLink>
+    <MtouchFloat32>true</MtouchFloat32>
+    <CodesignProvision>2024 Hotel Provisioning Distribution Profile</CodesignProvision>
+    <CodesignKey>iPhone Distribution</CodesignKey>
   </PropertyGroup>
   <PropertyGroup>
   <UseMauiEssentials>true</UseMauiEssentials>
