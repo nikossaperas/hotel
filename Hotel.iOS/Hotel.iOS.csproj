@@ -9,6 +9,9 @@
     <CreatePackage>false</CreatePackage>
     <CodesignProvision>2024 ImperiaHotel Development Provisioning Profile</CodesignProvision>
     <CodesignKey>Apple Development: Stamatina Kontou (SB7QRMRYK3)</CodesignKey>
+    <WarningLevel>4</WarningLevel>
+    <MtouchDebug>true</MtouchDebug>
+    <MtouchLink>None</MtouchLink>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
      <CreatePackage>false</CreatePackage>
