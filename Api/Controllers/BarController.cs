@@ -9,7 +9,8 @@ using Framework.Common;
 
 namespace Api.Controllers
 {
-	public class BarController : ControllerBase
+    [Route("{hotelName}/[controller]")]
+    public class BarController : ControllerBase
 	{
 		
 		private IBarService BarService {get;set;}

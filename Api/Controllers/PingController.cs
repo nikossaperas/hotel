@@ -1,22 +1,26 @@
 ﻿using System;
+using Api.Configuration;
 using Framework.Helpers;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 
 namespace Api.Controllers
 {
-	public class PingController: ControllerBase
+    [Route("{hotelName}/[controller]")]
+    public class PingController: ControllerBase
 	{
 		private ILogger<PingController> Logger { get; set; }
+		private IOptionsSnapshot<ApiConfiguration> Options { get; set; }
 
-		public PingController(ILogger<PingController> logger)
+		public PingController(ILogger<PingController> logger,IOptionsSnapshot<ApiConfiguration> options)
 		{
 			this.Logger = logger;
+			this.Options = options;
 		}
 
 		[HttpGet]
-		[Route("Ping")]
 		public IActionResult Ping()
 		{
 			try

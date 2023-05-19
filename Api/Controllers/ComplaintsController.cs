@@ -11,7 +11,8 @@ using System.Collections.Generic;
 
 namespace Api.Controllers
 {
-	public class ComplaintsController : ControllerBase
+    [Route("{hotelName}/[controller]")]
+    public class ComplaintsController : ControllerBase
 	{
 		private IComplaintsService ComplaintsService { get; set; }
 

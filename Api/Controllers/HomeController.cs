@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace Api.Controllers
 {
-    [Route("")]
+    [Route("{hotelName}/[controller]")]
     public class HomeController : Controller
     {
         private IKeyGenerator KeyGenerator { get; set; }
@@ -27,18 +27,18 @@ namespace Api.Controllers
         }
 
         [HttpGet]
-        public IActionResult Home()
+        public IActionResult Home(string hotelName)
         {
             if (this.ApiConfiguration.Settings.ApiSettings.ClientMode)
                 return new JsonResult(Constants.HotelName);
 
-            ViewBag.GoogleMapsAPIKey = Constants.GoogleMapsAPIKey;
-            return View();
+            ViewBag.GoogleMapsAPIKey = Constants.GoogleMapsAPIKey; //TODO:Fix the constants and the jobs!!
+            return View($"{hotelName}/{nameof(Home)}");
         }
 
         [HttpGet]
         [Route("smarthotel")]
-        public async Task<IActionResult> SmartHotelHome()
+        public async Task<IActionResult> SmartHotelHome(string hotelName)
         {
             if (this.ApiConfiguration.Settings.ApiSettings.ClientMode)
                 return new JsonResult(Constants.HotelName);
@@ -65,12 +65,12 @@ namespace Api.Controllers
             }
 
             ViewBag.demoLink = demolink;
-            return View("SmartHotelHome");
+            return View($"{hotelName}/{nameof(SmartHotelHome)}");
         }
 
         [HttpGet]
         [Route("smarthoteldemo")]
-        public async Task<IActionResult> SmartHotelHomeDemo()
+        public async Task<IActionResult> SmartHotelHomeDemo(string hotelName)
         {
             if (this.ApiConfiguration.Settings.ApiSettings.ClientMode)
                 return new JsonResult(Constants.HotelName);
@@ -92,25 +92,25 @@ namespace Api.Controllers
             }
             catch (Exception)
             {
-                return RedirectToAction("SmartHotelHome", "HomeController");
+                return RedirectToAction(nameof(SmartHotelHome), $"{hotelName}/HomeController");
             }
 
             ViewBag.demoLink = demolink;
-            return View("SmartHotelHomeDemo");
+            return View($"{hotelName}/{nameof(SmartHotelHomeDemo)}");
         }
 
         [HttpGet]
         [Route("privacy_policy")]
-        public ActionResult PrivacyPolicy()
+        public ActionResult PrivacyPolicy(string hotelName)
         {
-            return View("privacy_policy_android");
+            return View($"{hotelName}/privacy_policy_android");
         }
 
         [HttpGet]
         [Route("privacy_policy_ios")]
-        public ActionResult PrivacyPolicyiOS()
+        public ActionResult PrivacyPolicyiOS(string hotelName)
         {
-            return View("privacy_policy_ios");
+            return View($"{hotelName}/privacy_policy_ios");
         }
     }
 }

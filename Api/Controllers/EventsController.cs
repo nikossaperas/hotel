@@ -6,7 +6,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers
 {
-	public class EventsController: ControllerBase
+    [Route("{hotelName}/[controller]")]
+    public class EventsController: ControllerBase
 	{
 		private IEventsService EventsService { get; set; }
 

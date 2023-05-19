@@ -19,6 +19,7 @@ using Autofac.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.EntityFrameworkCore;
+using Api.Middlewares;
 
 namespace Api
 {
@@ -67,6 +68,7 @@ namespace Api
 
 			services.Configure<ConsoleLifetimeOptions>(options => options.SuppressStatusMessages = true);
 			services.Configure<ApiConfiguration>(Configuration);
+			services.Configure<ImperialHotelSettings>(Configuration.GetSection("ImperialHotelSettings"));
 
 			services.AddAuthorization();
 
@@ -118,7 +120,9 @@ namespace Api
 
 			app.UseRouting();
 
-			app.UseAuthorization();
+			app.UseOptionsConfigurationMiddleware();
+
+            app.UseAuthorization();
 
 			app.UseEndpoints(endpoints =>
 			{

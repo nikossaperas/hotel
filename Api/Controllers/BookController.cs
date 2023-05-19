@@ -7,7 +7,8 @@ using System.Threading.Tasks;
 
 namespace Api.Controllers
 {
-	public class BookController : ControllerBase
+    [Route("{hotelName}/[controller]")]
+    public class BookController : ControllerBase
 	{
 		private IBookService BookService { get; set; }
 

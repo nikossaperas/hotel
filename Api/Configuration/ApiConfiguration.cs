@@ -9,4 +9,9 @@
 			this.Settings = new Settings();
 		}
 	}
+
+	public class ImperialHotelSettings : Settings
+	{
+
+	}
 }

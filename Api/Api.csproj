@@ -85,6 +85,9 @@
     <None Remove="Views\HotelServicesCostEvaluation\" />
     <None Remove="Views\Clients\" />
     <None Remove="Services\SmartRoom\" />
+    <None Remove="Middlewares\" />
+    <None Remove="Views\Home\ImperialHotel\" />
+    <None Remove="Views\Shared\ImperialHotel\" />
   </ItemGroup>
 
   <ItemGroup>
@@ -111,6 +114,9 @@
     <Folder Include="Views\HotelServicesCostEvaluation\" />
     <Folder Include="Views\Clients\" />
     <Folder Include="Services\SmartRoom\" />
+    <Folder Include="Middlewares\" />
+    <Folder Include="Views\Home\ImperialHotel\" />
+    <Folder Include="Views\Shared\ImperialHotel\" />
   </ItemGroup>
 
   <ItemGroup>

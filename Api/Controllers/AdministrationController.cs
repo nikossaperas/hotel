@@ -13,8 +13,8 @@ using Microsoft.AspNetCore.Http;
 
 namespace Api.Controllers
 {
-	[Route("[controller]")]
-	public class AdministrationController : ControllerBase
+    [Route("{hotelName}/[controller]")]
+    public class AdministrationController : ControllerBase
 	{	
 		private IIdentityService IdentityService { get; set; }
 

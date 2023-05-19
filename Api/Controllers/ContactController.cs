@@ -7,8 +7,8 @@ using Microsoft.Extensions.Options;
 
 namespace Api.Controllers
 {
-	[Route("")]
-	public class ContactController : Controller
+    [Route("{hotelName}/[controller]")]
+    public class ContactController : Controller
 	{
 		private IMailerService MailerService { get; set; }
 		private ApiConfiguration ApiConfiguration { get; set; }
@@ -20,7 +20,6 @@ namespace Api.Controllers
 		}
 
 		[HttpPost]
-		[Route("Contact")]
 		public IActionResult Contact(Contact contact)
 		{
 			try

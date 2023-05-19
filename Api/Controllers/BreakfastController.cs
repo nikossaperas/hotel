@@ -13,7 +13,8 @@ using System.Collections.Generic;
 
 namespace Api.Controllers
 {
-	public class BreakfastController : ControllerBase
+    [Route("{hotelName}/[controller]")]
+    public class BreakfastController : ControllerBase
 	{
 		private IBreakfastService BreakfastMenuService { get; set; }
 		private ILogger<BreakfastController> Logger { get; set; }

@@ -11,7 +11,8 @@ using System.IO;
 
 namespace Api.Controllers
 {
-	public class ECheckInController : ControllerBase
+    [Route("{hotelName}/[controller]")]
+    public class ECheckInController : ControllerBase
 	{  
 		private IECheckInService ECheckInService {get;set;}
 
