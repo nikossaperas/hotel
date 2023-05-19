@@ -60,28 +60,34 @@ namespace Api.Services.PMS
                 await PrepareSession(cookieValue);
 
                 foreach (string PMSreservationId in PMSreservationIds)
-                {
-                    bool isGroupReservation = await GetIsGroupReservation(cookieValue, int.Parse(PMSreservationId));
-                    if (isGroupReservation)
-                        continue;
-
-                    GetExistingReservationDataResponse getExistingReservationDataResponse = await GetExistingReservationData(cookieValue, int.Parse(PMSreservationId));
-                    GetWindowMetadataResponse getWindowMetadataResponse = await GetWindowMetadata(cookieValue);
-
-                    Status reservationConfirmedStatus = getExistingReservationDataResponse.records.statuses.FirstOrDefault(s => s.title == "Checked-in");
-
-                    if (reservationConfirmedStatus != null && getExistingReservationDataResponse.records.reservation.reservationStatusId == reservationConfirmedStatus.id)
+                { 
+                    try
                     {
-                        Framework.Models.Reservation checkedInReservation = new Framework.Models.Reservation
+                        bool isGroupReservation = await GetIsGroupReservation(cookieValue, int.Parse(PMSreservationId));
+                        if (isGroupReservation)
+                            continue;
+
+                        GetExistingReservationDataResponse getExistingReservationDataResponse = await GetExistingReservationData(cookieValue, int.Parse(PMSreservationId));
+                        GetWindowMetadataResponse getWindowMetadataResponse = await GetWindowMetadata(cookieValue);
+
+                        Status reservationConfirmedStatus = getExistingReservationDataResponse.records.statuses.FirstOrDefault(s => s.title == "Checked-in");
+                        if (reservationConfirmedStatus != null && getExistingReservationDataResponse.records.reservation.reservationStatusId == reservationConfirmedStatus.id)
                         {
-                            ReservationCode = GetReservationCode(),
-                            EMail = getExistingReservationDataResponse.records.customer.email.ToString(),
-                            CheckInDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateFrom.ToString("dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture)),
-                            CheckOutDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateTo.ToString("dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture)),
-                            RoomNumber = getWindowMetadataResponse.records.rooms.FirstOrDefault(r => r.id == getExistingReservationDataResponse.records.reservation.roomId)?.title?.ToString().Split(' ').FirstOrDefault()?.Trim(),
-                            PMSReservationId = PMSreservationId
-                        };
-                        results.Add(checkedInReservation);
+                            Framework.Models.Reservation checkedInReservation = new Framework.Models.Reservation
+                            {
+                                ReservationCode = GetReservationCode(),
+                                EMail = getExistingReservationDataResponse.records.customer.email.ToString(),
+                                CheckInDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateFrom.ToString("dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture)),
+                                CheckOutDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateTo.ToString("dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture)),
+                                RoomNumber = getWindowMetadataResponse.records.rooms.FirstOrDefault(r => r.id == getExistingReservationDataResponse.records.reservation.roomId)?.title?.ToString().Split(' ').FirstOrDefault()?.Trim(),
+                                PMSReservationId = PMSreservationId
+                            };
+                            results.Add(checkedInReservation);
+                        }
+                    }
+                    catch(Exception ex)
+                    {
+                        this.Logger.LogError(ex, ex.Message);
                     }
                 }
 
