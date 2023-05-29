@@ -181,7 +181,7 @@ namespace Api.Services.Reservations
 
 			int daysoffset = this.ApiConfiguration.Settings.PmsSettings.SendEmailBeforeCheckInDays;
 
-			foreach (Reservation reservation in comletedReservationsWithUnsentMail.OrderBy(r=>r.CheckInDate))
+			foreach (Reservation reservation in comletedReservationsWithUnsentMail.Where(r=>r.EMail != "test@gmail.com").OrderBy(r=>r.CheckInDate))
 			{
 				string recepientMail = reservation.EMail;
 				if (!this.ApiConfiguration.Settings.PmsSettings.SendEmailsEnabled)
