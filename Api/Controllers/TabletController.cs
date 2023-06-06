@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Http;
 
 namespace Api.Controllers
 {
-    [Route("[controller]")]
+    [Route("{hotelName}/[controller]")]
     public class TabletController : ControllerBase
     {
         ITabletService TabletService { get; set; }

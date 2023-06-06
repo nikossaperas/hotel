@@ -6,7 +6,7 @@ using System;
 
 namespace Api.Services.InMemoryCache
 {
-	public class StripeCache : IInMemoryCache<PaymentRequest>
+	public class StripeCache : CacheBase, IInMemoryCache<PaymentRequest>
 	{
 		private ILogger<StripeCache> Logger { get; set; }
 		private IMemoryCache MemoryCache { get; set; }

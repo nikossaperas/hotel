@@ -12,22 +12,22 @@ using Api.Interfaces;
 using Framework.Common;
 using Polly.Retry;
 using Polly.Wrap;
+using Autofac.Features.Indexed;
+using Framework.Interfaces;
 
 namespace Api.Services.Polly
 {
-
-
-    public class PollyService : IPollyService
+    public class PollyService : ServiceBase, IPollyService
     {
         private List<IAsyncPolicy> Policies { get; set; }
         private ILogger<PollyService> Logger { get; set; }
         private IMailerService MailerService { get; set; }
-        private ApiConfiguration ApiConfiguration { get; set; }
+        private IHotelServicesConfigurationService HotelServicesConfigurationService { get; set; }
 
-        public PollyService(ILogger<PollyService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IMailerService mailerService)
+        public PollyService(ILogger<PollyService> logger, IMailerService mailerService, IHotelServicesConfigurationService HotelServicesConfigurationService, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
         {
-            this.ApiConfiguration = apiConfiguration.Value;
             this.MailerService = mailerService;
+            this.HotelServicesConfigurationService = HotelServicesConfigurationService;
             Policies = new List<IAsyncPolicy>();
             Logger = logger;
         }
@@ -226,7 +226,7 @@ namespace Api.Services.Polly
             sb.AppendLine($"Exception Type: [{exception.GetType()}]<br/>");
             sb.AppendLine($"DateTime: [{DateTime.UtcNow}] <br/>");
 
-            await this.MailerService.Send(nameof(PollyService), sb.ToString(), Constants.ApplicationMailerFrom, Constants.ApplicationMailerFrom);
+            await this.MailerService.Send(nameof(PollyService), sb.ToString(), this.HotelServicesConfigurationService.GetHotelConstants().ApplicationMailerFrom, this.HotelServicesConfigurationService.GetHotelConstants().ApplicationMailerFrom);
         }
     }
 }

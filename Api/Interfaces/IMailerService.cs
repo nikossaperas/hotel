@@ -7,5 +7,6 @@ namespace Api.Interfaces
 	{
 		Task<bool> Send(string subject,string body, string from, string to);
 		Task<bool> SendWithAttachements(string subject, string body, string from, string to, Tuple<string, byte[]>[] files);
-	}
+		string GetAdministratorEmail();
+    }
 }

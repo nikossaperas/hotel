@@ -9,22 +9,23 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Api.Services.HotelServices;
 
 namespace Api.Controllers
 {
+    [Route("{hotelName}/[controller]")]
     public class HotelServicesCostEvaluationController : Controller
     {
         private ILogger<HotelServicesCostEvaluationController> Logger { get; set; }
         private IHotelServicesCostEvaluationService HotelServicesCostEvaluationService { get; set; }
-        private ApiConfiguration ApiConfiguration { get; set; }
+        private IHotelServicesConfigurationService HotelServicesConfigurationService { get; set; }
 
-        public HotelServicesCostEvaluationController(IOptionsSnapshot<ApiConfiguration> applicationConfiguration,ILogger<HotelServicesCostEvaluationController> logger, IHotelServicesCostEvaluationService hotelServicesCostEvaluationService)
+        public HotelServicesCostEvaluationController(ILogger<HotelServicesCostEvaluationController> logger, IHotelServicesCostEvaluationService hotelServicesCostEvaluationService, IHotelServicesConfigurationService hotelServicesConfigurationService)
         {
             this.Logger = logger;
             this.HotelServicesCostEvaluationService = hotelServicesCostEvaluationService;
-            this.ApiConfiguration = applicationConfiguration.Value;
+            this.HotelServicesConfigurationService = hotelServicesConfigurationService;
         }
-
 
         [HttpPost]
         [Route("HotelServicesCostEvaluation/GetTransferRequestCost")]
@@ -49,8 +50,8 @@ namespace Api.Controllers
         {
             try
             {
-                ViewBag.GoogleMapsAPIKey = Constants.GoogleMapsAPIKey;
-                ViewBag.Areas = this.ApiConfiguration.Settings.CostEvaluationSettings.TransferRequestSquareBasedMapSettings;
+                ViewBag.GoogleMapsAPIKey = this.HotelServicesConfigurationService.GetHotelConstants().GoogleMapsAPIKey;
+                ViewBag.Areas = this.HotelServicesCostEvaluationService.GetTransferRequestSquareBasedMapSettings();
                 return View();
             }
             catch (Exception)
@@ -83,7 +84,7 @@ namespace Api.Controllers
             try
             {
                 bool success = await this.HotelServicesCostEvaluationService.ClearMapSquareAreasPolygons();
-                return success?Ok(success) :Problem();
+                return success ? Ok(success) : Problem();
             }
             catch (Exception)
             {
@@ -109,35 +110,35 @@ namespace Api.Controllers
 
         [HttpGet]
         [Route("GetMapAreasCost")]
-		//[RequireHttps]
-		public async Task<IActionResult> GetMapAreasCost(string areaA,string areaB)
+        //[RequireHttps]
+        public async Task<IActionResult> GetMapAreasCost(string areaA, string areaB)
         {
             try
             {
-				var mapAreasCost = await this.HotelServicesCostEvaluationService.GetMapAreasCost(areaA,areaB);
-				return Ok(mapAreasCost);
-			}
+                var mapAreasCost = await this.HotelServicesCostEvaluationService.GetMapAreasCost(areaA, areaB);
+                return Ok(mapAreasCost);
+            }
             catch (Exception)
             {
-				return StatusCode(StatusCodes.Status500InternalServerError);
-			}
+                return StatusCode(StatusCodes.Status500InternalServerError);
+            }
         }
 
-		[HttpPost]
-		[Route("SaveMapAreasCosts")]
-		//[RequireHttps]
-		public async Task<IActionResult> SaveMapAreasCosts([FromBody] MapAreasCostItem mapAreaCostItem)
-		{
+        [HttpPost]
+        [Route("SaveMapAreasCosts")]
+        //[RequireHttps]
+        public async Task<IActionResult> SaveMapAreasCosts([FromBody] MapAreasCostItem mapAreaCostItem)
+        {
             try
             {
-				await this.HotelServicesCostEvaluationService.SaveMapAreasCost(mapAreaCostItem);
-				return Ok();
-			}
+                await this.HotelServicesCostEvaluationService.SaveMapAreasCost(mapAreaCostItem);
+                return Ok();
+            }
             catch (Exception)
             {
-				return StatusCode(StatusCodes.Status500InternalServerError);
-			}		 
-		}
-	}
+                return StatusCode(StatusCodes.Status500InternalServerError);
+            }
+        }
+    }
 }
 

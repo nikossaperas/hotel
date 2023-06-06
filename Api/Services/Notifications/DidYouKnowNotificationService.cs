@@ -9,91 +9,92 @@ using System.Linq;
 using System.Threading.Tasks;
 using Framework.Common;
 using Framework.Models;
+using Autofac.Features.Indexed;
+using Framework.Interfaces;
 
 namespace Api.Services.Notifications
 {
-	public class DidYouKnowNotificationService : IDidYouKnowNotificationService
-	{
-		private ILogger<DidYouKnowNotificationService> Logger { get; set; }
-		private ApiConfiguration ApiConfiguration { get; set; }
-		private IAzureNotificationsService AzureNotificationsService { get; set; }
-		private INotificationsPersistenceService NotificationsService { get; set; }
-		private IReservationService ReservationsService { get; set; }
+    public class DidYouKnowNotificationService : ServiceBase, IDidYouKnowNotificationService
+    {
+        private ILogger<DidYouKnowNotificationService> Logger { get; set; }
 
-		public DidYouKnowNotificationService(IAzureNotificationsService azureNotificationsService, IReservationService reservationsService, INotificationsPersistenceService notificationsService, IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<DidYouKnowNotificationService> logger)
-		{
-			ApiConfiguration = applicationConfiguration.Value;
-			Logger = logger;
-			AzureNotificationsService = azureNotificationsService;
-			NotificationsService = notificationsService;
-			ReservationsService = reservationsService;
-		}
+        private IAzureNotificationsService AzureNotificationsService { get; set; }
+        private INotificationsPersistenceService NotificationsService { get; set; }
+        private IReservationService ReservationsService { get; set; }
 
-		public async Task SendDidYouKnowNotificationToCustomers()
-		{
-			try
-			{
-				IList<Reservation> runningReservations = (await this.ReservationsService.GetRunningReservations()).ToList();
+        public DidYouKnowNotificationService(IAzureNotificationsService azureNotificationsService, IReservationService reservationsService, INotificationsPersistenceService notificationsService, ILogger<DidYouKnowNotificationService> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
+        {
+            Logger = logger;
+            AzureNotificationsService = azureNotificationsService;
+            NotificationsService = notificationsService;
+            ReservationsService = reservationsService;
+        }
 
-				foreach (Reservation runningReservation in runningReservations)
-				{
-					int daysofStay = (runningReservation.CheckOutDate.Date - runningReservation.CheckInDate.Date).Days;
+        public async Task SendDidYouKnowNotificationToCustomers()
+        {
+            try
+            {
+                IList<Reservation> runningReservations = (await this.ReservationsService.GetRunningReservations()).ToList();
 
-					//Sending the notification in the middle of the reservation in case of even days and one day before in case of odd!
-					int daysToAdd = (int)Math.Floor((daysofStay / 2.0));
+                foreach (Reservation runningReservation in runningReservations)
+                {
+                    int daysofStay = (runningReservation.CheckOutDate.Date - runningReservation.CheckInDate.Date).Days;
 
-					var shouldSendDate = runningReservation.CheckInDate.Date.AddDays(daysToAdd);
+                    //Sending the notification in the middle of the reservation in case of even days and one day before in case of odd!
+                    int daysToAdd = (int)Math.Floor((daysofStay / 2.0));
 
-					if (shouldSendDate.Date == Utils.GetCurrentLocalDateTime().Date)
-					{
-						//InstallationIds for every ReservationCode
-						IList<ClientInstallation> clientInstallations = (await ReservationsService.GetInstallationsForReservationCode(runningReservation.ReservationCode)).ToList();
+                    var shouldSendDate = runningReservation.CheckInDate.Date.AddDays(daysToAdd);
 
-						foreach (string tag in clientInstallations.Select(ci => ci.InstallationId))
-						{
+                    if (shouldSendDate.Date == Utils.GetCurrentLocalDateTime().Date)
+                    {
+                        //InstallationIds for every ReservationCode
+                        IList<ClientInstallation> clientInstallations = (await ReservationsService.GetInstallationsForReservationCode(runningReservation.ReservationCode)).ToList();
+
+                        foreach (string tag in clientInstallations.Select(ci => ci.InstallationId))
+                        {
                             bool isDidYouKnowNotificationSent = await this.NotificationsService.ClientNotificationExists(tag, Enums.NotificationType.DidYouKnow);
                             if (isDidYouKnowNotificationSent)
                                 continue;
 
                             //Sending notification to specific instalationId(tag)!
                             this.Logger.LogInformation($"Sending DidYouKnow notification on {Utils.GetCurrentLocalDateTime():dd/MM/yyyy HH:mm} to tag: {tag}");
-							await this.AzureNotificationsService.SendDidYouKnowNotification("Did you know?", tag);
+                            await this.AzureNotificationsService.SendDidYouKnowNotification("Did you know?", tag);
 
-                            await this.NotificationsService.SaveClientNotification(tag,Utils.GetCurrentLocalDateTime().Date, Enums.NotificationType.DidYouKnow);
+                            await this.NotificationsService.SaveClientNotification(tag, Utils.GetCurrentLocalDateTime().Date, Enums.NotificationType.DidYouKnow);
                         }
-					}
-				}
-			}
-			catch (Exception ex)
-			{
-				Logger.LogError(ex, ex.Message);
-			}
-		}
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, ex.Message);
+            }
+        }
 
-		public async Task SendDidYouKnowNotificationToEmail(string email)
-		{
-			try
-			{
-				IList<Reservation> reservationsForEmail = (await ReservationsService.GetReservationsForEmail(email)).ToList();
+        public async Task SendDidYouKnowNotificationToEmail(string email)
+        {
+            try
+            {
+                IList<Reservation> reservationsForEmail = (await ReservationsService.GetReservationsForEmail(email)).ToList();
 
-				foreach (Reservation reservationForEmail in reservationsForEmail)
-				{
-					//InstallationIds for every ReservationCode
-					IList<ClientInstallation> clientInstallations = (await this.ReservationsService.GetInstallationsForReservationCode(reservationForEmail.ReservationCode)).ToList();
+                foreach (Reservation reservationForEmail in reservationsForEmail)
+                {
+                    //InstallationIds for every ReservationCode
+                    IList<ClientInstallation> clientInstallations = (await this.ReservationsService.GetInstallationsForReservationCode(reservationForEmail.ReservationCode)).ToList();
 
-					foreach (string tag in clientInstallations.Select(ci => ci.InstallationId))
-					{
-						//Sending notification to specific instalationId(tag)!
-						this.Logger.LogInformation($"Sending DidYouKnow notification on {Utils.GetCurrentLocalDateTime():dd/MM/yyyy HH:mm} to tag: {tag}");
-						await this.AzureNotificationsService.SendDidYouKnowNotification("Did you know?", tag);
-					}
+                    foreach (string tag in clientInstallations.Select(ci => ci.InstallationId))
+                    {
+                        //Sending notification to specific instalationId(tag)!
+                        this.Logger.LogInformation($"Sending DidYouKnow notification on {Utils.GetCurrentLocalDateTime():dd/MM/yyyy HH:mm} to tag: {tag}");
+                        await this.AzureNotificationsService.SendDidYouKnowNotification("Did you know?", tag);
+                    }
 
-				}
-			}
-			catch (Exception ex)
-			{
-				Logger.LogError(ex, ex.Message);
-			}
-		}
-	}
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, ex.Message);
+            }
+        }
+    }
 }

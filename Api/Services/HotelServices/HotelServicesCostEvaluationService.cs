@@ -6,7 +6,10 @@ using System.Net.WebSockets;
 using System.Threading.Tasks;
 using Api.Configuration;
 using Api.Interfaces;
+using Autofac.Features.Indexed;
 using Dapper;
+using Framework.Common;
+using Framework.Interfaces;
 using Framework.Models;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -16,10 +19,10 @@ using Newtonsoft.Json;
 
 namespace Api.Services.HotelServices
 {
-    public class HotelServicesCostEvaluationService : IHotelServicesCostEvaluationService
+    public class HotelServicesCostEvaluationService : ServiceBase, IHotelServicesCostEvaluationService
     {
         private ILogger<HotelServicesCostEvaluationService> Logger { get; set; }
-        private ApiConfiguration ApiConfiguration { get; set; }
+
 
         private const int totalSquares = 30;
         private const double SquareKMDimstance = 0.5;
@@ -27,10 +30,9 @@ namespace Api.Services.HotelServices
         private const double StartingTopLeftCornerLng = 25.29507303610241;
         private const int ommitSquaresBelowRow = 23;
 
-        public HotelServicesCostEvaluationService(ILogger<HotelServicesCostEvaluationService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration)
+        public HotelServicesCostEvaluationService(ILogger<HotelServicesCostEvaluationService> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
         {
             this.Logger = logger;
-            this.ApiConfiguration = apiConfiguration.Value;
         }
 
         public async Task<TransferRequestCostResponse> EvaluateTransferRequestCost(double fromLat, double fromLng, double toLat, double toLng)
@@ -106,6 +108,11 @@ namespace Api.Services.HotelServices
             }
 
             await SaveMapAreasCostsToDatabase(existingcosts);
+        }
+
+        public Dictionary<string,MapSquareAreaConfiguration> GetTransferRequestSquareBasedMapSettings()
+        {
+            return this.ApiConfiguration.Settings.CostEvaluationSettings.TransferRequestSquareBasedMapSettings;
         }
 
         #region Circles Based Implementation

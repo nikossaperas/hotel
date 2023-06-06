@@ -1,11 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Security.Policy;
+using Api.Interfaces;
 
 namespace Api.Configuration
 {
-    public class Settings
+    public class Settings: ISettings
     {
+        public string HotelName { get; set; }
+
         public ApiSettings ApiSettings { get; set; }
 
         public ConnectionStrings ConnectionStrings { get; set; }

@@ -9,7 +9,8 @@ using Microsoft.Extensions.Localization;
 
 namespace Api.Controllers
 {
-	public class HotelController : Controller
+    [Route("{hotelName}/[controller]")]
+    public class HotelController : Controller
 	{
 		private IStringLocalizer<HotelController> Localizer { get; set; }
 		private IWebHostEnvironment WebHostEnvironment { get; set; }

@@ -13,17 +13,20 @@ using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Logging;
 using Microsoft.AspNetCore.Mvc.ViewEngines;
 using Api.Interfaces;
+using Autofac.Features.Indexed;
+using Framework.Common;
+using Framework.Interfaces;
 
 namespace Api.Services.ViewRender
 {
-	public class ViewRenderService : IViewRenderService
-	{
+	public class ViewRenderService : ServiceBase, IViewRenderService
+    {
 		private IRazorViewEngine RazorViewEngine;
 		private ILogger<ViewRenderService> Logger { get; set; }
 		private IServiceProvider ServiceProvider { get; set; }
 
-		public ViewRenderService(IRazorViewEngine razorViewEngine, IServiceProvider serviceProvider, ILogger<ViewRenderService> logger)
-		{
+		public ViewRenderService(IRazorViewEngine razorViewEngine, IServiceProvider serviceProvider, ILogger<ViewRenderService> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
+        {
 			this.RazorViewEngine = razorViewEngine;
 			this.ServiceProvider = serviceProvider;
 			this.Logger = logger;

@@ -5,7 +5,7 @@ using System;
 using Framework.Models;
 namespace Api.Services.InMemoryCache
 {
-	public class BarProductsCache : IInMemoryCache<BarProducts>
+	public class BarProductsCache : CacheBase, IInMemoryCache<BarProducts>
 	{
 		private static string BarProductsKey = "BarProductsKey";
 		private ILogger<BarProductsCache> Logger { get; set; }

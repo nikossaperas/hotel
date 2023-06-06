@@ -10,18 +10,20 @@ using System.Threading.Tasks;
 
 namespace Api.Controllers
 {
-    [Route("[controller]")]
+    [Route("{hotelName}/[controller]")]
     public class HotelServicesAdministrationController : Controller
     {
         private IFirebaseAuthService FirebaseAuthService { get; set; }
         private IHotelServices HotelServices { get; set; }
         private IComplaintsService ComplaintsService { get; set; }
+        private IHotelServicesConfigurationService HotelServicesConfigurationService { get; set; }
 
-        public HotelServicesAdministrationController(IHotelServices hotelServices, IFirebaseAuthService firebaseAuthService, IComplaintsService complaintsService)
+        public HotelServicesAdministrationController(IHotelServicesConfigurationService hotelServicesConfigurationService, IHotelServices hotelServices, IFirebaseAuthService firebaseAuthService, IComplaintsService complaintsService)
         {
             this.HotelServices = hotelServices;
             this.FirebaseAuthService = firebaseAuthService;
             this.ComplaintsService = complaintsService;
+            this.HotelServicesConfigurationService = hotelServicesConfigurationService;
         }
 
         [HttpGet]
@@ -133,7 +135,7 @@ namespace Api.Controllers
         public IActionResult TransferReuqestsMonitor()
         {
             ViewBag.RequestType = "Transfer Requests";
-            ViewBag.GoogleMapsAPIKey = Constants.GoogleMapsAPIKey;
+            ViewBag.GoogleMapsAPIKey = this.HotelServicesConfigurationService.GetHotelConstants().GoogleMapsAPIKey;
             return View();
         }
 
@@ -143,7 +145,7 @@ namespace Api.Controllers
         //[RequireHttps]
         public IActionResult WineReuqestsMonitor()
         {
-            ViewBag.RequestType = "Bar Requests";             
+            ViewBag.RequestType = "Bar Requests";
             return View();
         }
 

@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Api.Controllers
 {
-	[Route("[controller]")]
+	[Route("{hotelName}/[controller]")]
 	public class HotelConfigurationController: ControllerBase
 	{
 		private IHotelServicesConfigurationService HotelServicesConfigurationService { get; set; }

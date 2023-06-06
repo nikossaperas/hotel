@@ -6,6 +6,7 @@ using Api.Configuration;
 using Api.Controllers;
 using Api.Helpers.Concurrency;
 using Api.Interfaces;
+using Autofac.Features.Indexed;
 using Framework.Common;
 using Framework.Helpers;
 using Framework.Interfaces;
@@ -17,7 +18,7 @@ using Newtonsoft.Json;
 
 namespace Api.Services.HotelServices
 {
-    public class HotelServices : IHotelServices
+    public class HotelServices : ServiceBase, IHotelServices
     {
         private ILogger<HotelServices> Logger { get; set; }
         private IFirebaseAuthService FirebaseAuthService { get; set; }
@@ -25,9 +26,9 @@ namespace Api.Services.HotelServices
         private IAzureNotificationsService AzureNotificationsService { get; set; }
         private IThreadSafetyGuard<string, ServiceRequestUpdate> ThreadSafetyGuard { get; set; }
         private IStringLocalizer<HotelController> Localizer { get; set; }
-        private ApiConfiguration ApiConfiguration { get; set; }
+        private IHotelServicesConfigurationService HotelServicesConfigurationService { get; set; }
 
-        public HotelServices(IOptionsSnapshot<ApiConfiguration> apiConfiguration,IStringLocalizer<HotelController> localizer, IAzureNotificationsService azureNotificationsService, IThreadSafetyGuard<string, ServiceRequestUpdate> threadSafetyGuard, ILogger<HotelServices> logger, IFirebaseAuthService firebaseAuthService, IFirebaseRestClientService firebaseRestClientService)
+        public HotelServices(IHotelServicesConfigurationService hotelServicesConfigurationService, IStringLocalizer<HotelController> localizer, IAzureNotificationsService azureNotificationsService, IThreadSafetyGuard<string, ServiceRequestUpdate> threadSafetyGuard, ILogger<HotelServices> logger, IFirebaseAuthService firebaseAuthService, IFirebaseRestClientService firebaseRestClientService, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
         {
             this.Logger = logger;
             this.FirebaseAuthService = firebaseAuthService;
@@ -35,14 +36,14 @@ namespace Api.Services.HotelServices
             this.ThreadSafetyGuard = threadSafetyGuard;
             this.AzureNotificationsService = azureNotificationsService;
             this.Localizer = localizer;
-            this.ApiConfiguration = apiConfiguration.Value;
+            this.HotelServicesConfigurationService = hotelServicesConfigurationService;
         }
 
         public async Task ClearServiceRequests<T>() where T : IRequestModel
         {
             try
             {
-                List<T> entries = await this.FirebaseRestClientService.GetCollectionItems<T>(Utils.GetFirebaseCollectionPath<T>());
+                List<T> entries = await this.FirebaseRestClientService.GetCollectionItems<T>(Utils.GetFirebaseCollectionPath<T>(this.HotelServicesConfigurationService.GetHotelConstants()));
 
                 //Remove all service requests that made two days before
                 List<T> entriesForRemoval = entries.Where(m => (Utils.GetCurrentLocalDateTime() - Utils.GetDateFromUnixTimeMilliseconds(m.RequestTime)).TotalHours >= 48).ToList();
@@ -228,7 +229,7 @@ namespace Api.Services.HotelServices
                     {
                         case nameof(AmenitiesRequest):
                             {
-                                collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<AmenitiesRequest>(requestKey);
+                                collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<AmenitiesRequest>(this.HotelServicesConfigurationService.GetHotelConstants(),requestKey);
 
                                 currentModel = await this.FirebaseRestClientService.GetCollectionItem<AmenitiesRequest>(collectionItemUrlPath);
 
@@ -238,7 +239,7 @@ namespace Api.Services.HotelServices
                             }
                         case nameof(DoNotDisturbRequest):
                             {
-                                collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<DoNotDisturbRequest>(requestKey);
+                                collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<DoNotDisturbRequest>(this.HotelServicesConfigurationService.GetHotelConstants(),requestKey);
 
                                 currentModel = await this.FirebaseRestClientService.GetCollectionItem<DoNotDisturbRequest>(collectionItemUrlPath);
 
@@ -248,7 +249,7 @@ namespace Api.Services.HotelServices
                             }
                         case nameof(EarlyCheckInRequest):
                             {
-                                collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<EarlyCheckInRequest>(requestKey);
+                                collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<EarlyCheckInRequest>(this.HotelServicesConfigurationService.GetHotelConstants(),requestKey);
 
                                 currentModel = await this.FirebaseRestClientService.GetCollectionItem<EarlyCheckInRequest>(collectionItemUrlPath);
 
@@ -258,7 +259,7 @@ namespace Api.Services.HotelServices
                             }
                         case nameof(LateCheckOutRequest):
                             {
-                                collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<LateCheckOutRequest>(requestKey);
+                                collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<LateCheckOutRequest>(this.HotelServicesConfigurationService.GetHotelConstants(),requestKey);
 
                                 currentModel = await this.FirebaseRestClientService.GetCollectionItem<LateCheckOutRequest>(collectionItemUrlPath);
 
@@ -268,7 +269,7 @@ namespace Api.Services.HotelServices
                             }
                         case nameof(BaggageRequest):
                             {
-                                collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<BaggageRequest>(requestKey);
+                                collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<BaggageRequest>(this.HotelServicesConfigurationService.GetHotelConstants(),requestKey);
 
                                 currentModel = await this.FirebaseRestClientService.GetCollectionItem<BaggageRequest>(collectionItemUrlPath);
 
@@ -357,7 +358,7 @@ namespace Api.Services.HotelServices
                     {
                         case nameof(MealRequest):
                             {
-                                collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<MealRequest>(requestKey);
+                                collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<MealRequest>(this.HotelServicesConfigurationService.GetHotelConstants(),requestKey);
                                 currentModel = await this.FirebaseRestClientService.GetCollectionItem<MealRequest>(collectionItemUrlPath);
                                 currentStatus = (int)((MealRequest)currentModel).Status;
                                 installationId = ((MealRequest)currentModel).InstallationId;
@@ -375,7 +376,7 @@ namespace Api.Services.HotelServices
                             }
                         case nameof(BreakfastRequest):
                             {
-                                collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<BreakfastRequest>(requestKey);
+                                collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<BreakfastRequest>(this.HotelServicesConfigurationService.GetHotelConstants(),requestKey);
                                 currentModel = await this.FirebaseRestClientService.GetCollectionItem<BreakfastRequest>(collectionItemUrlPath);
                                 currentStatus = (int)((BreakfastRequest)currentModel).Status;
                                 installationId = ((BreakfastRequest)currentModel).InstallationId;
@@ -393,7 +394,7 @@ namespace Api.Services.HotelServices
                             }
                         case nameof(WineRequest):
                             {
-                                collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<WineRequest>(requestKey);
+                                collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<WineRequest>(this.HotelServicesConfigurationService.GetHotelConstants(),requestKey);
                                 currentModel = await this.FirebaseRestClientService.GetCollectionItem<WineRequest>(collectionItemUrlPath);
                                 currentStatus = (int)((WineRequest)currentModel).Status;
                                 installationId = ((WineRequest)currentModel).InstallationId;
@@ -411,7 +412,7 @@ namespace Api.Services.HotelServices
                             }
                         case nameof(TransferRequest):
                             {
-                                collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(requestKey);
+                                collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(this.HotelServicesConfigurationService.GetHotelConstants(),requestKey);
                                 currentModel = await this.FirebaseRestClientService.GetCollectionItem<TransferRequest>(collectionItemUrlPath);
                                 currentStatus = (int)((TransferRequest)currentModel).Status;
                                 installationId = ((TransferRequest)currentModel).InstallationId;
@@ -517,7 +518,7 @@ namespace Api.Services.HotelServices
                 {
                     case nameof(MealRequest):
                         {
-                            collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<MealRequest>(requestKey);
+                            collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<MealRequest>(this.HotelServicesConfigurationService.GetHotelConstants(),requestKey);
                             MealRequest currentModel = await this.FirebaseRestClientService.GetCollectionItem<MealRequest>(collectionItemUrlPath);
                             installationId = currentModel.InstallationId;
                             newStatus = (int)Enums.MealRequestStatus.Paid;
@@ -525,7 +526,7 @@ namespace Api.Services.HotelServices
                         }
                     case nameof(WineRequest):
                         {
-                            collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<WineRequest>(requestKey);
+                            collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<WineRequest>(this.HotelServicesConfigurationService.GetHotelConstants(),requestKey);
                             WineRequest currentModel = await this.FirebaseRestClientService.GetCollectionItem<WineRequest>(collectionItemUrlPath);
                             installationId = currentModel.InstallationId;
                             newStatus = (int)Enums.MealRequestStatus.Paid;
@@ -533,7 +534,7 @@ namespace Api.Services.HotelServices
                         }
                     case nameof(TransferRequest):
                         {
-                            collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(requestKey);
+                            collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(this.HotelServicesConfigurationService.GetHotelConstants(),requestKey);
                             TransferRequest currentModel = await this.FirebaseRestClientService.GetCollectionItem<TransferRequest>(collectionItemUrlPath);
                             installationId = currentModel.InstallationId;
                             newStatus = (int)Enums.TransferRequestStatus.Paid;
@@ -567,7 +568,7 @@ namespace Api.Services.HotelServices
             List<T> results = null;
             try
             {
-                string collectionItemUrlPath = Utils.GetFirebaseCollectionItemWithFilterPath<T>(filterProperty, filterValue);
+                string collectionItemUrlPath = Utils.GetFirebaseCollectionItemWithFilterPath<T>(this.HotelServicesConfigurationService.GetHotelConstants(),filterProperty, filterValue);
                 results = await this.FirebaseRestClientService.GetCollectionItems<T>(collectionItemUrlPath);
             }
             catch (Exception ex)
@@ -609,7 +610,7 @@ namespace Api.Services.HotelServices
             string result = null;
             try
             {
-                string collectionItemUrlPath = Utils.GetFirebaseCollectionPath<T>();
+                string collectionItemUrlPath = Utils.GetFirebaseCollectionPath<T>(this.HotelServicesConfigurationService.GetHotelConstants());
 
                 if (requestModel is IOptionalPropertiesSerializationModel optionalPropertiesSerializationModel)
                     optionalPropertiesSerializationModel.SkipBasicPropertiesSerialization = true;
@@ -630,7 +631,7 @@ namespace Api.Services.HotelServices
         {
             try
             {
-                string collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<T>(requestModel.Key);
+                string collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<T>(this.HotelServicesConfigurationService.GetHotelConstants(),requestModel.Key);
 
                 if (requestModel is IOptionalPropertiesSerializationModel optionalPropertiesSerializationModel)
                     optionalPropertiesSerializationModel.SkipBasicPropertiesSerialization = true;

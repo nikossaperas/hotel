@@ -12,18 +12,18 @@ using Framework.Common;
 using static Framework.Common.Enums;
 using System;
 using Microsoft.Extensions.Logging;
+using Autofac.Features.Indexed;
+using Framework.Interfaces;
 
 namespace Api.Services.Complaints
 {
-    public class ComplaintsService : IComplaintsService
+    public class ComplaintsService : ServiceBase, IComplaintsService
     {
-        private ApiConfiguration ApiConfiguration { get; set; }
         private IAzureNotificationsService AzureNotificationsService { get; set; }
         private ILogger<ComplaintsService> Logger { get; set; }
 
-        public ComplaintsService(IOptionsSnapshot<ApiConfiguration> configuration, ILogger<ComplaintsService> logger, IAzureNotificationsService azureNotificationsService)
+        public ComplaintsService(ILogger<ComplaintsService> logger, IAzureNotificationsService azureNotificationsService, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
         {
-            this.ApiConfiguration = configuration.Value;
             this.AzureNotificationsService = azureNotificationsService;
             this.Logger = logger;
         }

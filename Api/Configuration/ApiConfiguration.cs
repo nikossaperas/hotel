@@ -1,17 +1,9 @@
-﻿namespace Api.Configuration
+﻿using Api.Interfaces;
+
+namespace Api.Configuration
 {
-	public class ApiConfiguration
-	{
-		public Settings Settings { get; set; }
-
-		public ApiConfiguration()
-		{
-			this.Settings = new Settings();
-		}
-	}
-
-	public class ImperialHotelSettings : Settings
-	{
-
-	}
+    public class ApiConfiguration
+    {
+        public ISettings Settings { get; set; }
+    }
 }

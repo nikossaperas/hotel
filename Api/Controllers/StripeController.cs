@@ -8,7 +8,8 @@ using System.Threading.Tasks;
 
 namespace Api.Controllers
 {
-	public class StripeController : Controller
+    [Route("{hotelName}/[controller]")]
+    public class StripeController : Controller
 	{
 		private IStripeService StripeService { get; set; }
 		private ILogger<StripeController> Logger { get; set; }

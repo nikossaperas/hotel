@@ -10,7 +10,8 @@ using System.Collections.Generic;
 
 namespace Api.Controllers
 {
-	public class MealMenuController : ControllerBase
+    [Route("{hotelName}/[controller]")]
+    public class MealMenuController : ControllerBase
 	{
 		private IMealMenuService MealMenuService { get; set; }
 

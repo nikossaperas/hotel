@@ -15,22 +15,21 @@ using Api.Controllers;
 using System.IO;
 using Microsoft.AspNetCore.Hosting;
 using System.Linq;
+using Autofac.Features.Indexed;
+using Framework.Interfaces;
 
 namespace Api.Services.HotelServices
 {
-	public class HotelServicesConfigurationService : IHotelServicesConfigurationService
+	public class HotelServicesConfigurationService : ServiceBase, IHotelServicesConfigurationService
 	{
-		private ApiConfiguration ApiConfiguration { get; set; }
+		 
 		private HotelConfigurationCache HotelConfigurationCache { get; set; }
-		private ISunbedService SunbedService { get; set; }
 		private ILogger<HotelServicesConfigurationService> Logger { get; set; }
 		private IStringLocalizer<HotelController> Localizer { get; set; }
 		private IWebHostEnvironment WebHostEnvironment { get; set; }
 
-		public HotelServicesConfigurationService(IStringLocalizer<HotelController> localizer, IWebHostEnvironment webHostEnvironment, IOptionsSnapshot<ApiConfiguration> apiConfiguration, ISunbedService sunbedService, IInMemoryCache<HotelConfiguration> hotelConfigurationCache, ILogger<HotelServicesConfigurationService> logger)
+		public HotelServicesConfigurationService(IStringLocalizer<HotelController> localizer, IWebHostEnvironment webHostEnvironment, IInMemoryCache<HotelConfiguration> hotelConfigurationCache, ILogger<HotelServicesConfigurationService> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) :base(constantsIndex, urlsIndex,settingsIndex)
 		{
-			this.ApiConfiguration = apiConfiguration.Value;
-			this.SunbedService = sunbedService;
 			this.HotelConfigurationCache = (HotelConfigurationCache)hotelConfigurationCache;
 			WebHostEnvironment = webHostEnvironment;
 			this.Localizer = localizer;
@@ -206,7 +205,35 @@ namespace Api.Services.HotelServices
 			return new PaymentConfiguration{ UseBiometrics = true };
 		}
 
-		public async Task<HotelConfiguration> GetConfiguration()
+        private async Task<SunbedsConfiguration> GetSunbedsConfiguration()
+        {
+
+            try
+            {
+                List<SunbedConfiguration> sunbeds;
+
+                using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+                {
+                    await connection.OpenAsync();
+                    string sqlStatement = @"Select * from SunbedsConfiguration;";
+                    sunbeds = connection.QueryAsync<SunbedConfiguration>(sqlStatement).Result.ToList();
+                }
+
+                return new SunbedsConfiguration
+                {
+                    MaxSunbedReservationsPerDay = 3,
+                    Sunbeds = sunbeds,
+                    SunbedRequestTimeIntervals = Enum.GetValues(typeof(Enums.SunbedRequestTimeInterval)).Cast<Enums.SunbedRequestTimeInterval>().ToDictionary(t => (int)t, t => t.ToString())
+                };
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogError(ex, ex.Message);
+                throw;
+            }
+        }
+
+        public async Task<HotelConfiguration> GetConfiguration()
 		{
 			HotelConfiguration hotelConfiguration = this.HotelConfigurationCache.Get();
 
@@ -216,7 +243,7 @@ namespace Api.Services.HotelServices
 			var servicesConfiguration = await GetServicesConfiguration();
 			var servicesLimitsConfiguration = await GetServicesLimitsConfiguration();
 			var roomtypesConfiguration = GetRoomTypesConfiguration();
-			var sundebServicesConfgiuration = await this.SunbedService.GetSunbedsConfiguration();
+			var sundebServicesConfgiuration = await GetSunbedsConfiguration();
 			var hotelShopConfiguration = GetHotelShopConfiguration();
 			var hotelBarConfiguration = GetHotelBarConfiguration();
 			var paymentConfiguration = GetPaymentConfiguration();
@@ -236,6 +263,21 @@ namespace Api.Services.HotelServices
 			this.HotelConfigurationCache.Set(hotelConfiguration);
 
 			return hotelconfiguration;
+		}
+
+		public ApiConfiguration GetHotelApiConfiguration()
+		{
+			return this.ApiConfiguration;
+		}
+
+		public IConstants GetHotelConstants()
+		{
+			return base.GetConstants(Enum.Parse<Enums.Hotel>(GetHotelApiConfiguration().Settings.HotelName));
+		}
+
+		public IUrls GetHotelUrls()
+		{
+			return base.GetUrls(Enum.Parse<Enums.Hotel>(GetHotelApiConfiguration().Settings.HotelName));
 		}
 	}
 }

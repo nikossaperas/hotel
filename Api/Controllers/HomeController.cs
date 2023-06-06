@@ -1,5 +1,7 @@
 ﻿using Api.Configuration;
 using Api.Interfaces;
+using Autofac;
+using Autofac.Multitenant;
 using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
@@ -15,24 +17,24 @@ namespace Api.Controllers
     [Route("{hotelName}/[controller]")]
     public class HomeController : Controller
     {
-        private IKeyGenerator KeyGenerator { get; set; }
-        private IReservationService ReservationService { get; set; }
-        private ApiConfiguration ApiConfiguration { get; set; }
+        private IKeyGenerator KeyGenerator;
+        private IHotelServicesConfigurationService HotelServicesConfigurationService;
+        private IReservationService ReservationService;
 
-        public HomeController(IKeyGenerator keyGenerator, IReservationService reservationService, IOptionsSnapshot<ApiConfiguration> apiConfiguration)
+        public HomeController(IKeyGenerator keyGenerator, IHotelServicesConfigurationService hotelServicesConfigurationService, IReservationService reservationService)
         {
             this.KeyGenerator = keyGenerator;
+            this.HotelServicesConfigurationService = hotelServicesConfigurationService;
             this.ReservationService = reservationService;
-            this.ApiConfiguration = apiConfiguration.Value;
         }
 
         [HttpGet]
         public IActionResult Home(string hotelName)
         {
-            if (this.ApiConfiguration.Settings.ApiSettings.ClientMode)
-                return new JsonResult(Constants.HotelName);
+            if (this.HotelServicesConfigurationService.GetHotelApiConfiguration().Settings.ApiSettings.ClientMode)
+                return new JsonResult(this.HotelServicesConfigurationService.GetHotelConstants().HotelName);
 
-            ViewBag.GoogleMapsAPIKey = Constants.GoogleMapsAPIKey; //TODO:Fix the constants and the jobs!!
+            ViewBag.GoogleMapsAPIKey = this.HotelServicesConfigurationService.GetHotelConstants().GoogleMapsAPIKey; //TODO:Fix the constants and the jobs!!
             return View($"{hotelName}/{nameof(Home)}");
         }
 
@@ -40,10 +42,10 @@ namespace Api.Controllers
         [Route("smarthotel")]
         public async Task<IActionResult> SmartHotelHome(string hotelName)
         {
-            if (this.ApiConfiguration.Settings.ApiSettings.ClientMode)
-                return new JsonResult(Constants.HotelName);
+            if (this.HotelServicesConfigurationService.GetHotelApiConfiguration().Settings.ApiSettings.ClientMode)
+                return new JsonResult(this.HotelServicesConfigurationService.GetHotelConstants().HotelName);
 
-            ViewBag.GoogleMapsAPIKey = Constants.GoogleMapsAPIKey;
+            ViewBag.GoogleMapsAPIKey = this.HotelServicesConfigurationService.GetHotelConstants().GoogleMapsAPIKey;
             string demolink = string.Empty;
 
             try
@@ -57,7 +59,7 @@ namespace Api.Controllers
 
                 await this.ReservationService.CreateReservations(new List<Reservation>() { mockReservation }, sendEmail: true);
 
-                demolink = Utils.GetPlatformSelectorPath(mockReservation.ReservationCode);
+                demolink = Utils.GetPlatformSelectorPath(this.HotelServicesConfigurationService.GetHotelConstants(),mockReservation.ReservationCode);
             }
             catch (Exception)
             {
@@ -72,8 +74,8 @@ namespace Api.Controllers
         [Route("smarthoteldemo")]
         public async Task<IActionResult> SmartHotelHomeDemo(string hotelName)
         {
-            if (this.ApiConfiguration.Settings.ApiSettings.ClientMode)
-                return new JsonResult(Constants.HotelName);
+            if (this.HotelServicesConfigurationService.GetHotelApiConfiguration().Settings.ApiSettings.ClientMode)
+                return new JsonResult(this.HotelServicesConfigurationService.GetHotelConstants().HotelName);
 
             string demolink = string.Empty;
 
@@ -88,7 +90,7 @@ namespace Api.Controllers
 
                 await this.ReservationService.CreateReservations(new List<Reservation>() { mockReservation }, sendEmail: true);
 
-                demolink = Utils.GetPlatformSelectorPath(mockReservation.ReservationCode);
+                demolink = Utils.GetPlatformSelectorPath(this.HotelServicesConfigurationService.GetHotelConstants(),mockReservation.ReservationCode);
             }
             catch (Exception)
             {

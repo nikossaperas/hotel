@@ -9,8 +9,8 @@ using Microsoft.Extensions.Logging;
 
 namespace Api.Controllers
 {
-	[Route("[controller]")]
-	public class QuartzController : ControllerBase
+    [Route("{hotelName}/[controller]")]
+    public class QuartzController : ControllerBase
 	{
 		private ILogger<QuartzController> Logger { get; set; }
 		private IQuartzScheduleService QuartzScheduleService { get; set; }

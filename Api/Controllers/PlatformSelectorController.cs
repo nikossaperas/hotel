@@ -2,8 +2,8 @@
 
 namespace Api.Controllers
 {
-	[Route("[controller]")]
-	public class PlatformSelectorController : Controller
+    [Route("{hotelName}/[controller]")]
+    public class PlatformSelectorController : Controller
 	{
 		[HttpGet]
 		public IActionResult PlatformSelector()

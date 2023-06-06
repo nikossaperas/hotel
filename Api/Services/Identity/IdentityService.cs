@@ -11,27 +11,27 @@ using Api.Interfaces;
 using Framework.Models.Administration.ReceptionResponse;
 using Framework.Common;
 using Microsoft.EntityFrameworkCore;
+using Autofac.Features.Indexed;
+using Framework.Interfaces;
 
 namespace Api.Services.Identity
 {
-	public class IdentityService : IIdentityService
+	public class IdentityService : ServiceBase, IIdentityService
 	{
 		private SignInManager<IdentityUser> SignInManager { get; set; }
 		private UserManager<IdentityUser> UserManager { get; set; }
 		private RoleManager<IdentityRole> RoleManager { get; set; }	
 		private IKeyGenerator KeyGenerator { get; set; }
 		private ILogger<IdentityService> Logger { get; set; }
-		private ApiConfiguration ApiConfiguration { get; set; }
 		private IdentityContext IdentityContext { get; set; }
 
-		public IdentityService(IdentityContext identityContext,IKeyGenerator keyGenerator, RoleManager<IdentityRole> roleManager, UserManager<IdentityUser> userManager, SignInManager<IdentityUser> signInManager, ILogger<IdentityService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration)
-		{
+		public IdentityService(IdentityContext identityContext,IKeyGenerator keyGenerator, RoleManager<IdentityRole> roleManager, UserManager<IdentityUser> userManager, SignInManager<IdentityUser> signInManager, ILogger<IdentityService> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
+        {
 			this.KeyGenerator = keyGenerator;
 			this.UserManager = userManager;
 			this.SignInManager = signInManager;
 			this.RoleManager = roleManager;
 			this.Logger = logger;
-			this.ApiConfiguration = apiConfiguration.Value;
 			this.IdentityContext = identityContext;
 		}
 		

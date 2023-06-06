@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Api.Configuration;
 using Api.Interfaces;
+using Autofac.Features.Indexed;
+using Framework.Common;
+using Framework.Interfaces;
 using Microsoft.Azure.NotificationHubs;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -10,19 +13,16 @@ using static Framework.Common.Enums;
 
 namespace Api.Services.Notifications
 {
-	public class AzureNotificationsService : IAzureNotificationsService
+	public class AzureNotificationsService : ServiceBase, IAzureNotificationsService
 	{
 		//https://docs.microsoft.com/en-us/azure/notification-hubs/notification-hubs-aspnet-backend-windows-dotnet-wns-notification
-
-		private ApiConfiguration ApiConfiguration { get; set; }
-		
+		 
 		private ILogger<AzureNotificationsService> Logger { get; set; }
 
 		public NotificationHubClient Hub { get; set; }
 
-		public AzureNotificationsService(IOptionsSnapshot<ApiConfiguration> applicationConfiguration,ILogger<AzureNotificationsService> logger)
-		{
-			this.ApiConfiguration = applicationConfiguration.Value;
+		public AzureNotificationsService(ILogger<AzureNotificationsService> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
+        {
 			this.Logger = logger;
 			this.Hub = NotificationHubClient.CreateClientFromConnectionString(this.ApiConfiguration.Settings.AzureNotificationsHubSettings.FullSharedAccessConnectionString, this.ApiConfiguration.Settings.AzureNotificationsHubSettings.HubName);
 		}

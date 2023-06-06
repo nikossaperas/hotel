@@ -5,7 +5,8 @@ using System;
 
 namespace Api.Controllers
 {
-	public class InformationController : ControllerBase
+    [Route("{hotelName}/[controller]")]
+    public class InformationController : ControllerBase
 	{
 		public IInformationService InformationService { get; set; }
 
@@ -15,7 +16,7 @@ namespace Api.Controllers
 		}
 
 		[HttpGet]
-		[Route("InfoItems/Restaurants")]
+		[Route("Restaurants")]
 		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "InformationItemsCacheProfile")]
 		public IActionResult InfosRestaurants()
 		{
@@ -30,7 +31,7 @@ namespace Api.Controllers
 		}
 
 		[HttpGet]
-		[Route("InfoItems/Museums")]
+		[Route("Museums")]
 		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "InformationItemsCacheProfile")]
 		public IActionResult InfoMuseums()
 		{
@@ -45,7 +46,7 @@ namespace Api.Controllers
 		}
 
 		[HttpGet]
-		[Route("InfoItems/Souvenirs")]
+		[Route("Souvenirs")]
 		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "InformationItemsCacheProfile")]
 		public IActionResult InfoSouvenirs()
 		{
@@ -60,7 +61,7 @@ namespace Api.Controllers
 		}
 
 		[HttpGet]
-		[Route("InfoItems/Transportation")]
+		[Route("Transportation")]
 		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "InformationItemsCacheProfile")]
 		public IActionResult InfoTransportation()
 		{

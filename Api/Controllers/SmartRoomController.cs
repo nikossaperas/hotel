@@ -6,7 +6,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers
 {
-    public class SmartRoomController : Controller
+    [Route("{hotelName}/[controller]")]
+    public class SmartRoomController : ControllerBase
     {
         private ISmartRoomService SmartRoomService { get; set; }
         public SmartRoomController(ISmartRoomService smartRoomService)

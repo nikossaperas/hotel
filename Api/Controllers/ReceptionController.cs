@@ -12,8 +12,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers
 {
-	[Route("[controller]")]
-	public class ReceptionController : Controller
+    [Route("{hotelName}/[controller]")]
+    public class ReceptionController : Controller
 	{
 		private IIdentityService IdentityService { get; set; }
 		

@@ -4,6 +4,11 @@ namespace Framework.Common
 {
 	public static class Enums
 	{
+		public enum Hotel
+		{
+			ImperialHotel = 0
+		}
+
 		public enum Role
 		{
 			Administrator = 0,

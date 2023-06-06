@@ -11,12 +11,10 @@ namespace Api.Controllers
     public class ContactController : Controller
 	{
 		private IMailerService MailerService { get; set; }
-		private ApiConfiguration ApiConfiguration { get; set; }
-
-		public ContactController(IMailerService mailerService,IOptionsSnapshot<ApiConfiguration> apiConfiguration)
+		
+		public ContactController(IMailerService mailerService)
 		{
 			this.MailerService = mailerService;
-			this.ApiConfiguration = apiConfiguration.Value;
 		}
 
 		[HttpPost]
@@ -24,7 +22,7 @@ namespace Api.Controllers
 		{
 			try
 			{
-				this.MailerService.Send(contact.subject + " by:" + contact.name + " with email:" + contact.email, contact.message, this.ApiConfiguration.Settings.ApiSettings.AdministratorEmail, this.ApiConfiguration.Settings.ApiSettings.AdministratorEmail);
+				this.MailerService.Send(contact.subject + " by:" + contact.name + " with email:" + contact.email, contact.message, this.MailerService.GetAdministratorEmail(), this.MailerService.GetAdministratorEmail());
 				return Json(new ContactResponse{ response = "success"});
 			}
 			catch (Exception)

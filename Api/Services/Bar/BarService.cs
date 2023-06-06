@@ -15,20 +15,21 @@ using System.Drawing;
 using Microsoft.AspNetCore.Hosting;
 using System.Drawing.Imaging;
 using System.Linq;
+using Autofac.Features.Indexed;
+using Framework.Common;
+using Framework.Interfaces;
 
 namespace Api.Services.Bar
 {
-	public class BarService : IBarService
+	public class BarService : ServiceBase, IBarService
 	{
 		private ILogger<BarService> Logger { get; set; }
 		private BarProductsCache BarProductsCache { get; set; }
-		private ApiConfiguration ApiConfiguration { get; set; }
 		private IWebHostEnvironment WebHostEnvironment { get; set; }
 
-		public BarService(IWebHostEnvironment webHostEnvironment, ILogger<BarService> logger, IInMemoryCache<BarProducts> barProductsCache, IOptionsSnapshot<ApiConfiguration> apiConfiguration)
-		{
+		public BarService(IWebHostEnvironment webHostEnvironment, ILogger<BarService> logger, IInMemoryCache<BarProducts> barProductsCache, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
+        {
 			this.Logger = logger;
-			this.ApiConfiguration = apiConfiguration.Value;
 			this.BarProductsCache = (BarProductsCache)barProductsCache;
 			this.WebHostEnvironment = webHostEnvironment;
 		}

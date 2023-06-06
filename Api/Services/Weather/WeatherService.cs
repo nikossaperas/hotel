@@ -9,23 +9,23 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Framework.Common;
+using Autofac.Features.Indexed;
+using Framework.Interfaces;
 
 namespace Api.Services.Weather
 {
-	public class WeatherService : IWeatherService
-	{
+	public class WeatherService : ServiceBase, IWeatherService
+    {
 		private static string[] ValidWindDirections = new[] { "n", "nnw","nw", "w", "ssw","sw" ,"s", "sse","se" ,"e", "nne","ne","ene" };
-		private ApiConfiguration ApiConfiguration { get; set; }
-
+		
 		private ILogger<WeatherService> Logger { get; set; }
 
 		private IAzureNotificationsService AzureNotificationsService { get; set; }
 
 		private INotificationsPersistenceService NotificationsService { get; set; }
 
-		public WeatherService(IAzureNotificationsService azureNotificationsService, INotificationsPersistenceService notificationsService, IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<WeatherService> logger)
-		{
-			ApiConfiguration = applicationConfiguration.Value;
+		public WeatherService(IAzureNotificationsService azureNotificationsService, INotificationsPersistenceService notificationsService, ILogger<WeatherService> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
+        {
 			Logger = logger;
 			AzureNotificationsService = azureNotificationsService;
 			NotificationsService = notificationsService;

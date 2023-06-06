@@ -12,12 +12,10 @@ namespace Api.Controllers
     public class PingController: ControllerBase
 	{
 		private ILogger<PingController> Logger { get; set; }
-		private IOptionsSnapshot<ApiConfiguration> Options { get; set; }
 
-		public PingController(ILogger<PingController> logger,IOptionsSnapshot<ApiConfiguration> options)
+		public PingController(ILogger<PingController> logger)
 		{
 			this.Logger = logger;
-			this.Options = options;
 		}
 
 		[HttpGet]

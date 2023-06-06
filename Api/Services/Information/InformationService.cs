@@ -1,15 +1,18 @@
 ﻿using Api.Interfaces;
+using Autofac.Features.Indexed;
+using Framework.Common;
+using Framework.Interfaces;
 using Framework.Models;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace Api.Services.Information
 {
-    public class InformationService : IInformationService
+    public class InformationService : ServiceBase, IInformationService
     {
         private IInMemoryCache<List<InformationItem>> InformationItemsCache { get; set; }
 
-        public InformationService(IInMemoryCache<List<InformationItem>> informationItemsCache)
+        public InformationService(IInMemoryCache<List<InformationItem>> informationItemsCache, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
         {
             this.InformationItemsCache = informationItemsCache;
         }

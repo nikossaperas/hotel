@@ -11,15 +11,14 @@ using Microsoft.AspNetCore.Routing;
 using Microsoft.Azure.NotificationHubs;
 using Microsoft.Extensions.Options;
 
-
 namespace Api.Controllers
 {
 	[Route("[controller]")]
-	public class ReservationsController : Controller
+	public class ReservationsController : ControllerBase
 	{
 		IReservationService ReservationService { get; set; }
 
-		public ReservationsController(IReservationService reservationService, IOptionsSnapshot<ApiConfiguration> apiConfiguration)
+		public ReservationsController(IReservationService reservationService)
 		{
 			this.ReservationService = reservationService;
 		}
@@ -89,7 +88,7 @@ namespace Api.Controllers
 			{
 				CreateReservationResponse createReservationResponse = await this.ReservationService.GetReservationCode(model);
 
-				return Json(createReservationResponse);
+				return new JsonResult(createReservationResponse);
 			}
 			catch (Exception)
 			{

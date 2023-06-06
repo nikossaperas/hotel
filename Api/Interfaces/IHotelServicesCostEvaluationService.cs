@@ -14,6 +14,7 @@ namespace Api.Interfaces
         Task SaveMapSquareAreas(List<MapSquareArea> mapSquareAreas);
 		Task<string> GetMapAreasCost(string areaA,string areaB);
 		Task SaveMapAreasCost(MapAreasCostItem mapAreasCost);
-	}
+        Dictionary<string, MapSquareAreaConfiguration> GetTransferRequestSquareBasedMapSettings();
+    }
 }
 

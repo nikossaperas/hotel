@@ -12,20 +12,18 @@ using Microsoft.Extensions.Options;
 
 namespace Api.Controllers
 {
-	[Route("[controller]")]
-	public class NotificationsController : ControllerBase
+    [Route("{hotelName}/[controller]")]
+    public class NotificationsController : ControllerBase
 	{
 		private ILogger<NotificationsController> Logger { get; set; }
 		private IWeatherService WeatherService { get; set; }
 		private IPartnersService PartnerService { get; set; }
-		private ApiConfiguration ApiConfiguration { get; set; }
-
-		public NotificationsController(IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<NotificationsController> logger, IPartnersService partnerService, IWeatherService weatherService)
+		
+		public NotificationsController(ILogger<NotificationsController> logger, IPartnersService partnerService, IWeatherService weatherService)
 		{
 			this.Logger = logger;
 			this.WeatherService = weatherService;
 			this.PartnerService = partnerService;
-			this.ApiConfiguration = applicationConfiguration.Value;
 		}
 
 		[Route("SendTransferRequestNotificationToPartners/{key}")]

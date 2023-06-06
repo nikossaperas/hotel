@@ -6,7 +6,7 @@ using System;
 
 namespace Api.Services.InMemoryCache
 {
-	public class BreakfastMenuCache: IInMemoryCache<Framework.Models.BreakfastMenu>
+	public class BreakfastMenuCache: CacheBase, IInMemoryCache<Framework.Models.BreakfastMenu>
 	{
 		private static string BreakfastMenuKey = "BreakfastMenuKey";
 		private ILogger<BreakfastMenuCache> Logger { get; set; }

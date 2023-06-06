@@ -4,7 +4,10 @@ using System.Threading.Tasks;
 using Api.Configuration;
 using Api.Interfaces;
 using Autofac;
+using Autofac.Features.Indexed;
+using Framework.Common;
 using Framework.Helpers;
+using Framework.Interfaces;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Quartz;
@@ -14,18 +17,16 @@ using Quartz.Spi;
 
 namespace Api.Services.Quartz
 {
-    public class QuartzScheduleService : IQuartzScheduleService
+    public class QuartzScheduleService : ServiceBase, IQuartzScheduleService
     {
         private IScheduler Scheduler { get; set; }
-        private ApiConfiguration ApiConfiguration { get; set; }
         private IOptionsMonitor<ApiConfiguration> ApiConfigurationMonitor { get; set; }
         private ICustomJobFactory Factory { get; set; }
         private ILogger<QuartzScheduleService> Logger { get; set; }
         private object UpdateLocker { get; set; }
 
-        public QuartzScheduleService(ILogger<QuartzScheduleService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IOptionsMonitor<ApiConfiguration> optionsMonitor, ICustomJobFactory factory)
+        public QuartzScheduleService(ILogger<QuartzScheduleService> logger, IOptionsMonitor<ApiConfiguration> optionsMonitor, ICustomJobFactory factory, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
         {
-            this.ApiConfiguration = apiConfiguration.Value;
             this.ApiConfigurationMonitor = optionsMonitor;
             this.Logger = logger;
             this.ApiConfigurationMonitor.OnChange(ConfigurationChanged);
@@ -35,9 +36,10 @@ namespace Api.Services.Quartz
 
         private void ConfigurationChanged(ApiConfiguration apiConfiguration)
         {
+            //TODO: Figure this out!
             lock (this.UpdateLocker)
             {
-                this.ApiConfiguration = apiConfiguration;
+                //this.ApiConfiguration = apiConfiguration;
                 Task.Run(async () =>
                 {
                     //Events Notifications

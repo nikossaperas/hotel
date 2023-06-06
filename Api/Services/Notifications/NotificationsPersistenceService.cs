@@ -3,21 +3,22 @@ using System.Data.SqlClient;
 using System.Threading.Tasks;
 using Api.Configuration;
 using Api.Interfaces;
+using Autofac.Features.Indexed;
 using Dapper;
 using Framework.Common;
+using Framework.Interfaces;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
 namespace Api.Services.Notifications
 {
-    public class NotificationsPersistenceService : INotificationsPersistenceService
+    public class NotificationsPersistenceService : ServiceBase, INotificationsPersistenceService
     {
-        private ApiConfiguration ApiConfiguration { get; set; }
+         
         private ILogger<NotificationsPersistenceService> Logger { get; set; }
 
-        public NotificationsPersistenceService(IOptionsSnapshot<ApiConfiguration> apiConfiguration, ILogger<NotificationsPersistenceService> logger)
+        public NotificationsPersistenceService(ILogger<NotificationsPersistenceService> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
         {
-            this.ApiConfiguration = apiConfiguration.Value;
             this.Logger = logger;
         }
 

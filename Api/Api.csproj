@@ -46,6 +46,9 @@
     <PackageReference Include="System.Data.SqlClient" Version="4.8.5" />
     <PackageReference Include="PdfLibCore.ImageSharp" Version="2.4.0" />
     <PackageReference Include="NetTopologySuite" Version="2.5.0" />
+    <PackageReference Include="Autofac" Version="6.4.0" />
+    <PackageReference Include="Autofac.Multitenant" Version="6.0.0" />
+    <PackageReference Include="Autofac.AspNetCore.Multitenant" Version="6.0.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -85,9 +88,10 @@
     <None Remove="Views\HotelServicesCostEvaluation\" />
     <None Remove="Views\Clients\" />
     <None Remove="Services\SmartRoom\" />
-    <None Remove="Middlewares\" />
     <None Remove="Views\Home\ImperialHotel\" />
     <None Remove="Views\Shared\ImperialHotel\" />
+    <None Remove="Helpers\Multitenant\" />
+    <None Remove="BackgroundServices\" />
   </ItemGroup>
 
   <ItemGroup>
@@ -114,9 +118,10 @@
     <Folder Include="Views\HotelServicesCostEvaluation\" />
     <Folder Include="Views\Clients\" />
     <Folder Include="Services\SmartRoom\" />
-    <Folder Include="Middlewares\" />
     <Folder Include="Views\Home\ImperialHotel\" />
     <Folder Include="Views\Shared\ImperialHotel\" />
+    <Folder Include="Helpers\Multitenant\" />
+    <Folder Include="BackgroundServices\" />
   </ItemGroup>
 
   <ItemGroup>

@@ -11,7 +11,8 @@ using Microsoft.Extensions.Logging;
 
 namespace Api.Controllers
 {
-	public class HotelServicesController : ControllerBase
+    [Route("{hotelName}/[controller]")]
+    public class HotelServicesController : ControllerBase
 	{
 		private IHotelServices HotelServices { get; set; }
         private ILogger<HotelServicesController> Logger { get; set; }

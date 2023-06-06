@@ -7,8 +7,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers
 {
-
-	public class ImagesController : ControllerBase
+    [Route("{hotelName}/[controller]")]
+    public class ImagesController : ControllerBase
 	{
 		private IWebHostEnvironment WebHostEnvironment { get; set; }
 		private IImageService ImageService { get; set; }
@@ -19,14 +19,14 @@ namespace Api.Controllers
 			this.WebHostEnvironment = webHostEnvironment;
 		}
 
-		[Route("Images/ECheckIn/IdentificationDocument/{filename}")]
+		[Route("ECheckIn/IdentificationDocument/{filename}")]
 		[HttpGet]
 		public IActionResult GetIdentificationDocumentImages(string filename)
 		{
 			return StatusCode(StatusCodes.Status401Unauthorized);
 		}
 
-		[Route("Images/ECheckIn/TermsOfService/{filename}")]
+		[Route("ECheckIn/TermsOfService/{filename}")]
 		[HttpGet]
 		public IActionResult GetTermsOfServiceImages(string filename)
 		{

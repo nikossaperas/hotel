@@ -9,21 +9,21 @@ using System.Linq;
 using System.Threading.Tasks;
 using Framework.Common;
 using Framework.Models;
+using Autofac.Features.Indexed;
+using Framework.Interfaces;
 
 namespace Api.Services.Notifications
 {
-    public class SwimmingPoolInfoNotificationService : ISwimmingPoolInfoNotificationService
+    public class SwimmingPoolInfoNotificationService : ServiceBase, ISwimmingPoolInfoNotificationService
     {
         private ILogger<SwimmingPoolInfoNotificationService> Logger { get; set; }
-        private ApiConfiguration ApiConfiguration { get; set; }
         private IAzureNotificationsService AzureNotificationsService { get; set; }
         private INotificationsPersistenceService NotificationsService { get; set; }
         private IReservationService ReservationsService { get; set; }
 
-        public SwimmingPoolInfoNotificationService(ILogger<SwimmingPoolInfoNotificationService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IAzureNotificationsService azureNotificationsService, INotificationsPersistenceService notificationsService, IReservationService reservationsService)
+        public SwimmingPoolInfoNotificationService(ILogger<SwimmingPoolInfoNotificationService> logger, IAzureNotificationsService azureNotificationsService, INotificationsPersistenceService notificationsService, IReservationService reservationsService, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
         {
             Logger = logger;
-            ApiConfiguration = apiConfiguration.Value;
             AzureNotificationsService = azureNotificationsService;
             NotificationsService = notificationsService;
             ReservationsService = reservationsService;

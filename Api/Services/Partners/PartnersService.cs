@@ -18,26 +18,27 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Localization;
 using static Framework.Common.Enums;
 using Framework.Models.Administration.ReceptionResponse;
+using Autofac.Features.Indexed;
 
 namespace Api.Services.Partners
 {
-	public class PartnersService : IPartnersService
-	{
+	public class PartnersService : ServiceBase, IPartnersService
+    {
 		private ILogger<PartnersService> Logger { get; set; }
 		private IIdentityService IdentityService { get; set; }
 		private IFirebaseRestClientService FirebaseRestClientService { get; set; }
 		private IAzureNotificationsService AzureNotificationService { get; set; }
-		private ApiConfiguration ApiConfiguration { get; set; }
 		private IStringLocalizer<HotelController> Localizer { get; set; }
+		private IHotelServicesConfigurationService HotelServicesConfigurationService { get; set; }
 
-        public PartnersService(IOptionsSnapshot<ApiConfiguration> configuration, IIdentityService identityService, IStringLocalizer<HotelController> localizer, IFirebaseRestClientService firebaseRestClientService, IAzureNotificationsService azureNotificationService, ILogger<PartnersService> logger)
-		{
+        public PartnersService(IHotelServicesConfigurationService hotelServicesConfigurationService, IIdentityService identityService, IStringLocalizer<HotelController> localizer, IFirebaseRestClientService firebaseRestClientService, IAzureNotificationsService azureNotificationService, ILogger<PartnersService> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
+        {
 			this.Logger = logger;
-			this.ApiConfiguration = configuration.Value;
 			this.IdentityService = identityService;
 			this.FirebaseRestClientService = firebaseRestClientService;
 			this.AzureNotificationService = azureNotificationService;
 			this.Localizer = localizer;
+			this.HotelServicesConfigurationService = hotelServicesConfigurationService;
 		}
 
 		public async Task<Authorization> VerifyPartner(string email,string password, string installationId)
@@ -100,7 +101,7 @@ namespace Api.Services.Partners
 		{
 			try
 			{
-				string collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<T>(key);
+				string collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<T>(this.HotelServicesConfigurationService.GetHotelConstants(),key);
 				IRequestModel serviceRequest = await this.FirebaseRestClientService.GetCollectionItem<T>(collectionItemUrlPath);
 
 				if (serviceRequest == null)

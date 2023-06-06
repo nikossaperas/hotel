@@ -4,6 +4,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using Api.Interfaces;
 using Api.Services.Reservations;
+using Autofac.Features.Indexed;
+using Framework.Common;
+using Framework.Interfaces;
 using Framework.Models;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Hosting.Server;
@@ -12,7 +15,7 @@ using SixLabors.ImageSharp;
 
 namespace Api.Services.Tablet
 {
-    public class TabletService : ITabletService
+    public class TabletService : ServiceBase, ITabletService
     {
         private ILogger<TabletService> Logger { get; set; }
         private IReservationService ReservationService { get; set; }
@@ -20,7 +23,7 @@ namespace Api.Services.Tablet
         private IWebHostEnvironment WebHostEnvironment { get; set; }
         private IImageService ImageService { get; set; }
 
-        public TabletService(IReservationService reservationService, ILogger<TabletService> logger, IInMemoryCache<TabletImage> tabletImageCache, IWebHostEnvironment webHostEnvironment, IImageService imageService)
+        public TabletService(IReservationService reservationService, ILogger<TabletService> logger, IInMemoryCache<TabletImage> tabletImageCache, IWebHostEnvironment webHostEnvironment, IImageService imageService, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
         {
             this.ReservationService = reservationService;
             this.Logger = logger;

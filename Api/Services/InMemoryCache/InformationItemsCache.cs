@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Api.Services.InMemoryCache
 {
-	public class InformationItemsCache : IInMemoryCache<List<InformationItem>>
+	public class InformationItemsCache : CacheBase, IInMemoryCache<List<InformationItem>>
 	{
 		private static string MealMenuKey = "InformationItemsKey";
 		private ILogger<InformationItemsCache> Logger { get; set; }

@@ -3,19 +3,22 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 using Api.Interfaces;
+using Autofac.Features.Indexed;
+using Framework.Common;
+using Framework.Interfaces;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Logging;
 
 namespace Api.Services.Files
 {
-	public class FileService : IFileService
-	{
+	public class FileService : ServiceBase, IFileService
+    {
 		private IWebHostEnvironment WebHostEnvironment { get; set; }
 		private ILogger<FileService> Logger { get; set; }
 		private Dictionary<string, string> FilesDictionary { get; set; }
 
-		public FileService(IWebHostEnvironment webHostEnvironment, ILogger<FileService> logger)
-		{
+		public FileService(IWebHostEnvironment webHostEnvironment, ILogger<FileService> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
+        {
 			this.Logger = logger;
 			this.WebHostEnvironment = webHostEnvironment;
 		}

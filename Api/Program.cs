@@ -10,39 +10,35 @@ using NLog.Extensions.Logging;
 
 namespace Api
 {
-	public class Program
-	{
-		public static async Task Main(string[] args)
-		{
-			Logger logger = NLogBuilder.ConfigureNLog("nlog.config").GetCurrentClassLogger();
+    public class Program
+    {
+        public static async Task Main(string[] args)
+        {
+            Logger logger = NLogBuilder.ConfigureNLog("nlog.config").GetCurrentClassLogger();
 
-			try
-			{
-				IHost webHost = CreateHostBuilder(args).Build();
-				await webHost.RunAsync();
-			}
-			catch(Exception ex)
-			{
-				logger.Error(ex, "Application is shutting down on Startup");
-				throw;
-			}
-			finally
-			{
-				LogManager.Shutdown();
-			}			
-		}
-
-		public static IHostBuilder CreateHostBuilder(string[] args) =>
-			Host.CreateDefaultBuilder(args)
-			.UseServiceProviderFactory(new AutofacServiceProviderFactory())
-			.ConfigureLogging(logging =>
-			{
-				logging.ClearProviders();
-				logging.AddNLog();
-			})
-			.ConfigureWebHostDefaults(webBuilder =>
-			{
-				webBuilder.UseStartup<Startup>();
-			});
-	}
+            try
+            {
+                IHost webHost =
+                    Host.CreateDefaultBuilder(args)
+                    .UseServiceProviderFactory(new AutofacMultitenantServiceProviderFactory(Startup.ConfigureMultitenantContainer))
+                    .ConfigureWebHostDefaults(webBuilder => { webBuilder.UseStartup<Startup>(); })
+                    .ConfigureLogging(logging =>
+                    {
+                        logging.ClearProviders();
+                        logging.AddNLog();
+                    })
+                    .Build();
+                await webHost.RunAsync();
+            }
+            catch (Exception ex)
+            {
+                logger.Error(ex, "Application is shutting down on Startup");
+                throw;
+            }
+            finally
+            {
+                LogManager.Shutdown();
+            }
+        }
+    }
 }

@@ -8,19 +8,21 @@ using Autofac;
 using SendGrid;
 using SendGrid.Helpers.Mail; 
 using System.IO;
+using Autofac.Features.Indexed;
+using Framework.Common;
+using Framework.Interfaces;
 
 namespace Api.Services.Mailer
 {
-	public class MailerService : IMailerService
-	{
-		private ApiConfiguration ApiConfiguration { get; set; }
+	public class MailerService : ServiceBase, IMailerService
+    {
+		 
 		private ILogger<MailerService> Logger { get; set; }
 		private ILifetimeScope LifetimeScope { get; set; }
 
-		public MailerService(IOptionsSnapshot<ApiConfiguration> applicationConfiguration,ILifetimeScope lifetimeScope, ILogger<MailerService> logger)
-		{
+		public MailerService(ILifetimeScope lifetimeScope, ILogger<MailerService> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
+        {
 			this.LifetimeScope = lifetimeScope;
-			this.ApiConfiguration = applicationConfiguration.Value;
 			this.Logger = logger;
 		}
 
@@ -72,5 +74,10 @@ namespace Api.Services.Mailer
 
 			return false;
 		}
+
+		public string GetAdministratorEmail()
+		{
+			return this.ApiConfiguration.Settings.ApiSettings.AdministratorEmail;
+        }
 	}
 }

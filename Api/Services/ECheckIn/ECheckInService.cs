@@ -12,178 +12,179 @@ using System.Collections.Generic;
 using ICSharpCode.SharpZipLib.Zip;
 using Framework.Helpers;
 using SixLabors.ImageSharp;
+using Autofac.Features.Indexed;
+using Framework.Common;
+using Framework.Interfaces;
 
 namespace Api.Services.ECheckIn
 {
-	public class ECheckInService : IECheckInService
-	{
-		private ILogger<ECheckInService> Logger { get; set; }
-		private ApiConfiguration ApiConfiguration { get; set; }
-		private IWebHostEnvironment WebHostEnvironment { get; set; }
-		private IReservationService ReservationService { get; set; }
-		private IAzureNotificationsService AzureNotificationsService { get; set; }
+    public class ECheckInService : ServiceBase, IECheckInService
+    {
+        private ILogger<ECheckInService> Logger { get; set; }
+        private IWebHostEnvironment WebHostEnvironment { get; set; }
+        private IReservationService ReservationService { get; set; }
+        private IAzureNotificationsService AzureNotificationsService { get; set; }
 
-		public ECheckInService(ILogger<ECheckInService> logger, IAzureNotificationsService azureNotificationsService, IReservationService reservationService, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IWebHostEnvironment webHostEnvironment)
-		{
-			this.Logger = logger;
-			this.ApiConfiguration = apiConfiguration.Value;
-			this.WebHostEnvironment = webHostEnvironment;
-			this.ReservationService = reservationService;
-			this.AzureNotificationsService = azureNotificationsService;
-		}
+        public ECheckInService(ILogger<ECheckInService> logger, IAzureNotificationsService azureNotificationsService, IReservationService reservationService, IWebHostEnvironment webHostEnvironment, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
+        {
+            this.Logger = logger;
+            this.WebHostEnvironment = webHostEnvironment;
+            this.ReservationService = reservationService;
+            this.AzureNotificationsService = azureNotificationsService;
+        }
 
-		public void StoreECheckInData(ECheckInModel eCheckInModel)
-		{
-			string contentRootPath = this.WebHostEnvironment.ContentRootPath;
+        public void StoreECheckInData(ECheckInModel eCheckInModel)
+        {
+            string contentRootPath = this.WebHostEnvironment.ContentRootPath;
 
-			try
-			{
+            try
+            {
                 //Identification Document
                 //TODO:Use Path.Combine as in the method below
                 string identificationDocumentImagePath = contentRootPath + $"\\Images\\ECheckIn\\IdentificationDocument\\{eCheckInModel.ReservationCode}.txt";
-				if (File.Exists(identificationDocumentImagePath))
-					File.Delete(identificationDocumentImagePath);
+                if (File.Exists(identificationDocumentImagePath))
+                    File.Delete(identificationDocumentImagePath);
 
-				byte[] identificationDocumentKey = AESOperations.EncyptedTextAndStoreToFile(identificationDocumentImagePath, eCheckInModel.IdentificationDocumentPhotoEncodedString);
+                byte[] identificationDocumentKey = AESOperations.EncyptedTextAndStoreToFile(identificationDocumentImagePath, eCheckInModel.IdentificationDocumentPhotoEncodedString);
 
-				//Terms Of Service
-				//TODO:Use Path.Combine
-				string termsOfServiceImagePath = contentRootPath + $"\\Images\\ECheckIn\\TermsOfService\\{eCheckInModel.ReservationCode}.txt";
-				if (File.Exists(termsOfServiceImagePath))
-					File.Delete(termsOfServiceImagePath);
+                //Terms Of Service
+                //TODO:Use Path.Combine
+                string termsOfServiceImagePath = contentRootPath + $"\\Images\\ECheckIn\\TermsOfService\\{eCheckInModel.ReservationCode}.txt";
+                if (File.Exists(termsOfServiceImagePath))
+                    File.Delete(termsOfServiceImagePath);
 
-				byte[] termsOdServiceDocumentKey = AESOperations.EncyptedTextAndStoreToFile(termsOfServiceImagePath, eCheckInModel.TermsOfServicePhotoEncodedString);
+                byte[] termsOdServiceDocumentKey = AESOperations.EncyptedTextAndStoreToFile(termsOfServiceImagePath, eCheckInModel.TermsOfServicePhotoEncodedString);
 
-				this.ReservationService.StoreECheckInKeyForReservation(eCheckInModel.ReservationCode, identificationDocumentKey, termsOdServiceDocumentKey);
+                this.ReservationService.StoreECheckInKeyForReservation(eCheckInModel.ReservationCode, identificationDocumentKey, termsOdServiceDocumentKey);
 
-				//Send notification to the customer
-				this.Logger.LogInformation($"Sending ECheckIn notification on {Utils.GetCurrentLocalDateTime():dd/MM/yyyy HH:mm} to tag: {eCheckInModel.InstallationId}");
+                //Send notification to the customer
+                this.Logger.LogInformation($"Sending ECheckIn notification on {Utils.GetCurrentLocalDateTime():dd/MM/yyyy HH:mm} to tag: {eCheckInModel.InstallationId}");
 
-				Task.Run(async () =>
-				{
-					await this.AzureNotificationsService.SendECheckInNotification($"Your E-Checkin documents have been submited!", eCheckInModel.InstallationId);
-				});
-			}
-			catch (Exception ex)
-			{
-				this.Logger.LogError(ex, ex.Message);
-				throw;
-			}
-		}
+                Task.Run(async () =>
+                {
+                    await this.AzureNotificationsService.SendECheckInNotification($"Your E-Checkin documents have been submited!", eCheckInModel.InstallationId);
+                });
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogError(ex, ex.Message);
+                throw;
+            }
+        }
 
-		private async Task<byte[]> GetIdenticationDocumentFile(string reservationCode)
-		{
-			string contentRootPath = this.WebHostEnvironment.ContentRootPath;
+        private async Task<byte[]> GetIdenticationDocumentFile(string reservationCode)
+        {
+            string contentRootPath = this.WebHostEnvironment.ContentRootPath;
 
-			try
-			{
-                string identificationDocumentImagePath = Path.Combine(contentRootPath, "Images", "ECheckIn", "IdentificationDocument") + $"/{reservationCode}.txt";               
-				if (!File.Exists(identificationDocumentImagePath))
-					return null;
+            try
+            {
+                string identificationDocumentImagePath = Path.Combine(contentRootPath, "Images", "ECheckIn", "IdentificationDocument") + $"/{reservationCode}.txt";
+                if (!File.Exists(identificationDocumentImagePath))
+                    return null;
 
-				byte[] encryptionKey = await this.ReservationService.GetIdentificationDocumentEncryptionKey(reservationCode);
+                byte[] encryptionKey = await this.ReservationService.GetIdentificationDocumentEncryptionKey(reservationCode);
 
-				var decodedString = await AESOperations.DecryptTextFromFile(encryptionKey, identificationDocumentImagePath);
-				byte[] imageBytes = Convert.FromBase64String(decodedString);
-				return imageBytes;
-			}
-			catch (Exception ex)
-			{
-				this.Logger.LogError(ex, ex.Message);
-				return null;
-			}
-		}
+                var decodedString = await AESOperations.DecryptTextFromFile(encryptionKey, identificationDocumentImagePath);
+                byte[] imageBytes = Convert.FromBase64String(decodedString);
+                return imageBytes;
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogError(ex, ex.Message);
+                return null;
+            }
+        }
 
-		private async Task<byte[]> GetTermsOfServiceFile(string reservationCode)
-		{
-			string contentRootPath = this.WebHostEnvironment.ContentRootPath;
+        private async Task<byte[]> GetTermsOfServiceFile(string reservationCode)
+        {
+            string contentRootPath = this.WebHostEnvironment.ContentRootPath;
 
-			try
-			{
-				string termsOfServiceDocumentImagePath = contentRootPath + $"\\Images\\ECheckIn\\TermsOfService\\{reservationCode}.txt";
-				if (!File.Exists(termsOfServiceDocumentImagePath))
-					return null;
+            try
+            {
+                string termsOfServiceDocumentImagePath = contentRootPath + $"\\Images\\ECheckIn\\TermsOfService\\{reservationCode}.txt";
+                if (!File.Exists(termsOfServiceDocumentImagePath))
+                    return null;
 
-				byte[] encryptionKey = await this.ReservationService.GetTermsOfServiceEncryptionKey(reservationCode);
+                byte[] encryptionKey = await this.ReservationService.GetTermsOfServiceEncryptionKey(reservationCode);
 
-				var decodedString = await AESOperations.DecryptTextFromFile(encryptionKey, termsOfServiceDocumentImagePath);
-				byte[] imageBytes = Convert.FromBase64String(decodedString);
-				return imageBytes;
-			}
-			catch (Exception ex)
-			{
-				this.Logger.LogError(ex, ex.Message);
-				return null;
-			}
-		}
+                var decodedString = await AESOperations.DecryptTextFromFile(encryptionKey, termsOfServiceDocumentImagePath);
+                byte[] imageBytes = Convert.FromBase64String(decodedString);
+                return imageBytes;
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogError(ex, ex.Message);
+                return null;
+            }
+        }
 
-		public async Task<byte[]> GetECheckInFiles(string reservationCode)
-		{
-			List<ECheckInFile> eCheckInFiles = new List<ECheckInFile>();
+        public async Task<byte[]> GetECheckInFiles(string reservationCode)
+        {
+            List<ECheckInFile> eCheckInFiles = new List<ECheckInFile>();
 
-			byte[] identificationDocumentFile = await GetIdenticationDocumentFile(reservationCode);
-			eCheckInFiles.Add(new ECheckInFile { Content = identificationDocumentFile, FileName = "IdentificationDocument", Mime = "jpg" });
+            byte[] identificationDocumentFile = await GetIdenticationDocumentFile(reservationCode);
+            eCheckInFiles.Add(new ECheckInFile { Content = identificationDocumentFile, FileName = "IdentificationDocument", Mime = "jpg" });
 
-			byte[] termsOfServiceFile = await GetTermsOfServiceFile(reservationCode);
-			eCheckInFiles.Add(new ECheckInFile { Content = termsOfServiceFile, FileName = "TermsOfService", Mime = "jpg" });
+            byte[] termsOfServiceFile = await GetTermsOfServiceFile(reservationCode);
+            eCheckInFiles.Add(new ECheckInFile { Content = termsOfServiceFile, FileName = "TermsOfService", Mime = "jpg" });
 
-			return await GetZipArchive(eCheckInFiles, this.ApiConfiguration.Settings.ApiSettings.AdministratorPassword);
-		}
+            return await GetZipArchive(eCheckInFiles, this.ApiConfiguration.Settings.ApiSettings.AdministratorPassword);
+        }
 
-		public async Task<bool> CheckInFilesExist(string reservationCode)
-		{
-			byte[] identificationDocumentFile = await GetIdenticationDocumentFile(reservationCode);
-			byte[] termsOfServiceFile = await GetTermsOfServiceFile(reservationCode);
+        public async Task<bool> CheckInFilesExist(string reservationCode)
+        {
+            byte[] identificationDocumentFile = await GetIdenticationDocumentFile(reservationCode);
+            byte[] termsOfServiceFile = await GetTermsOfServiceFile(reservationCode);
 
-			return identificationDocumentFile != null && termsOfServiceFile != null;
-		}
+            return identificationDocumentFile != null && termsOfServiceFile != null;
+        }
 
-		private async Task<byte[]> GetZipArchive(List<ECheckInFile> inMemoryFiles, string password)
-		{
-			using (var output = new MemoryStream())
-			{
-				using (var zipStream = new ZipOutputStream(output))
-				{
-					zipStream.SetLevel(9);
+        private async Task<byte[]> GetZipArchive(List<ECheckInFile> inMemoryFiles, string password)
+        {
+            using (var output = new MemoryStream())
+            {
+                using (var zipStream = new ZipOutputStream(output))
+                {
+                    zipStream.SetLevel(9);
 
-					if (!string.IsNullOrEmpty(password))
-						zipStream.Password = password;
+                    if (!string.IsNullOrEmpty(password))
+                        zipStream.Password = password;
 
-					foreach (var inMemoryFile in inMemoryFiles)
-					{
-						var newEntry = new ZipEntry($"{inMemoryFile.FileName}.{inMemoryFile.Mime}") { DateTime = DateTime.Now };
-						zipStream.PutNextEntry(newEntry);
+                    foreach (var inMemoryFile in inMemoryFiles)
+                    {
+                        var newEntry = new ZipEntry($"{inMemoryFile.FileName}.{inMemoryFile.Mime}") { DateTime = DateTime.Now };
+                        zipStream.PutNextEntry(newEntry);
 
-						await (new MemoryStream(inMemoryFile.Content)).CopyToAsync(zipStream);
-						zipStream.CloseEntry();
-					}
-				}
-				return output.ToArray();
-			}
-		}
+                        await (new MemoryStream(inMemoryFile.Content)).CopyToAsync(zipStream);
+                        zipStream.CloseEntry();
+                    }
+                }
+                return output.ToArray();
+            }
+        }
 
-		public async Task DeleteECheckInData(string reservationCode)
-		{
-			string contentRootPath = this.WebHostEnvironment.ContentRootPath;
+        public async Task DeleteECheckInData(string reservationCode)
+        {
+            string contentRootPath = this.WebHostEnvironment.ContentRootPath;
 
-			//Identification Document
-			string identificationDocumentImagePath = contentRootPath + $"\\Images\\ECheckIn\\IdentificationDocument\\{reservationCode}.txt";
-			if (File.Exists(identificationDocumentImagePath))
-				File.Delete(identificationDocumentImagePath);
+            //Identification Document
+            string identificationDocumentImagePath = contentRootPath + $"\\Images\\ECheckIn\\IdentificationDocument\\{reservationCode}.txt";
+            if (File.Exists(identificationDocumentImagePath))
+                File.Delete(identificationDocumentImagePath);
 
-			//Terms of Service
-			string termsOfServiceDocumentImagePath = contentRootPath + $"\\Images\\ECheckIn\\TermsOfService\\{reservationCode}.txt";
-			if (File.Exists(termsOfServiceDocumentImagePath))
-				File.Delete(termsOfServiceDocumentImagePath);
+            //Terms of Service
+            string termsOfServiceDocumentImagePath = contentRootPath + $"\\Images\\ECheckIn\\TermsOfService\\{reservationCode}.txt";
+            if (File.Exists(termsOfServiceDocumentImagePath))
+                File.Delete(termsOfServiceDocumentImagePath);
 
-			await this.ReservationService.DeleteClientECheckInKeys(reservationCode);
-		}
-	}
+            await this.ReservationService.DeleteClientECheckInKeys(reservationCode);
+        }
+    }
 
-	public class ECheckInFile
-	{
-		public string FileName { get; set; }
-		public string Mime { get; set; }
-		public byte[] Content { get; set; }
-	}
+    public class ECheckInFile
+    {
+        public string FileName { get; set; }
+        public string Mime { get; set; }
+        public byte[] Content { get; set; }
+    }
 }

@@ -1,7 +1,10 @@
 ﻿using Api.Configuration;
 using Api.Interfaces;
 using Api.Services.InMemoryCache;
+using Autofac.Features.Indexed;
 using Dapper;
+using Framework.Common;
+using Framework.Interfaces;
 using Framework.Models;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -12,16 +15,14 @@ using System.Threading.Tasks;
 
 namespace Api.Services.HotelShop
 {
-	public class HotelShopService : IHotelShopService
-	{
+	public class HotelShopService : ServiceBase, IHotelShopService
+    {
 		private ILogger<HotelShopService> Logger { get; set; }
 		private HotelShopProductsCache HotelShopProductsCache { get; set; }
-		private ApiConfiguration ApiConfiguration { get; set; }
-
-		public HotelShopService(ILogger<HotelShopService> logger, IInMemoryCache<HotelShopProducts> hotelShopProductsCache, IOptionsSnapshot<ApiConfiguration> apiConfiguration)
-		{
+		
+		public HotelShopService(ILogger<HotelShopService> logger, IInMemoryCache<HotelShopProducts> hotelShopProductsCache, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
+        {
 			this.Logger = logger;
-			this.ApiConfiguration = apiConfiguration.Value;
 			this.HotelShopProductsCache = (HotelShopProductsCache)hotelShopProductsCache;
 		}
 

@@ -1,18 +1,22 @@
 ﻿using Api.Helpers;
 using Api.Interfaces;
+using Autofac.Features.Indexed;
 using Framework.Common;
 using Framework.Helpers;
+using Framework.Interfaces;
 using Framework.Models;
 using System.Threading.Tasks;
 
 namespace Api.Services.Book
 {
-	public class BookService : IBookService
-	{
+	public class BookService : ServiceBase, IBookService
+    {
 		private IMailerService MailerService { get; set; }
-		public BookService(IMailerService mailerService)
-		{
+        private IConstants Constants { get; set; }
+        public BookService(IMailerService mailerService,IConstants constants, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
+        {
 			this.MailerService = mailerService;
+			this.Constants = constants; 
 		}
 		
 		public async Task RequestAvailiability(AvailiabilityRequest model)

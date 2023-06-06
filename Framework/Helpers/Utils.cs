@@ -17,7 +17,7 @@ namespace Framework.Helpers
 {
 	public static class Utils
 	{
-		public static string DateFormatString = "dd/MM/yyyy";
+        public static string DateFormatString = "dd/MM/yyyy";
 		public static string[] SunbedNumbers = new string[] { "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z" };
 
 		public static List<List<T>> SplitListIntoSubListsOfNSize<T>(IList<T> source, int nSize)
@@ -29,9 +29,9 @@ namespace Framework.Helpers
 				.ToList();
 		}
 
-		public static string GetPlatformSelectorPath(string reservationId)
+		public static string GetPlatformSelectorPath(IConstants constants, string reservationId)
 		{
-			return $"https://{Constants.ApplicationDomain}/PlatformSelector?uniqueId={reservationId}";
+			return $"https://{constants.ApplicationDomain}/PlatformSelector?uniqueId={reservationId}";
 		}
 
 		public static DateTime GetCurrentLocalDateTime()
@@ -68,45 +68,45 @@ namespace Framework.Helpers
 			return SunbedNumbers.ToList().IndexOf(sunbedNumber);
 		}
 
-		public static string GetMealMenuVersionUrl()
+		public static string GetMealMenuVersionUrl(IConstants constants)
 		{
-			return $"https://{Constants.FirebaseApplicationName}/MealMenu/Version";
+			return $"https://{constants.FirebaseApplicationName}/MealMenu/Version";
 		}
 
-		public static string GetBreakfastMenuVersionUrl()
+		public static string GetBreakfastMenuVersionUrl(IConstants constants)
 		{
-			return $"https://{Constants.FirebaseApplicationName}/BreakfastMenu/Version";
+			return $"https://{constants.FirebaseApplicationName}/BreakfastMenu/Version";
 		}
 
-		public static string GetServiceRequestUrl(string serviceRequest)
+		public static string GetServiceRequestUrl(IConstants constants, string serviceRequest)
 		{
-			return $"https://{Constants.FirebaseApplicationName}/" + serviceRequest;
+			return $"https://{constants.FirebaseApplicationName}/" + serviceRequest;
 		}
 
-		public static string GetServiceRequestUrl<T>() where T : IRequestModel
+		public static string GetServiceRequestUrl<T>(IConstants constants) where T : IRequestModel
 		{
-			return $"https://{Constants.FirebaseApplicationName}/" + GetFirebaseCollectionName<T>();
+			return $"https://{constants.FirebaseApplicationName}/" + GetFirebaseCollectionName<T>();
 		}
 
-		public static string GetFirebaseCollectionPath<T>() where T : IRequestModel
+		public static string GetFirebaseCollectionPath<T>(IConstants constants) where T : IRequestModel
 		{
 			string collectionName = ToPlural(typeof(T).Name);
 
-			return $"https://{Constants.FirebaseApplicationName}/{collectionName}.json?access_token=";
+			return $"https://{constants.FirebaseApplicationName}/{collectionName}.json?access_token=";
 		}
 
-		public static string GetFirebaseCollectionItemPath<T>(string requestKey) where T : IRequestModel
+		public static string GetFirebaseCollectionItemPath<T>(IConstants constants, string requestKey) where T : IRequestModel
 		{
 			string collectionName = ToPlural(typeof(T).Name);
 
-			return $"https://{Constants.FirebaseApplicationName}/{collectionName}/{requestKey}.json?access_token=";
+			return $"https://{constants.FirebaseApplicationName}/{collectionName}/{requestKey}.json?access_token=";
 		}
 
-		public static string GetFirebaseCollectionItemWithFilterPath<T>(string filterProperty, string filterValue) where T : IRequestModel
+		public static string GetFirebaseCollectionItemWithFilterPath<T>(IConstants constants, string filterProperty, string filterValue) where T : IRequestModel
 		{
 			string collectionName = ToPlural(typeof(T).Name);
 
-			return $"https://{Constants.FirebaseApplicationName}/{collectionName}.json?orderBy=\"{filterProperty}\"&equalTo={filterValue}&access_token=";
+			return $"https://{constants.FirebaseApplicationName}/{collectionName}.json?orderBy=\"{filterProperty}\"&equalTo={filterValue}&access_token=";
 
 		}
 	
@@ -115,19 +115,19 @@ namespace Framework.Helpers
 			return baseString + "s";
 		}
 
-		public static string GetFirebaseMealMenuVersionCollectionPath()
+		public static string GetFirebaseMealMenuVersionCollectionPath(IConstants constants)
 		{
-			return $"https://{Constants.FirebaseApplicationName}/MealMenu.json?access_token=";
+			return $"https://{constants.FirebaseApplicationName}/MealMenu.json?access_token=";
 		}
 
-		public static string GetFirebaseBreakfastMenuVersionCollectionPath()
+		public static string GetFirebaseBreakfastMenuVersionCollectionPath(IConstants constants)
 		{
-			return $"https://{Constants.FirebaseApplicationName}/BreakfastMenu.json?access_token=";
+			return $"https://{constants.FirebaseApplicationName}/BreakfastMenu.json?access_token=";
 		}
 
-		public static string GetFirebaseBreakfastMenuCategoriesVersionCollectionPath(string categoryId)
+		public static string GetFirebaseBreakfastMenuCategoriesVersionCollectionPath(IConstants constants, string categoryId)
 		{
-			return $"https://{Constants.FirebaseApplicationName}/BreakfastMenuCategories/{categoryId}.json?access_token=";
+			return $"https://{constants.FirebaseApplicationName}/BreakfastMenuCategories/{categoryId}.json?access_token=";
 		}
 
 		public static string GetFirebaseCollectionName<T>() where T : IRequestModel

@@ -11,15 +11,19 @@ using System.Threading.Tasks;
 using System.Text.RegularExpressions;
 using System.Globalization;
 using Quartz.Impl.Triggers;
+using Autofac.Features.Indexed;
+using Framework.Common;
+using Framework.Interfaces;
 
 namespace Api.Services.PMS
 {
-	public class HotelLigaService : IPMSService
-	{
+	public class HotelLigaService : ServiceBase, IPMSService
+    {
 		private ILogger<HotelLigaService> Logger { get; set; }
 		private IKeyGenerator KeyGenerator { get; set; }
-		public HotelLigaService(IKeyGenerator keyGenerator, ILogger<HotelLigaService> logger)
-		{
+
+		public HotelLigaService(IKeyGenerator keyGenerator, ILogger<HotelLigaService> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
+        {
 			this.Logger = logger;
 			this.KeyGenerator = keyGenerator;
 		}

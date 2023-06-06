@@ -13,51 +13,28 @@ using System.Linq;
 using System.Threading.Tasks;
 using Dapper;
 using Framework.Common;
+using Autofac.Features.Indexed;
+using Framework.Interfaces;
 
 namespace Api.Services.Sunbed
 {
-	public class SunbedService : ISunbedService
+	public class SunbedService : ServiceBase, ISunbedService
 	{
 		private IThreadSafetyGuard<string, SunbedRequest> ThreadSafetyGuard { get; set; }
 		private ILogger<SunbedService> Logger { get; set; }
 		private IFirebaseAuthService FirebaseAuthService { get; set; }
 		private IFirebaseRestClientService FirebaseRestClientService { get; set; }
-		private ApiConfiguration ApiConfiguration { get; set; }
-		public SunbedService(IOptionsSnapshot<ApiConfiguration> apiConfiguration, IThreadSafetyGuard<string, SunbedRequest> threadSafetyGuard, IFirebaseAuthService firebaseAuthService, IFirebaseRestClientService firebaseRestClientService, ILogger<SunbedService> logger)
-		{
+		private IHotelServicesConfigurationService HotelServicesConfigurationService { get; set; }
+
+		public SunbedService(IHotelServicesConfigurationService hotelServicesConfigurationService, IThreadSafetyGuard<string, SunbedRequest> threadSafetyGuard, IFirebaseAuthService firebaseAuthService, IFirebaseRestClientService firebaseRestClientService, ILogger<SunbedService> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
+        {
 			this.ThreadSafetyGuard = threadSafetyGuard;
 			this.FirebaseAuthService = firebaseAuthService;
 			this.FirebaseRestClientService = firebaseRestClientService;
-			this.ApiConfiguration = apiConfiguration.Value;
-			this.Logger = logger;
-		}
+			this.HotelServicesConfigurationService = hotelServicesConfigurationService;
 
-		public async Task<SunbedsConfiguration> GetSunbedsConfiguration()
-		{
 
-			try
-			{
-				List<SunbedConfiguration> sunbeds;
-
-				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
-				{
-					await connection.OpenAsync();
-					string sqlStatement = @"Select * from SunbedsConfiguration;";
-					sunbeds = connection.QueryAsync<SunbedConfiguration>(sqlStatement).Result.ToList();
-				}
-
-				return new SunbedsConfiguration
-				{
-					MaxSunbedReservationsPerDay = 3,
-					Sunbeds = sunbeds,
-					SunbedRequestTimeIntervals = Enum.GetValues(typeof(Enums.SunbedRequestTimeInterval)).Cast<Enums.SunbedRequestTimeInterval>().ToDictionary(t => (int)t, t => t.ToString())
-				};
-			}
-			catch (Exception ex)
-			{
-				this.Logger.LogError(ex, ex.Message);
-				throw;
-			}
+            this.Logger = logger;
 		}
 
 		public async Task SetSunbedConfiguration(SunbedConfiguration sunbedConfiguration)
@@ -97,15 +74,15 @@ namespace Api.Services.Sunbed
 				//Locking on the day
 				using IDisposable access = await this.ThreadSafetyGuard.Admit(sundebRequests.FirstOrDefault());
 				{
-					string collectionItemUrlPath = Utils.GetFirebaseCollectionItemWithFilterPath<SunbedRequest>(nameof(SunbedRequest.Day), sundebRequests.FirstOrDefault().Day);
+					string collectionItemUrlPath = Utils.GetFirebaseCollectionItemWithFilterPath<SunbedRequest>(this.HotelServicesConfigurationService.GetHotelConstants(), nameof(SunbedRequest.Day), sundebRequests.FirstOrDefault().Day);
 
 					List<SunbedRequest> specificDaySunbedRequests = await this.FirebaseRestClientService.GetCollectionItems<SunbedRequest>(collectionItemUrlPath);
 					List<SunbedRequest> existingSunbedRequestsByUser = specificDaySunbedRequests.Where(r => r.RoomNumber == sundebRequests.FirstOrDefault().RoomNumber).ToList();
 
-					if (existingSunbedRequestsByUser.Count > Constants.MaxSunbedReservationsPerDay)
+					if (existingSunbedRequestsByUser.Count > this.HotelServicesConfigurationService.GetHotelConstants().MaxSunbedReservationsPerDay)
 					{
 						result.Success = false;
-						result.Message = $"Maximum sunbed reservations per day is {Constants.MaxSunbedReservationsPerDay}.";
+						result.Message = $"Maximum sunbed reservations per day is {this.HotelServicesConfigurationService.GetHotelConstants().MaxSunbedReservationsPerDay}.";
 						return result;
 					}
 					else
@@ -131,7 +108,7 @@ namespace Api.Services.Sunbed
 							foreach (var sundebRequest in sundebRequests)
 							{
 								string jsonString = JsonConvert.SerializeObject(sundebRequest);
-								await this.FirebaseRestClientService.CreateCollectionItem<SunbedRequest>(Utils.GetFirebaseCollectionPath<SunbedRequest>(), jsonString);								
+								await this.FirebaseRestClientService.CreateCollectionItem<SunbedRequest>(Utils.GetFirebaseCollectionPath<SunbedRequest>(this.HotelServicesConfigurationService.GetHotelConstants()), jsonString);								
 							}
 							result.Success = true;
 						}

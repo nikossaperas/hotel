@@ -11,7 +11,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Api.Controllers
 {
-    [Route("[controller]")]
+    [Route("{hotelName}/[controller]")]
     public class MockController : ControllerBase
     {
         private ILogger<MockController> Logger { get; set; }

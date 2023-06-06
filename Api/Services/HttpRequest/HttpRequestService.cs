@@ -1,5 +1,8 @@
 ﻿using Api.Configuration;
 using Api.Interfaces;
+using Autofac.Features.Indexed;
+using Framework.Common;
+using Framework.Interfaces;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using System;
@@ -12,16 +15,13 @@ using System.Threading.Tasks;
 
 namespace Api.Services.HttpRequest
 {
-    public class HttpRequestService : IHttpRequestService
+    public class HttpRequestService : ServiceBase, IHttpRequestService
     {
-
-        private ApiConfiguration ApiConfiguration { get; set; }
         private ILogger<HttpRequestService> Logger { get; set; }
         private IPollyService PollyService { get; set; }
 
-        public HttpRequestService(IPollyService pollyService, IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<HttpRequestService> logger)
+        public HttpRequestService(IPollyService pollyService, ILogger<HttpRequestService> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
         {
-            this.ApiConfiguration = applicationConfiguration.Value;
             this.Logger = logger;
             this.PollyService = pollyService;
         }

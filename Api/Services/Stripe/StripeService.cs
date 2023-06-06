@@ -12,33 +12,35 @@ using Microsoft.Extensions.Options;
 using Framework.Models.Stripe;
 using Framework.Common;
 using Newtonsoft.Json;
+using Autofac.Features.Indexed;
+using Framework.Interfaces;
 
 namespace Api.Services.Stripe
 {
-	public class StripeService : IStripeService
+	public class StripeService : ServiceBase, IStripeService
 	{
 		private IFirebaseAuthService FirebaseAuthService { get; set; }
 		private IHttpRequestService HttpRequestService { get; set; }
 		private IFirebaseRestClientService FirebaseRestClientService { get; set; }
 		private ILogger<StripeService> Logger { get; set; }
 		private IReservationService ReservationService { get; set; }
-		private ApiConfiguration ApiConfiguration { get; set; }
 		private IPollyService PollyService { get; set; }
 		private IInMemoryCache<PaymentRequest> StripeCache { get; set; }
 		private IMailerService Mailer { get; set; }
+		private IHotelServicesConfigurationService HotelServicesConfigurationService { get; set; }
 
-		public StripeService(IMailerService mailer, IInMemoryCache<PaymentRequest> stripeCache, IPollyService pollyService, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IReservationService reservationService, IFirebaseAuthService firebaseAuthService, IFirebaseRestClientService firebaseRestClientService, IHttpRequestService httpRequestService, ILogger<StripeService> logger)
-		{
+		public StripeService(IHotelServicesConfigurationService hotelServicesConfigurationService,IMailerService mailer, IInMemoryCache<PaymentRequest> stripeCache, IPollyService pollyService, IReservationService reservationService, IFirebaseAuthService firebaseAuthService, IFirebaseRestClientService firebaseRestClientService, IHttpRequestService httpRequestService, ILogger<StripeService> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
+        {
 			this.FirebaseAuthService = firebaseAuthService;
 			this.HttpRequestService = httpRequestService;
 			this.FirebaseRestClientService = firebaseRestClientService;
 			this.ReservationService = reservationService;
-			this.ApiConfiguration = apiConfiguration.Value;
 			this.PollyService = pollyService;
 			this.StripeCache = stripeCache;
 			this.Mailer = mailer;
 			this.Logger = logger;
-		}
+			this.HotelServicesConfigurationService = hotelServicesConfigurationService;
+        }
 
 		public async Task<bool> SubmitPayment(string requestKey, string requestType, string installationId, string paymentId, string userFirebaseToken)
 		{
@@ -59,7 +61,7 @@ namespace Api.Services.Stripe
 				{
 					case Enums.PaymentType.MealRequest:
 						{
-							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<MealRequest>(requestKey);
+							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<MealRequest>(this.HotelServicesConfigurationService.GetHotelConstants(),requestKey);
 							MealRequest mealRequest = await this.FirebaseRestClientService.GetCollectionItem<MealRequest>(collectionItemUrlPath);
 
 							if (mealRequest == null)
@@ -74,7 +76,7 @@ namespace Api.Services.Stripe
 						}
 					case Enums.PaymentType.TransferRequest:
 						{
-							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(requestKey);
+							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(this.HotelServicesConfigurationService.GetHotelConstants(),requestKey);
 							TransferRequest transferRequestModel = await this.FirebaseRestClientService.GetCollectionItem<TransferRequest>(collectionItemUrlPath);
 
 							if (transferRequestModel == null)
@@ -106,10 +108,10 @@ namespace Api.Services.Stripe
 					},
 					Description = !string.IsNullOrEmpty(reservation.RoomNumber) ? $"Room Number:{reservation.RoomNumber} {(string.IsNullOrEmpty(reservation.EMail) ? "" : $" ({reservation.EMail})")} - {requestType}" : $"Email: {reservation.EMail} - {requestType}",
 					// SetupFutureUsage = "off_session",
-					StatementDescriptor = Constants.HotelName,
+					StatementDescriptor = this.HotelServicesConfigurationService.GetHotelConstants().HotelName,
 					PaymentMethod = paymentId,
 					Confirm = true,
-					ReturnUrl = $"http://{Constants.ApplicationDomain}/Checkouts/ReturnURLHandler/" + requestKey + "/" + requestType
+					ReturnUrl = $"http://{this.HotelServicesConfigurationService.GetHotelConstants().ApplicationDomain}/Checkouts/ReturnURLHandler/" + requestKey + "/" + requestType
 				};
 
 				StripeConfiguration.ApiKey = this.ApiConfiguration.Settings.StripeSettings.StripePrivateToken;
@@ -173,7 +175,7 @@ namespace Api.Services.Stripe
 
 				string mailBody = $"<html><head></head><body>Thank you! You can find you invoice <a href='{receiptUrl}'>here</a>.</body></html>";
 
-				await this.Mailer.Send(Constants.HotelName, mailBody, Constants.ApplicationMailerFrom, email);
+				await this.Mailer.Send(this.HotelServicesConfigurationService.GetHotelConstants().HotelName, mailBody, this.HotelServicesConfigurationService.GetHotelConstants().ApplicationMailerFrom, email);
 			}
 			catch (Exception ex)
 			{
@@ -273,18 +275,18 @@ namespace Api.Services.Stripe
 				{
 					case nameof(MealRequest):
 						{
-							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<MealRequest>(paymentRequest.requestkey);
+							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<MealRequest>(this.HotelServicesConfigurationService.GetHotelConstants(),paymentRequest.requestkey);
 							break;
 						}
 					case nameof(TransferRequest):
 						{
-							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(paymentRequest.requestkey);
+							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(this.HotelServicesConfigurationService.GetHotelConstants(),paymentRequest.requestkey);
 							if (UpdatedStatus == (int)Enums.PaymentStatus.Paid)
 							{
 								string jsonString = JsonConvert.SerializeObject(new TransferInProgressRequest{ServiceRequestKey = paymentRequest.requestkey});
 								try
 								{
-									inProgressKey = await this.FirebaseRestClientService.CreateCollectionItem<TransferInProgressRequest>(Utils.GetFirebaseCollectionPath<TransferInProgressRequest>(), jsonString);
+									inProgressKey = await this.FirebaseRestClientService.CreateCollectionItem<TransferInProgressRequest>(Utils.GetFirebaseCollectionPath<TransferInProgressRequest>(this.HotelServicesConfigurationService.GetHotelConstants()), jsonString);
 								}
 								catch (Exception ex)
 								{

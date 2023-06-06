@@ -1,7 +1,9 @@
 ﻿using Api.Configuration;
 using Api.Interfaces;
+using Autofac.Features.Indexed;
 using Framework.Common;
 using Framework.Helpers;
+using Framework.Interfaces;
 using Framework.Models;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -12,17 +14,15 @@ using System.Threading.Tasks;
 
 namespace Api.Services.Notifications
 {
-	public class GoodbyeNotificationService : IGoodbyeNotificationService
+	public class GoodbyeNotificationService : ServiceBase, IGoodbyeNotificationService
 	{
 		private ILogger<WelcomeNotificationService> Logger { get; set; }
-		private ApiConfiguration ApiConfiguration { get; set; }
 		private IAzureNotificationsService AzureNotificationsService { get; set; }
 		private INotificationsPersistenceService NotificationsService { get; set; }
 		private IReservationService ReservationsService { get; set; }
 
-		public GoodbyeNotificationService(IAzureNotificationsService azureNotificationsService, IReservationService reservationsService, INotificationsPersistenceService notificationsService, IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<WelcomeNotificationService> logger)
-		{
-			ApiConfiguration = applicationConfiguration.Value;
+		public GoodbyeNotificationService(IAzureNotificationsService azureNotificationsService, IReservationService reservationsService, INotificationsPersistenceService notificationsService, ILogger<WelcomeNotificationService> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
+        {
 			Logger = logger;
 			AzureNotificationsService = azureNotificationsService;
 			NotificationsService = notificationsService;

@@ -8,22 +8,24 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
 using Framework.Common;
+using Autofac.Features.Indexed;
+using Framework.Interfaces;
 
 namespace Api.Services.SmartRoom
 {
-    public class SmartRoomService : ISmartRoomService
+    public class SmartRoomService : ServiceBase, ISmartRoomService
     {
         private IHttpRequestService HttpRequestService { get; set; }
         private IMailerService MailerService { get; set; }
         private ILogger<SmartRoomService> Logger { get; set; }
-        private ApiConfiguration ApiConfiguration { get; set; }
+        private IHotelServicesConfigurationService HotelServicesConfigurationService { get; set; }
 
-        public SmartRoomService(ILogger<SmartRoomService> logger, IMailerService mailerService, IHttpRequestService httpRequestService, IOptionsSnapshot<ApiConfiguration> apiConfiguration)
+        public SmartRoomService(ILogger<SmartRoomService> logger, IMailerService mailerService, IHttpRequestService httpRequestService, IHotelServicesConfigurationService hotelServicesConfigurationService, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
         {
             this.HttpRequestService = httpRequestService;
             this.Logger = logger;
-            this.ApiConfiguration = apiConfiguration.Value;
             this.MailerService = mailerService;
+            this.HotelServicesConfigurationService = hotelServicesConfigurationService;
         }
 
         public async Task<bool> TurnACOff(string roomNumber)
@@ -183,7 +185,7 @@ namespace Api.Services.SmartRoom
             {
                 string message = $"{nameof(VerifyLoginSession)} failed for room rumbers {string.Join(',', operationResults.Where(kvp => kvp.Value == false).Select(kvp => kvp.Key).ToArray())}";
                 this.Logger.LogError(message);
-                await this.MailerService.Send("", message, Framework.Common.Constants.ApplicationMailerFrom, Framework.Common.Constants.HotelAdministrationMail);
+                await this.MailerService.Send("", message, this.HotelServicesConfigurationService.GetHotelConstants().ApplicationMailerFrom, this.HotelServicesConfigurationService.GetHotelConstants().HotelAdministrationMail);
             }
         }
 
