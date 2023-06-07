@@ -23,6 +23,7 @@ using Api.Helpers.Multitenant;
 using Api.BackgroundServices;
 using System.Threading.Tasks;
 using Framework.Common;
+using FirebaseAdmin.Auth.Multitenancy;
 
 namespace Api
 {
@@ -78,30 +79,11 @@ namespace Api
             .AddRazorViewEngine();
 
             services.Configure<ConsoleLifetimeOptions>(options => options.SuppressStatusMessages = true);
-            services.Configure<ApiConfiguration>(Configuration);
 
             services.AddAuthorization();
 
-            //TODO: Figure these out!
-            services.AddDbContext<IdentityContext>(o => o.UseSqlServer(Configuration.GetSection("Settings:ConnectionStrings").GetValue(typeof(string), "RTHotelConnectionString").ToString()));
-
-
-            //services.AddIdentity<IdentityUser, IdentityRole>(options =>
-            //{
-            //    options.SignIn.RequireConfirmedAccount = true;
-            //    options.SignIn.RequireConfirmedEmail = true;
-            //    options.SignIn.RequireConfirmedPhoneNumber = false;
-            //    options.User.RequireUniqueEmail = true;
-
-            //    options.Password.RequiredLength = 8;
-            //    options.Password.RequireNonAlphanumeric = true;
-            //    options.Password.RequireLowercase = false;
-            //    options.Password.RequireUppercase = true;
-            //    options.Password.RequireDigit = true;
-
-            //})
-            //.AddDefaultTokenProviders()
-            //.AddEntityFrameworkStores<IdentityContext>();
+            foreach (Enums.Hotel hotel in Enum.GetValues(typeof(Enums.Hotel)))
+                ConfigureIdentityForTenant(services, hotel);
 
             services.AddResponseCaching();
 
@@ -118,9 +100,7 @@ namespace Api
         public void Configure(IApplicationBuilder app, ILogger<Startup> logger, IWebHostEnvironment env, IHostApplicationLifetime appLifeTime)
         {
             if (env.IsDevelopment())
-            {
                 app.UseDeveloperExceptionPage();
-            }
 
             app.UseResponseCaching();
 
@@ -200,11 +180,37 @@ namespace Api
 
         }
 
-        private void ConfigureIdentityForTenant(IServiceCollection services)
+        private void ConfigureIdentityForTenant(IServiceCollection services, Enums.Hotel hotel)
         {
+            #warning add all Tenants
+            switch (hotel)
+            {
+                case Enums.Hotel.ImperialHotel:
+                    {
+                        ImperialHotelSettings implerialHotelSettings = Configuration.GetSection($"{hotel}Settings").Get<ImperialHotelSettings>();
+                        string connectionString = implerialHotelSettings.ConnectionStrings.RTHotelConnectionString;
 
+                        services.AddDbContext<IdentityContext<ImperialHotelIdentityUser, ImperialHotelIdentityRole>>(o => o.UseSqlServer(connectionString));
+                        services.AddIdentity<ImperialHotelIdentityUser, ImperialHotelIdentityRole>(options =>
+                        {
+                            options.SignIn.RequireConfirmedAccount = true;
+                            options.SignIn.RequireConfirmedEmail = true;
+                            options.SignIn.RequireConfirmedPhoneNumber = false;
+                            options.User.RequireUniqueEmail = true;
 
-
+                            options.Password.RequiredLength = 8;
+                            options.Password.RequireNonAlphanumeric = true;
+                            options.Password.RequireLowercase = false;
+                            options.Password.RequireUppercase = true;
+                            options.Password.RequireDigit = true;
+                        })
+                        .AddDefaultTokenProviders()
+                        .AddEntityFrameworkStores<IdentityContext<ImperialHotelIdentityUser, ImperialHotelIdentityRole>>();
+                        break;
+                    }
+                default:
+                    break;
+            }
         }
 
         private async Task StartServicesForTenant(string tenant)

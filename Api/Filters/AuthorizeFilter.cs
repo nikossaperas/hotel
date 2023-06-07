@@ -33,18 +33,18 @@ namespace Api.Filters
         private IHotelServicesConfigurationService HotelServicesConfigurationService { get; set; }
         private Enums.Role[] Roles { get; set; }
 
-        public AuthorizeActionFilter(IHotelServicesConfigurationService hotelServicesConfigurationService, IIdentityService identityService, Enums.Role role, ILogger<AuthorizeActionFilter> logger)
+        public AuthorizeActionFilter(IHotelServicesConfigurationService hotelServicesConfigurationService, Enums.Role role, ILogger<AuthorizeActionFilter> logger)
         {
             this.HotelServicesConfigurationService = hotelServicesConfigurationService;
-            this.IdentityService = identityService;
+            this.IdentityService = hotelServicesConfigurationService.GetIdentityService();
             this.Roles = new[] { role };
             this.Logger = logger;
         }
 
-        public AuthorizeActionFilter(IHotelServicesConfigurationService hotelServicesConfigurationService, IIdentityService identityService, Enums.Role[] roles, ILogger<AuthorizeActionFilter> logger)
+        public AuthorizeActionFilter(IHotelServicesConfigurationService hotelServicesConfigurationService, Enums.Role[] roles, ILogger<AuthorizeActionFilter> logger)
         {
             this.HotelServicesConfigurationService = hotelServicesConfigurationService;
-            this.IdentityService = identityService;
+            this.IdentityService = hotelServicesConfigurationService.GetIdentityService();
             this.Roles = roles;
             this.Logger = logger;
         }

@@ -14,62 +14,62 @@ namespace Api.Controllers
 {
     [Route("{hotelName}/[controller]")]
     public class ReceptionController : Controller
-	{
-		private IIdentityService IdentityService { get; set; }
-		
-		public ReceptionController(IIdentityService identityService)
-		{
-			this.IdentityService = identityService;
-		}
+    {
+        private IIdentityService IdentityService { get; set; }
 
-		[HttpGet]
-		[Route("LogIn")]
-		//[RequireHttps] 
-		public IActionResult LogIn()
-		{
-			return View();
-		}
-
-		[HttpPost]
-		[Route("RequestLogIn")]
-		//[RequireHttps]
-		public async Task<IActionResult> LogIn([FromBody] ReceptionLogInRequest logInRequest)
-		{
-			try
-			{
-				ReceptionLogInRequestValidator validator = new ReceptionLogInRequestValidator();
-				ValidationResult validationResult = validator.Validate(logInRequest);
-
-				if (validationResult.Errors.Any())
-				{
-					ReceptionLogInResponse loginResult = new ReceptionLogInResponse
-					{
-						Success = false,
-						PartnerToken = string.Empty,
-						ErrorMessage = validationResult.Errors.First().ErrorMessage
-					};
-
-					return Json(loginResult);
-				}
-				else
-				{
-					ReceptionLogInResponse loginResult = await this.IdentityService.Login(logInRequest.Email, logInRequest.Password);
-					return Json(loginResult);
-				}
-			}
-			catch (Exception)
-			{
-				return StatusCode(StatusCodes.Status500InternalServerError);
-			}
-		}
-
-		[HttpGet]
-		[Route("Menu")]		
-		//[RequireHttps]
-		[Authorize(Enums.Role.PartnersAdministrator)]		
-		public IActionResult Menu()
+        public ReceptionController(IHotelServicesConfigurationService hotelServicesConfigurationService)
         {
-			return View();
+            this.IdentityService = hotelServicesConfigurationService.GetIdentityService();
         }
-	}
+
+        [HttpGet]
+        [Route("LogIn")]
+        //[RequireHttps] 
+        public IActionResult LogIn()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [Route("RequestLogIn")]
+        //[RequireHttps]
+        public async Task<IActionResult> LogIn([FromBody] ReceptionLogInRequest logInRequest)
+        {
+            try
+            {
+                ReceptionLogInRequestValidator validator = new ReceptionLogInRequestValidator();
+                ValidationResult validationResult = validator.Validate(logInRequest);
+
+                if (validationResult.Errors.Any())
+                {
+                    ReceptionLogInResponse loginResult = new ReceptionLogInResponse
+                    {
+                        Success = false,
+                        PartnerToken = string.Empty,
+                        ErrorMessage = validationResult.Errors.First().ErrorMessage
+                    };
+
+                    return Json(loginResult);
+                }
+                else
+                {
+                    ReceptionLogInResponse loginResult = await this.IdentityService.Login(logInRequest.Email, logInRequest.Password);
+                    return Json(loginResult);
+                }
+            }
+            catch (Exception)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError);
+            }
+        }
+
+        [HttpGet]
+        [Route("Menu")]
+        //[RequireHttps]
+        [Authorize(Enums.Role.PartnersAdministrator)]
+        public IActionResult Menu()
+        {
+            return View();
+        }
+    }
 }

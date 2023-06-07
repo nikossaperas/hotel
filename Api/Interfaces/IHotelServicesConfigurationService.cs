@@ -12,5 +12,6 @@ namespace Api.Interfaces
         ApiConfiguration GetHotelApiConfiguration();
         IConstants GetHotelConstants();
         IUrls GetHotelUrls();
+        IIdentityService GetIdentityService();
     }
 }

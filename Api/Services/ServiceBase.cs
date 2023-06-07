@@ -15,12 +15,21 @@ namespace Api.Services
         private IIndex<Enums.Hotel, IConstants> _constantsIndex;
         private IIndex<Enums.Hotel, IUrls> _urlsIndex;
         private IIndex<Enums.Hotel, ISettings> _settingsIndex;
+        private IIndex<Enums.Hotel, IIdentityService> _identityService;
 
         public ServiceBase(IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex)
         {
             _constantsIndex = constantsIndex;
             _urlsIndex = urlsIndex;
             _settingsIndex = settingsIndex;
+        }
+
+        public ServiceBase(IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex, IIndex<Enums.Hotel, IIdentityService> identityService)
+        {
+            _constantsIndex = constantsIndex;
+            _urlsIndex = urlsIndex;
+            _settingsIndex = settingsIndex;
+            _identityService = identityService;
         }
 
         public ApiConfiguration ApiConfiguration { get { return new ApiConfiguration { Settings = GetSettings(Enum.Parse<Enums.Hotel>(TenantName)) }; } }
@@ -41,6 +50,11 @@ namespace Api.Services
             IUrls urls = _urlsIndex[hotel];
             urls.Constants = _constantsIndex[hotel];
             return urls;
+        }
+
+        public IIdentityService GetIdentityService(Enums.Hotel hotel)
+        {
+            return _identityService[hotel];
         }
     }
 }

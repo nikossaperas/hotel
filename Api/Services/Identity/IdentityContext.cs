@@ -6,20 +6,16 @@ using Newtonsoft.Json;
 
 namespace Api.Services.Identity
 {
-	public class IdentityContext : IdentityDbContext<IdentityUser>
-	{
-        public ApiConfiguration ApiConfiguration { get { return JsonConvert.DeserializeObject(ApiConfigurationJsonString) as ApiConfiguration; } }
-        public string ApiConfigurationJsonString { get; set; }
+    public class IdentityContext<IdentityUserType, IdentityRoleType> : IdentityDbContext<IdentityUserType, IdentityRoleType, string> where IdentityUserType : IdentityUser where IdentityRoleType : IdentityRole
+    {
+        public IdentityContext(DbContextOptions options) : base(options)
+        {
 
-        public IdentityContext(DbContextOptions<IdentityContext> options)
-			: base(options)
-		{
+        }
 
-		}
-
-		protected override void OnModelCreating(ModelBuilder builder)
-		{
-			base.OnModelCreating(builder);
-		}
-	}
+        protected override void OnModelCreating(ModelBuilder builder)
+        {
+            base.OnModelCreating(builder);
+        }
+    }
 }

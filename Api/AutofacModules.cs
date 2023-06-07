@@ -232,10 +232,6 @@ namespace Api
                 .WithProperty("TenantName", _tenant.Name)
                 .InstancePerLifetimeScope();
 
-            builder.RegisterType<IdentityService>().As<IIdentityService>()
-                .WithProperty("TenantName", _tenant.Name)
-                .InstancePerLifetimeScope();
-
             builder.RegisterType<ViewRenderService>().As<IViewRenderService>()
                 .WithProperty("TenantName", _tenant.Name)
                 .InstancePerLifetimeScope();
@@ -293,6 +289,8 @@ namespace Api
 
             var implerialHotelSettings = _configuration.GetSection($"{Enums.Hotel.ImperialHotel}Settings").Get<ImperialHotelSettings>();
             builder.RegisterInstance<ImperialHotelSettings>(implerialHotelSettings).Keyed<ISettings>(Enums.Hotel.ImperialHotel).SingleInstance();
+
+            builder.RegisterType<IdentityService<ImperialHotelIdentityUser,ImperialHotelIdentityRole>>().Keyed<IIdentityService>(Enums.Hotel.ImperialHotel).InstancePerLifetimeScope();
         }
     }
 }

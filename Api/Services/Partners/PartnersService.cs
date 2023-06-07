@@ -31,15 +31,15 @@ namespace Api.Services.Partners
 		private IStringLocalizer<HotelController> Localizer { get; set; }
 		private IHotelServicesConfigurationService HotelServicesConfigurationService { get; set; }
 
-        public PartnersService(IHotelServicesConfigurationService hotelServicesConfigurationService, IIdentityService identityService, IStringLocalizer<HotelController> localizer, IFirebaseRestClientService firebaseRestClientService, IAzureNotificationsService azureNotificationService, ILogger<PartnersService> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
+        public PartnersService(IHotelServicesConfigurationService hotelServicesConfigurationService, IStringLocalizer<HotelController> localizer, IFirebaseRestClientService firebaseRestClientService, IAzureNotificationsService azureNotificationService, ILogger<PartnersService> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
         {
 			this.Logger = logger;
-			this.IdentityService = identityService;
 			this.FirebaseRestClientService = firebaseRestClientService;
 			this.AzureNotificationService = azureNotificationService;
 			this.Localizer = localizer;
 			this.HotelServicesConfigurationService = hotelServicesConfigurationService;
-		}
+            this.IdentityService = hotelServicesConfigurationService.GetIdentityService();
+        }
 
 		public async Task<Authorization> VerifyPartner(string email,string password, string installationId)
 		{
