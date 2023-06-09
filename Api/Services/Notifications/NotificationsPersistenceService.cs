@@ -17,7 +17,8 @@ namespace Api.Services.Notifications
          
         private ILogger<NotificationsPersistenceService> Logger { get; set; }
 
-        public NotificationsPersistenceService(ILogger<NotificationsPersistenceService> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
+        public NotificationsPersistenceService(ILogger<NotificationsPersistenceService> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex)
+            : base(constantsIndex, urlsIndex, settingsIndex)
         {
             this.Logger = logger;
         }

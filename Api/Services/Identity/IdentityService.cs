@@ -25,7 +25,8 @@ namespace Api.Services.Identity
         private ILogger<IdentityService<IdentityUserType, IdentityRoleType>> Logger { get; set; }
         private IdentityContext<IdentityUserType, IdentityRoleType> IdentityContext { get; set; }
 
-        public IdentityService(IdentityContext<IdentityUserType, IdentityRoleType> identityContext, IKeyGenerator keyGenerator, RoleManager<IdentityRoleType> roleManager, UserManager<IdentityUserType> userManager, SignInManager<IdentityUserType> signInManager, ILogger<IdentityService<IdentityUserType, IdentityRoleType>> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
+        public IdentityService(IdentityContext<IdentityUserType, IdentityRoleType> identityContext, IKeyGenerator keyGenerator, RoleManager<IdentityRoleType> roleManager, UserManager<IdentityUserType> userManager, SignInManager<IdentityUserType> signInManager, ILogger<IdentityService<IdentityUserType, IdentityRoleType>> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex)
+            : base(constantsIndex, urlsIndex, settingsIndex)
         {
             this.KeyGenerator = keyGenerator;
             this.UserManager = userManager;

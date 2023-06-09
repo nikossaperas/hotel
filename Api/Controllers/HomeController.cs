@@ -20,7 +20,7 @@ namespace Api.Controllers
         private IKeyGenerator KeyGenerator;
         private IHotelServicesConfigurationService HotelServicesConfigurationService;
         private IReservationService ReservationService;
-
+       
         public HomeController(IKeyGenerator keyGenerator, IHotelServicesConfigurationService hotelServicesConfigurationService, IReservationService reservationService)
         {
             this.KeyGenerator = keyGenerator;
@@ -34,7 +34,7 @@ namespace Api.Controllers
             if (this.HotelServicesConfigurationService.GetHotelApiConfiguration().Settings.ApiSettings.ClientMode)
                 return new JsonResult(this.HotelServicesConfigurationService.GetHotelConstants().HotelName);
 
-            ViewBag.GoogleMapsAPIKey = this.HotelServicesConfigurationService.GetHotelConstants().GoogleMapsAPIKey; //TODO:Fix the constants and the jobs!!
+            ViewBag.GoogleMapsAPIKey = this.HotelServicesConfigurationService.GetHotelConstants().GoogleMapsAPIKey;
             return View($"{hotelName}/{nameof(Home)}");
         }
 

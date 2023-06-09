@@ -23,8 +23,7 @@ namespace Api.BackgroundServices
 
         protected override Task ExecuteAsync(CancellationToken cancellationToken)
         {
-            //TODO: Loop all Tenants
-
+            #warning Loop all Tenants
             Tenant imperialHotelTenant = new Tenant { Name = Enums.Hotel.ImperialHotel.ToString() };
 
             if (!_multitenantContainer.TenantIsConfigured(imperialHotelTenant.Name))

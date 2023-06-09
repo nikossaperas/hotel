@@ -27,7 +27,7 @@ namespace Api.Services.Quartz
             {
                 IPartnersService partnerService = this.ChildLifeTimeScope.Resolve<IPartnersService>();
 
-                await partnerService.ProcessStoredPartnerNotifications();               
+                await partnerService.ProcessStoredPartnerNotifications();
             }
             catch (Exception ex)
             {

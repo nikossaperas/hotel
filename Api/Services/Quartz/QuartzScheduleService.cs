@@ -5,6 +5,8 @@ using Api.Configuration;
 using Api.Interfaces;
 using Autofac;
 using Autofac.Features.Indexed;
+using Autofac.Multitenant;
+using FirebaseAdmin.Auth.Multitenancy;
 using Framework.Common;
 using Framework.Helpers;
 using Framework.Interfaces;
@@ -20,167 +22,18 @@ namespace Api.Services.Quartz
     public class QuartzScheduleService : ServiceBase, IQuartzScheduleService
     {
         private IScheduler Scheduler { get; set; }
-        private IOptionsMonitor<ApiConfiguration> ApiConfigurationMonitor { get; set; }
         private ICustomJobFactory Factory { get; set; }
         private ILogger<QuartzScheduleService> Logger { get; set; }
-        private object UpdateLocker { get; set; }
 
-        public QuartzScheduleService(ILogger<QuartzScheduleService> logger, IOptionsMonitor<ApiConfiguration> optionsMonitor, ICustomJobFactory factory, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
+        public QuartzScheduleService(ILogger<QuartzScheduleService> logger, ICustomJobFactory factory, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
         {
-            this.ApiConfigurationMonitor = optionsMonitor;
             this.Logger = logger;
-            this.ApiConfigurationMonitor.OnChange(ConfigurationChanged);
             this.Factory = factory;
-            this.UpdateLocker = new object();
-        }
-
-        private void ConfigurationChanged(ApiConfiguration apiConfiguration)
-        {
-            //TODO: Figure this out!
-            lock (this.UpdateLocker)
-            {
-                //this.ApiConfiguration = apiConfiguration;
-                Task.Run(async () =>
-                {
-                    //Events Notifications
-                    if (this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsJobSettings.Enabled)
-                    {
-                        await AddEventsNotificationsScheduleToQuartz();
-                    }
-                    else
-                    {
-                        await RemoveEventsNotificationsScheduleFromQuartz();
-                    }
-
-                    //Weather Notifications
-                    if (this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsJobSettings.Enabled)
-                    {
-                        await AddWeatherNotificationsScheduleToQuartz();
-                    }
-                    else
-                    {
-                        await RemoveWeatherNotificationsScheduleFromQuartz();
-                    }
-
-                    //CDN Image Cache
-                    if (this.ApiConfiguration.Settings.ApiSettings.CDNImageCacheJobSettings.Enabled)
-                    {
-                        await AddCDNImageCacheScheduleToQuartz();
-                    }
-                    else
-                    {
-                        await RemoveCDNImageCacheScheduleFromQuartz();
-                    }
-
-                    //Auto Decline Service Requests
-                    if (this.ApiConfiguration.Settings.ApiSettings.AutoDeclineServiceRequestsJobSettings.Enabled)
-                    {
-                        await AddAutoDeclineServiceRequestsScheduleToQuartz();
-                    }
-                    else
-                    {
-                        await RemoveAutoDeclineServiceRequestsScheduleFromQuartz();
-                    }
-
-                    //Partner Notifications
-                    if (this.ApiConfiguration.Settings.ApiSettings.PartnerNotificationsJobSettings.Enabled)
-                    {
-                        await AddPartnerNotificationsScheduleToQuartz();
-                    }
-                    else
-                    {
-                        await RemovePartnerNotificationsScheduleFromQuartz();
-                    }
-
-                    //Welcome Notifications
-                    if (this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsJobSettings.Enabled)
-                    {
-                        await AddWelcomeNotificationsScheduleToQuartz();
-                    }
-                    else
-                    {
-                        await RemoveWelcomeNotificationsScheduleFromQuartz();
-                    }
-
-                    //Goodbye Notifications
-                    if (this.ApiConfiguration.Settings.ApiSettings.GoodbyeNotificationsJobSettings.Enabled)
-                    {
-                        await AddGoodbyeNotificationsScheduleToQuartz();
-                    }
-                    else
-                    {
-                        await RemoveGoodbyeNotificationsScheduleFromQuartz();
-                    }
-
-                    //Create PMS Reservations
-                    if (this.ApiConfiguration.Settings.PmsSettings.PMSReservationsEnabled)
-                    {
-                        await AddCreatePMSReservationsScheduleToQuartz();
-                    }
-                    else
-                    {
-                        await RemoveCreatePMSReservationsScheduleFromQuartz();
-                    }
-
-                    //InProgress Requests Reconciliation
-                    if (this.ApiConfiguration.Settings.ApiSettings.InProgressRequestsReconciliationJobSettings.Enabled)
-                    {
-                        await AddInProgressRequestsReconciliationScheduleToQuartz();
-                    }
-                    else
-                    {
-                        await RemoveInProgressRequestsReconciliationScheduleFromQuartz();
-                    }
-
-                    //DidYouKnow Notifications
-                    if (this.ApiConfiguration.Settings.ApiSettings.DidYouKnowNotificationsJobSettings.Enabled)
-                    {
-                        await AddDidYouKnowScheduleToQuartz();
-                    }
-                    else
-                    {
-                        await RemoveDidYouKnowNotificationsScheduleFromQuartz();
-                    }
-
-                    //Swimming Pool Info Notifications
-                    if (this.ApiConfiguration.Settings.ApiSettings.SwimmingPoolInfoNotificationsJobSettings.Enabled)
-                    {
-                        await AddSwimmingPoolInfoScheduleToQuartz();
-                    }
-                    else
-                    {
-                        await RemoveSwimmingPoolInfoScheduleFromQuartz();
-                    }
-
-                    //Daily QRCode Reservation Mail ToReception
-                    if (this.ApiConfiguration.Settings.ApiSettings.DailyQRCodeReservationsMailToReceptionJobSettings.Enabled)
-                    {
-                        await AddDailyQRCodeReservationsMailToReceptionScheduleToQuartz();
-                    }
-                    else
-                    {
-                        await RemoveDailyQRCodeReservationsMailToReceptionScheduleToQuartz();
-                    }
-
-                    //Smart Room Login Session Update
-                    if (this.ApiConfiguration.Settings.ApiSettings.SmartRoomLoginSessionUpdateJobSettings.Enabled)
-                    {
-                        await AddSmartRoomLogInSessionUpdateJobScheduleToQuartz();
-                    }
-                    else
-                    {
-                        await RemoveSmartRoomLogInSessionScheduleFromQuartz();
-                    }
-
-
-                    //await AddBasicServicesCleanUpScheduleToQuartz();
-                }); //TODO: Add GetAwaiterGetResult here I think because there is no reason to lock otherwise
-            }
         }
 
         public async Task RemoveEventsNotificationsScheduleFromQuartz()
         {
-            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.EventsNotificationsTriggerId, ScheduleConstants.EventsNotificationsGroupName);
+            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.EventsNotificationsTriggerId(TenantName), ScheduleConstants.EventsNotificationsGroupName(TenantName));
 
             if (await Scheduler.CheckExists(jobTriggerKey))
             {
@@ -190,7 +43,7 @@ namespace Api.Services.Quartz
 
         public async Task RemoveWeatherNotificationsScheduleFromQuartz()
         {
-            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.WeatherNotificationsTriggerId, ScheduleConstants.WeatherNotificationsGroupName);
+            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.WeatherNotificationsTriggerId(TenantName), ScheduleConstants.WeatherNotificationsGroupName(TenantName));
 
             if (await Scheduler.CheckExists(jobTriggerKey))
             {
@@ -200,7 +53,7 @@ namespace Api.Services.Quartz
 
         public async Task RemoveCDNImageCacheScheduleFromQuartz()
         {
-            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.CDNImageCacheTriggerId, ScheduleConstants.CDNImageCacheGroupName);
+            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.CDNImageCacheTriggerId(TenantName), ScheduleConstants.CDNImageCacheGroupName(TenantName));
 
             if (await Scheduler.CheckExists(jobTriggerKey))
             {
@@ -210,7 +63,7 @@ namespace Api.Services.Quartz
 
         public async Task RemoveAutoDeclineServiceRequestsScheduleFromQuartz()
         {
-            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.AutoDeclineServiceRequestsTriggerId, ScheduleConstants.AutoDeclineServiceRequestsGroupName);
+            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.AutoDeclineServiceRequestsTriggerId(TenantName), ScheduleConstants.AutoDeclineServiceRequestsGroupName(TenantName));
 
             if (await Scheduler.CheckExists(jobTriggerKey))
             {
@@ -220,7 +73,7 @@ namespace Api.Services.Quartz
 
         public async Task RemovePartnerNotificationsScheduleFromQuartz()
         {
-            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.PartnerNotificationsTriggerId, ScheduleConstants.PartnerNotificationsGroupName);
+            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.PartnerNotificationsTriggerId(TenantName), ScheduleConstants.PartnerNotificationsGroupName(TenantName));
 
             if (await Scheduler.CheckExists(jobTriggerKey))
             {
@@ -230,7 +83,7 @@ namespace Api.Services.Quartz
 
         public async Task RemoveWelcomeNotificationsScheduleFromQuartz()
         {
-            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.WelcomeNotificationsTriggerId, ScheduleConstants.WelcomeNotificationsGroupName);
+            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.WelcomeNotificationsTriggerId(TenantName), ScheduleConstants.WelcomeNotificationsGroupName(TenantName));
 
             if (await Scheduler.CheckExists(jobTriggerKey))
             {
@@ -240,7 +93,7 @@ namespace Api.Services.Quartz
 
         public async Task RemoveDidYouKnowNotificationsScheduleFromQuartz()
         {
-            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.DidYouKnowNotificationsTriggerId, ScheduleConstants.DidYouKnowNotificationsGroupName);
+            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.DidYouKnowNotificationsTriggerId(TenantName), ScheduleConstants.DidYouKnowNotificationsGroupName(TenantName));
 
             if (await Scheduler.CheckExists(jobTriggerKey))
             {
@@ -250,7 +103,7 @@ namespace Api.Services.Quartz
 
         public async Task RemoveSwimmingPoolInfoScheduleFromQuartz()
         {
-            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.SwimmingPoolInfoNotificationsTriggerId, ScheduleConstants.SwimmingPoolInfoNotificationsGroupName);
+            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.SwimmingPoolInfoNotificationsTriggerId(TenantName), ScheduleConstants.SwimmingPoolInfoNotificationsGroupName(TenantName));
 
             if (await Scheduler.CheckExists(jobTriggerKey))
             {
@@ -260,7 +113,7 @@ namespace Api.Services.Quartz
 
         public async Task RemoveDailyQRCodeReservationsMailToReceptionScheduleToQuartz()
         {
-            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.DailyQRCodeReservationsToReceptionTriggerId, ScheduleConstants.DailyQRCodeReservationsToReceptionGroupName);
+            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.DailyQRCodeReservationsToReceptionTriggerId(TenantName), ScheduleConstants.DailyQRCodeReservationsToReceptionGroupName(TenantName));
 
             if (await Scheduler.CheckExists(jobTriggerKey))
             {
@@ -270,7 +123,7 @@ namespace Api.Services.Quartz
 
         public async Task RemoveGoodbyeNotificationsScheduleFromQuartz()
         {
-            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.GoodbyeNotificationsTriggerId, ScheduleConstants.GoodbyeNotificationsGroupName);
+            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.GoodbyeNotificationsTriggerId(TenantName), ScheduleConstants.GoodbyeNotificationsGroupName(TenantName));
 
             if (await Scheduler.CheckExists(jobTriggerKey))
             {
@@ -280,7 +133,7 @@ namespace Api.Services.Quartz
 
         public async Task RemoveInProgressRequestsReconciliationScheduleFromQuartz()
         {
-            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.InProgressRequestsReconciliationTriggerId, ScheduleConstants.InProgressRequestsReconciliationGroupName);
+            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.InProgressRequestsReconciliationTriggerId(TenantName), ScheduleConstants.InProgressRequestsReconciliationGroupName(TenantName));
 
             if (await Scheduler.CheckExists(jobTriggerKey))
             {
@@ -290,7 +143,7 @@ namespace Api.Services.Quartz
 
         public async Task RemoveCreatePMSReservationsScheduleFromQuartz()
         {
-            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.PMSReservationsTriggerId, ScheduleConstants.PMSReservationsGroupName);
+            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.PMSReservationsTriggerId(TenantName), ScheduleConstants.PMSReservationsGroupName(TenantName));
 
             if (await Scheduler.CheckExists(jobTriggerKey))
             {
@@ -300,7 +153,7 @@ namespace Api.Services.Quartz
 
         public async Task RemoveSmartRoomLogInSessionScheduleFromQuartz()
         {
-            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.SmartRoomLogInSessionUpdateJobTriggerId, ScheduleConstants.SmartRoomLogInSessionUpdateJobGroupName);
+            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.SmartRoomLogInSessionUpdateJobTriggerId(TenantName), ScheduleConstants.SmartRoomLogInSessionUpdateJobGroupName(TenantName));
 
             if (await Scheduler.CheckExists(jobTriggerKey))
             {
@@ -318,14 +171,15 @@ namespace Api.Services.Quartz
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local).AddMinutes(1);
 
             IJobDetail CDNImagesCachingJob = JobBuilder.Create<CDNImagesCachingJob>()
-                .WithIdentity(ScheduleConstants.CDNImageCacheJobName + "_" + ScheduleConstants.CDNImageCacheTriggerId, ScheduleConstants.CDNImageCacheGroupName)
+                .WithIdentity(ScheduleConstants.CDNImageCacheJobName(TenantName) + "_" + ScheduleConstants.CDNImageCacheTriggerId(TenantName), ScheduleConstants.CDNImageCacheGroupName(TenantName))
                 .UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
+                .UsingJobData("TenantName", TenantName)
                 .StoreDurably(false)
                 .RequestRecovery(true)
                 .Build();
 
             ITrigger jobTrigger = TriggerBuilder.Create()
-                .WithIdentity(ScheduleConstants.CDNImageCacheTriggerId, ScheduleConstants.CDNImageCacheGroupName)
+                .WithIdentity(ScheduleConstants.CDNImageCacheTriggerId(TenantName), ScheduleConstants.CDNImageCacheGroupName(TenantName))
                 .WithDailyTimeIntervalSchedule(x => x.StartingDailyAt(TimeOfDay.HourAndMinuteOfDay(startDateTime.Hour, startDateTime.Minute))
                                                    .WithIntervalInMinutes(minutes))
                 .Build();
@@ -348,14 +202,15 @@ namespace Api.Services.Quartz
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
 
             IJobDetail eventsNotificationsJob = JobBuilder.Create<EventsNotificationsJob>()
-                .WithIdentity(ScheduleConstants.EventsNotificationsJobName + "_" + ScheduleConstants.EventsNotificationsTriggerId, ScheduleConstants.EventsNotificationsGroupName)
+                .WithIdentity(ScheduleConstants.EventsNotificationsJobName(TenantName) + "_" + ScheduleConstants.EventsNotificationsTriggerId(TenantName), ScheduleConstants.EventsNotificationsGroupName(TenantName))
                 .UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
+                .UsingJobData("TenantName", TenantName)
                 .StoreDurably(false)
                 .RequestRecovery(true)
                 .Build();
 
             ITrigger jobTrigger = TriggerBuilder.Create()
-                .WithIdentity(ScheduleConstants.EventsNotificationsTriggerId, ScheduleConstants.EventsNotificationsGroupName)
+                .WithIdentity(ScheduleConstants.EventsNotificationsTriggerId(TenantName), ScheduleConstants.EventsNotificationsGroupName(TenantName))
                 .StartAt(startDateTime)
                 .WithSchedule(CronScheduleBuilder.DailyAtHourAndMinute(startDateTime.Hour, startDateTime.Minute))
                 .Build();
@@ -376,14 +231,15 @@ namespace Api.Services.Quartz
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
 
             IJobDetail weatherNotificationsJob = JobBuilder.Create<WeatherNotificationsJob>()
-                .WithIdentity(ScheduleConstants.WeatherNotificationsJobName + "_" + ScheduleConstants.WeatherNotificationsTriggerId, ScheduleConstants.WeatherNotificationsGroupName)
+                .WithIdentity(ScheduleConstants.WeatherNotificationsJobName(TenantName) + "_" + ScheduleConstants.WeatherNotificationsTriggerId(TenantName), ScheduleConstants.WeatherNotificationsGroupName(TenantName))
                 .UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
+                .UsingJobData("TenantName", TenantName)
                 .StoreDurably(false)
                 .RequestRecovery(true)
                 .Build();
 
             ITrigger jobTrigger = TriggerBuilder.Create()
-                .WithIdentity(ScheduleConstants.WeatherNotificationsTriggerId, ScheduleConstants.WeatherNotificationsGroupName)
+                .WithIdentity(ScheduleConstants.WeatherNotificationsTriggerId(TenantName), ScheduleConstants.WeatherNotificationsGroupName(TenantName))
                 .WithSchedule(CronScheduleBuilder.DailyAtHourAndMinute(startDateTime.Hour, startDateTime.Minute))
                 .Build();
 
@@ -404,14 +260,15 @@ namespace Api.Services.Quartz
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local).AddMinutes(1);
 
             IJobDetail SmartRoomLogInSessionUpdateJob = JobBuilder.Create<SmartRoomLogInSessionUpdateJob>()
-                .WithIdentity(ScheduleConstants.SmartRoomLogInSessionUpdateJobJobName + "_" + ScheduleConstants.SmartRoomLogInSessionUpdateJobTriggerId, ScheduleConstants.SmartRoomLogInSessionUpdateJobGroupName)
+                .WithIdentity(ScheduleConstants.SmartRoomLogInSessionUpdateJobJobName(TenantName) + "_" + ScheduleConstants.SmartRoomLogInSessionUpdateJobTriggerId(TenantName), ScheduleConstants.SmartRoomLogInSessionUpdateJobGroupName(TenantName))
                 .UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
+                .UsingJobData("TenantName", TenantName)
                 .StoreDurably(false)
                 .RequestRecovery(true)
                 .Build();
 
             ITrigger jobTrigger = TriggerBuilder.Create()
-                .WithIdentity(ScheduleConstants.SmartRoomLogInSessionUpdateJobTriggerId, ScheduleConstants.SmartRoomLogInSessionUpdateJobGroupName)
+                .WithIdentity(ScheduleConstants.SmartRoomLogInSessionUpdateJobTriggerId(TenantName), ScheduleConstants.SmartRoomLogInSessionUpdateJobGroupName(TenantName))
                 .WithDailyTimeIntervalSchedule(x => x.StartingDailyAt(TimeOfDay.HourAndMinuteOfDay(startDateTime.Hour, startDateTime.Minute))
                                                    .WithIntervalInMinutes(minutes))
                 .Build();
@@ -431,8 +288,9 @@ namespace Api.Services.Quartz
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local).AddMinutes(1);
 
             IJobDetail AutoDeclineServiceRequestsJob = JobBuilder.Create<AutoDeclineServiceRequestsJob>()
-                .WithIdentity(ScheduleConstants.AutoDeclineServiceRequestsJobName + "_" + ScheduleConstants.AutoDeclineServiceRequestsTriggerId, ScheduleConstants.AutoDeclineServiceRequestsGroupName)
+                .WithIdentity(ScheduleConstants.AutoDeclineServiceRequestsJobName(TenantName) + "_" + ScheduleConstants.AutoDeclineServiceRequestsTriggerId(TenantName), ScheduleConstants.AutoDeclineServiceRequestsGroupName(TenantName))
                 .UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
+                .UsingJobData("TenantName", TenantName)
                 .StoreDurably(false)
                 .RequestRecovery(true)
                 .Build();
@@ -444,7 +302,7 @@ namespace Api.Services.Quartz
             if (!string.IsNullOrEmpty(hours))
             {
                 jobTrigger = TriggerBuilder.Create()
-                .WithIdentity(ScheduleConstants.AutoDeclineServiceRequestsTriggerId, ScheduleConstants.AutoDeclineServiceRequestsGroupName)
+                .WithIdentity(ScheduleConstants.AutoDeclineServiceRequestsTriggerId(TenantName), ScheduleConstants.AutoDeclineServiceRequestsGroupName(TenantName))
                 .WithCronSchedule($"50 59 {hours} * * ?") //https://bradymholt.github.io/cron-expression-descriptor/
                 .Build();
             }
@@ -458,7 +316,7 @@ namespace Api.Services.Quartz
                 .WithMisfireHandlingInstructionFireNow();
 
                 jobTrigger = TriggerBuilder.Create()
-                .WithIdentity(ScheduleConstants.AutoDeclineServiceRequestsTriggerId, ScheduleConstants.AutoDeclineServiceRequestsGroupName)
+                .WithIdentity(ScheduleConstants.AutoDeclineServiceRequestsTriggerId(TenantName), ScheduleConstants.AutoDeclineServiceRequestsGroupName(TenantName))
                 .WithSchedule(everyminutesSchedule)
                 .StartNow()
                 .Build();
@@ -482,14 +340,15 @@ namespace Api.Services.Quartz
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
 
             IJobDetail partnerNotificationsJob = JobBuilder.Create<PartnerNotificationsJob>()
-                .WithIdentity(ScheduleConstants.PartnerNotificationsJobName + "_" + ScheduleConstants.PartnerNotificationsTriggerId, ScheduleConstants.PartnerNotificationsGroupName)
+                .WithIdentity(ScheduleConstants.PartnerNotificationsJobName(TenantName) + "_" + ScheduleConstants.PartnerNotificationsTriggerId(TenantName), ScheduleConstants.PartnerNotificationsGroupName(TenantName))
                 .UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
+                .UsingJobData("TenantName", TenantName)
                 .StoreDurably(false)
                 .RequestRecovery(true)
                 .Build();
 
             ITrigger jobTrigger = TriggerBuilder.Create()
-                .WithIdentity(ScheduleConstants.PartnerNotificationsTriggerId, ScheduleConstants.PartnerNotificationsGroupName)
+                .WithIdentity(ScheduleConstants.PartnerNotificationsTriggerId(TenantName), ScheduleConstants.PartnerNotificationsGroupName(TenantName))
                 .WithSchedule(CronScheduleBuilder.DailyAtHourAndMinute(startDateTime.Hour, startDateTime.Minute))
                 .Build();
 
@@ -511,14 +370,15 @@ namespace Api.Services.Quartz
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
 
             IJobDetail welcomeNotificationsJob = JobBuilder.Create<WelcomeNotificationsJob>()
-                .WithIdentity(ScheduleConstants.WelcomeNotificationsJobName + "_" + ScheduleConstants.WelcomeNotificationsTriggerId, ScheduleConstants.WelcomeNotificationsGroupName)
+                .WithIdentity(ScheduleConstants.WelcomeNotificationsJobName(TenantName) + "_" + ScheduleConstants.WelcomeNotificationsTriggerId(TenantName), ScheduleConstants.WelcomeNotificationsGroupName(TenantName))
                 .UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
+                .UsingJobData("TenantName", TenantName)
                 .StoreDurably(false)
                 .RequestRecovery(true)
                 .Build();
 
             ITrigger jobTrigger = TriggerBuilder.Create()
-                .WithIdentity(ScheduleConstants.WelcomeNotificationsTriggerId, ScheduleConstants.WelcomeNotificationsGroupName)
+                .WithIdentity(ScheduleConstants.WelcomeNotificationsTriggerId(TenantName), ScheduleConstants.WelcomeNotificationsGroupName(TenantName))
                 .WithSchedule(CronScheduleBuilder.DailyAtHourAndMinute(startDateTime.Hour, startDateTime.Minute))
                 .Build();
 
@@ -540,14 +400,15 @@ namespace Api.Services.Quartz
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
 
             IJobDetail welcomeNotificationsJob = JobBuilder.Create<DidYouKnowNotificationsJob>()
-                .WithIdentity(ScheduleConstants.DidYouKnowNotificationsJobName + "_" + ScheduleConstants.DidYouKnowNotificationsTriggerId, ScheduleConstants.DidYouKnowNotificationsGroupName)
+                .WithIdentity(ScheduleConstants.DidYouKnowNotificationsJobName(TenantName) + "_" + ScheduleConstants.DidYouKnowNotificationsTriggerId(TenantName), ScheduleConstants.DidYouKnowNotificationsGroupName(TenantName))
                 .UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
+                .UsingJobData("TenantName", TenantName)
                 .StoreDurably(false)
                 .RequestRecovery(true)
                 .Build();
 
             ITrigger jobTrigger = TriggerBuilder.Create()
-                .WithIdentity(ScheduleConstants.DidYouKnowNotificationsTriggerId, ScheduleConstants.DidYouKnowNotificationsGroupName)
+                .WithIdentity(ScheduleConstants.DidYouKnowNotificationsTriggerId(TenantName), ScheduleConstants.DidYouKnowNotificationsGroupName(TenantName))
                 .WithSchedule(CronScheduleBuilder.DailyAtHourAndMinute(startDateTime.Hour, startDateTime.Minute))
                 .Build();
 
@@ -557,7 +418,7 @@ namespace Api.Services.Quartz
 
             await Task.CompletedTask;
         }
- 
+
         public async Task AddSwimmingPoolInfoScheduleToQuartz()
         {
             await RemoveSwimmingPoolInfoScheduleFromQuartz();
@@ -569,14 +430,15 @@ namespace Api.Services.Quartz
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
 
             IJobDetail swimmingPoolNotificationsJob = JobBuilder.Create<SwimmingPoolInfoNotificationsJob>()
-                .WithIdentity(ScheduleConstants.SwimmingPoolInfoNotificationsJobName + "_" + ScheduleConstants.SwimmingPoolInfoNotificationsTriggerId, ScheduleConstants.SwimmingPoolInfoNotificationsGroupName)
+                .WithIdentity(ScheduleConstants.SwimmingPoolInfoNotificationsJobName(TenantName) + "_" + ScheduleConstants.SwimmingPoolInfoNotificationsTriggerId(TenantName), ScheduleConstants.SwimmingPoolInfoNotificationsGroupName(TenantName))
                 .UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
+                .UsingJobData("TenantName", TenantName)
                 .StoreDurably(false)
                 .RequestRecovery(true)
                 .Build();
 
             ITrigger jobTrigger = TriggerBuilder.Create()
-                .WithIdentity(ScheduleConstants.SwimmingPoolInfoNotificationsTriggerId, ScheduleConstants.SwimmingPoolInfoNotificationsGroupName)
+                .WithIdentity(ScheduleConstants.SwimmingPoolInfoNotificationsTriggerId(TenantName), ScheduleConstants.SwimmingPoolInfoNotificationsGroupName(TenantName))
                 .WithSchedule(CronScheduleBuilder.DailyAtHourAndMinute(startDateTime.Hour, startDateTime.Minute))
                 .Build();
 
@@ -598,14 +460,15 @@ namespace Api.Services.Quartz
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
 
             IJobDetail dailyQRCodeReservationsMailToReceptionJob = JobBuilder.Create<DailyQRCodeReservationsMailToReceptionJob>()
-                .WithIdentity(ScheduleConstants.DailyQRCodeReservationsToReceptionJobName + "_" + ScheduleConstants.DailyQRCodeReservationsToReceptionTriggerId, ScheduleConstants.DailyQRCodeReservationsToReceptionGroupName)
+                .WithIdentity(ScheduleConstants.DailyQRCodeReservationsToReceptionJobName(TenantName) + "_" + ScheduleConstants.DailyQRCodeReservationsToReceptionTriggerId(TenantName), ScheduleConstants.DailyQRCodeReservationsToReceptionGroupName(TenantName))
                 .UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
+                .UsingJobData("TenantName", TenantName)
                 .StoreDurably(false)
                 .RequestRecovery(true)
                 .Build();
 
             ITrigger jobTrigger = TriggerBuilder.Create()
-                .WithIdentity(ScheduleConstants.DailyQRCodeReservationsToReceptionTriggerId, ScheduleConstants.DailyQRCodeReservationsToReceptionGroupName)
+                .WithIdentity(ScheduleConstants.DailyQRCodeReservationsToReceptionTriggerId(TenantName), ScheduleConstants.DailyQRCodeReservationsToReceptionGroupName(TenantName))
                 .WithSchedule(CronScheduleBuilder.DailyAtHourAndMinute(startDateTime.Hour, startDateTime.Minute))
                 .Build();
 
@@ -627,14 +490,15 @@ namespace Api.Services.Quartz
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
 
             IJobDetail goodbyeNotificationsJob = JobBuilder.Create<GoodbyeNotificationsJob>()
-                .WithIdentity(ScheduleConstants.GoodbyeNotificationsJobName + "_" + ScheduleConstants.GoodbyeNotificationsTriggerId, ScheduleConstants.GoodbyeNotificationsGroupName)
+                .WithIdentity(ScheduleConstants.GoodbyeNotificationsJobName(TenantName) + "_" + ScheduleConstants.GoodbyeNotificationsTriggerId(TenantName), ScheduleConstants.GoodbyeNotificationsGroupName(TenantName))
                 .UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
+                .UsingJobData("TenantName", TenantName)
                 .StoreDurably(false)
                 .RequestRecovery(true)
                 .Build();
 
             ITrigger jobTrigger = TriggerBuilder.Create()
-                .WithIdentity(ScheduleConstants.GoodbyeNotificationsTriggerId, ScheduleConstants.GoodbyeNotificationsGroupName)
+                .WithIdentity(ScheduleConstants.GoodbyeNotificationsTriggerId(TenantName), ScheduleConstants.GoodbyeNotificationsGroupName(TenantName))
                 .WithSchedule(CronScheduleBuilder.DailyAtHourAndMinute(startDateTime.Hour, startDateTime.Minute))
                 .Build();
 
@@ -656,14 +520,15 @@ namespace Api.Services.Quartz
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
 
             IJobDetail goodbyeNotificationsJob = JobBuilder.Create<InProgressRequestsReconciliationJob>()
-                .WithIdentity(ScheduleConstants.InProgressRequestsReconciliationJobName + "_" + ScheduleConstants.InProgressRequestsReconciliationTriggerId, ScheduleConstants.InProgressRequestsReconciliationGroupName)
+                .WithIdentity(ScheduleConstants.InProgressRequestsReconciliationJobName(TenantName) + "_" + ScheduleConstants.InProgressRequestsReconciliationTriggerId(TenantName), ScheduleConstants.InProgressRequestsReconciliationGroupName(TenantName))
                 .UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
+                .UsingJobData("TenantName", TenantName)
                 .StoreDurably(false)
                 .RequestRecovery(true)
                 .Build();
 
             ITrigger jobTrigger = TriggerBuilder.Create()
-                .WithIdentity(ScheduleConstants.InProgressRequestsReconciliationTriggerId, ScheduleConstants.InProgressRequestsReconciliationGroupName)
+                .WithIdentity(ScheduleConstants.InProgressRequestsReconciliationTriggerId(TenantName), ScheduleConstants.InProgressRequestsReconciliationGroupName(TenantName))
                 .WithSchedule(CronScheduleBuilder.DailyAtHourAndMinute(startDateTime.Hour, startDateTime.Minute))
                 .Build();
 
@@ -681,13 +546,14 @@ namespace Api.Services.Quartz
             int repeatInSeconds = this.ApiConfiguration.Settings.PmsSettings.PMSReservationsSecondsInterval;
 
             IJobDetail PMSReservationsJob = JobBuilder.Create<PMSReservationsJob>()
-                .WithIdentity(ScheduleConstants.PMSReservationsJobName + "_" + ScheduleConstants.PMSReservationsTriggerId, ScheduleConstants.PMSReservationsGroupName)
+                .WithIdentity(ScheduleConstants.PMSReservationsJobName(TenantName) + "_" + ScheduleConstants.PMSReservationsTriggerId(TenantName), ScheduleConstants.PMSReservationsGroupName(TenantName))
+                .UsingJobData("TenantName", TenantName)
                 .StoreDurably(false)
                 .RequestRecovery(true)
                 .Build();
 
             ITrigger jobTrigger = TriggerBuilder.Create()
-                .WithIdentity(ScheduleConstants.PMSReservationsTriggerId, ScheduleConstants.PMSReservationsGroupName)
+                .WithIdentity(ScheduleConstants.PMSReservationsTriggerId(TenantName), ScheduleConstants.PMSReservationsGroupName(TenantName))
                 .WithSimpleSchedule(x => x.WithIntervalInSeconds(repeatInSeconds).RepeatForever())
                 .Build();
 
@@ -700,7 +566,7 @@ namespace Api.Services.Quartz
 
         public async Task AddBasicServicesCleanUpScheduleToQuartz()
         {
-            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.BasicServiceRequestsCleanUpTriggerId, ScheduleConstants.BasicServiceRequestsCleanUpGroupName);
+            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.BasicServiceRequestsCleanUpTriggerId(TenantName), ScheduleConstants.BasicServiceRequestsCleanUpGroupName(TenantName));
 
             if (await Scheduler.CheckExists(jobTriggerKey))
             {
@@ -715,7 +581,8 @@ namespace Api.Services.Quartz
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
 
             IJobDetail BasicServicesCleanUpJob = JobBuilder.Create<BasicServicesRequestsCleanUpJob>()
-                .WithIdentity(ScheduleConstants.BasicServiceRequestsCleanUpJobName + "_" + ScheduleConstants.BasicServiceRequestsCleanUpTriggerId, ScheduleConstants.BasicServiceRequestsCleanUpGroupName)
+                .WithIdentity(ScheduleConstants.BasicServiceRequestsCleanUpJobName(TenantName) + "_" + ScheduleConstants.BasicServiceRequestsCleanUpTriggerId(TenantName), ScheduleConstants.BasicServiceRequestsCleanUpGroupName(TenantName))
+                .UsingJobData("TenantName", TenantName)
                 .StoreDurably(false)
                 .RequestRecovery(true)
                 .Build();
@@ -726,7 +593,7 @@ namespace Api.Services.Quartz
                 .WithMisfireHandlingInstructionFireNow();
 
             ITrigger jobTrigger = TriggerBuilder.Create()
-                .WithIdentity(ScheduleConstants.BasicServiceRequestsCleanUpTriggerId, ScheduleConstants.BasicServiceRequestsCleanUpGroupName)
+                .WithIdentity(ScheduleConstants.BasicServiceRequestsCleanUpTriggerId(TenantName), ScheduleConstants.BasicServiceRequestsCleanUpGroupName(TenantName))
                 .StartAt(startDateTime)
                 .WithSchedule(everyDaySchedule)
                 .Build();
@@ -788,134 +655,84 @@ namespace Api.Services.Quartz
             Scheduler?.Shutdown();
         }
 
-        public Task Reset()
+        private class ScheduleConstants
         {
-            lock (this.UpdateLocker)
-            {
-                _ = Task.Run(async () =>
-                 {
-                     if (this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsJobSettings.Enabled)
-                         await AddEventsNotificationsScheduleToQuartz();
+            public static string EventsNotificationsTriggerId(string tenant) { return "EventsNotificationsTriggerId_" + tenant; }
+            public static string EventsNotificationsGroupName(string tenant) { return "EventsNotificationsGroupName_" + tenant; }
+            public static string EventsNotificationsJobName(string tenant) { return "EventsNotificationsJobName_" + tenant; }
 
-                     if (this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsJobSettings.Enabled)
-                         await AddWeatherNotificationsScheduleToQuartz();
+            public static string WeatherNotificationsTriggerId(string tenant) { return "WeatherNotificationsTriggerId_" + tenant; }
+            public static string WeatherNotificationsGroupName(string tenant) { return "WeatherNotificationsGroupName_" + tenant; }
+            public static string WeatherNotificationsJobName(string tenant) { return "WeatherNotificationsJobName_" + tenant; }
 
-                     if (this.ApiConfiguration.Settings.ApiSettings.CDNImageCacheJobSettings.Enabled)
-                         await AddCDNImageCacheScheduleToQuartz();
+            public static string CDNImageCacheTriggerId(string tenant) { return "CDNImageCacheTriggerId_" + tenant; }
+            public static string CDNImageCacheGroupName(string tenant) { return "CDNImageCacheGroupName_" + tenant; }
+            public static string CDNImageCacheJobName(string tenant) { return "CDNImageCacheJobName_" + tenant; }
 
-                     if (this.ApiConfiguration.Settings.ApiSettings.AutoDeclineServiceRequestsJobSettings.Enabled)
-                         await AddAutoDeclineServiceRequestsScheduleToQuartz();
+            public static string AutoDeclineServiceRequestsTriggerId(string tenant) { return "AutoDeclineServiceRequestsTriggerId_" + tenant; }
+            public static string AutoDeclineServiceRequestsGroupName(string tenant) { return "AutoDeclineServiceRequestsGroupName_" + tenant; }
+            public static string AutoDeclineServiceRequestsJobName(string tenant) { return "AutoDeclineServiceRequestsJobName_" + tenant; }
 
-                     if (this.ApiConfiguration.Settings.ApiSettings.PartnerNotificationsJobSettings.Enabled)
-                         await AddPartnerNotificationsScheduleToQuartz();
+            public static string PartnerNotificationsTriggerId(string tenant) { return "PartnerNotificationsTriggerId_" + tenant; }
+            public static string PartnerNotificationsGroupName(string tenant) { return "PartnerNotificationsGroupName_" + tenant; }
+            public static string PartnerNotificationsJobName(string tenant) { return "PartnerNotificationsJobName_" + tenant; }
 
-                     if (this.ApiConfiguration.Settings.PmsSettings.PMSReservationsEnabled)
-                         await AddCreatePMSReservationsScheduleToQuartz();
+            public static string BasicServiceRequestsCleanUpTriggerId(string tenant) { return "BasicServiceRequestsCleanUpTriggerId_" + tenant; }
+            public static string BasicServiceRequestsCleanUpGroupName(string tenant) { return "BasicServiceRequestsCleanUpGroupName_" + tenant; }
+            public static string BasicServiceRequestsCleanUpJobName(string tenant) { return "BasicServiceRequestsCleanUpJobName_" + tenant; }
 
-                     if (this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsJobSettings.Enabled)
-                         await AddWelcomeNotificationsScheduleToQuartz();
+            public static string PMSReservationsTriggerId(string tenant) { return "PMSReservationsTriggerId_" + tenant; }
+            public static string PMSReservationsGroupName(string tenant) { return "PMSReservationsGroupName_" + tenant; }
+            public static string PMSReservationsJobName(string tenant) { return "PMSReservationsJobName_" + tenant; }
 
-                     if (this.ApiConfiguration.Settings.ApiSettings.GoodbyeNotificationsJobSettings.Enabled)
-                         await AddGoodbyeNotificationsScheduleToQuartz();
+            public static string WelcomeNotificationsTriggerId(string tenant) { return "WelcomeNotificationsTriggerId_" + tenant; }
+            public static string WelcomeNotificationsGroupName(string tenant) { return "WelcomeNotificationsGroupName_" + tenant; }
+            public static string WelcomeNotificationsJobName(string tenant) { return "WelcomeNotificationsJobName_" + tenant; }
 
-                     if (this.ApiConfiguration.Settings.ApiSettings.InProgressRequestsReconciliationJobSettings.Enabled)
-                         await AddInProgressRequestsReconciliationScheduleToQuartz();
+            public static string GoodbyeNotificationsTriggerId(string tenant) { return "GoodbyeNotificationsTriggerId_" + tenant; }
+            public static string GoodbyeNotificationsGroupName(string tenant) { return "GoodbyeNotificationsGroupName_" + tenant; }
+            public static string GoodbyeNotificationsJobName(string tenant) { return "GoodbyeNotificationsJobName_" + tenant; }
 
-                     if (this.ApiConfiguration.Settings.ApiSettings.DidYouKnowNotificationsJobSettings.Enabled)
-                         await AddDidYouKnowScheduleToQuartz();
+            public static string InProgressRequestsReconciliationTriggerId(string tenant) { return "InProgressRequestsReconciliationTriggerId_" + tenant; }
+            public static string InProgressRequestsReconciliationGroupName(string tenant) { return "InProgressRequestsReconciliationGroupName_" + tenant; }
+            public static string InProgressRequestsReconciliationJobName(string tenant) { return "InProgressRequestsReconciliationJobName_" + tenant; }
 
-                     if (this.ApiConfiguration.Settings.ApiSettings.SwimmingPoolInfoNotificationsJobSettings.Enabled)
-                         await AddSwimmingPoolInfoScheduleToQuartz();
+            public static string DidYouKnowNotificationsTriggerId(string tenant) { return "DidYouKnowNotificationsTriggerId_" + tenant; }
+            public static string DidYouKnowNotificationsGroupName(string tenant) { return "DidYouKnowNotificationsGroupName_" + tenant; }
+            public static string DidYouKnowNotificationsJobName(string tenant) { return "DidYouKnowNotificationsJobName_" + tenant; }
 
-                     if (this.ApiConfiguration.Settings.ApiSettings.DailyQRCodeReservationsMailToReceptionJobSettings.Enabled)
-                         await AddDailyQRCodeReservationsMailToReceptionScheduleToQuartz();
+            public static string SwimmingPoolInfoNotificationsTriggerId(string tenant) { return "SwimmingPoolInfoNotificationsTriggerId_" + tenant; }
+            public static string SwimmingPoolInfoNotificationsGroupName(string tenant) { return "SwimmingPoolInfoNotificationsGroupName_" + tenant; }
+            public static string SwimmingPoolInfoNotificationsJobName(string tenant) { return "SwimmingPoolInfoNotificationsJobName_" + tenant; }
 
-                     if (this.ApiConfiguration.Settings.ApiSettings.SmartRoomLoginSessionUpdateJobSettings.Enabled)
-                         await AddSmartRoomLogInSessionUpdateJobScheduleToQuartz();
+            public static string DailyQRCodeReservationsToReceptionTriggerId(string tenant) { return "DailyQRCodeReservationsToReceptionTriggerId_" + tenant; }
+            public static string DailyQRCodeReservationsToReceptionGroupName(string tenant) { return "DailyQRCodeReservationsToReceptionGroupName_" + tenant; }
+            public static string DailyQRCodeReservationsToReceptionJobName(string tenant) { return "DailyQRCodeReservationsToReceptionJobName_" + tenant; }
 
-                     //await AddBasicServicesCleanUpScheduleToQuartz();
-                 });
-            }
-
-            return Task.CompletedTask;
-        }
-
-        private static class ScheduleConstants
-        {
-            public const string EventsNotificationsTriggerId = "EventsNotificationsTriggerId";
-            public const string EventsNotificationsGroupName = "EventsNotificationsGroupName";
-            public const string EventsNotificationsJobName = "EventsNotificationsJobName";
-
-            public const string WeatherNotificationsTriggerId = "WeatherNotificationsTriggerId";
-            public const string WeatherNotificationsGroupName = "WeatherNotificationsGroupName";
-            public const string WeatherNotificationsJobName = "WeatherNotificationsJobName";
-
-            public const string CDNImageCacheTriggerId = "CDNImageCacheTriggerId";
-            public const string CDNImageCacheGroupName = "CDNImageCacheGroupName";
-            public const string CDNImageCacheJobName = "CDNImageCacheJobName";
-
-            public const string AutoDeclineServiceRequestsTriggerId = "AutoDeclineServiceRequestsTriggerId";
-            public const string AutoDeclineServiceRequestsGroupName = "AutoDeclineServiceRequestsGroupName";
-            public const string AutoDeclineServiceRequestsJobName = "AutoDeclineServiceRequestsJobName";
-
-            public const string PartnerNotificationsTriggerId = "PartnerNotificationsTriggerId";
-            public const string PartnerNotificationsGroupName = "PartnerNotificationsGroupName";
-            public const string PartnerNotificationsJobName = "PartnerNotificationsJobName";
-
-            public const string BasicServiceRequestsCleanUpTriggerId = "BasicServiceRequestsCleanUpTriggerId";
-            public const string BasicServiceRequestsCleanUpGroupName = "BasicServiceRequestsCleanUpGroupName";
-            public const string BasicServiceRequestsCleanUpJobName = "BasicServiceRequestsCleanUpJobName";
-
-            public const string PMSReservationsTriggerId = "PMSReservationsTriggerId";
-            public const string PMSReservationsGroupName = "PMSReservationsGroupName";
-            public const string PMSReservationsJobName = "PMSReservationsJobName";
-
-            public const string WelcomeNotificationsTriggerId = "WelcomeNotificationsTriggerId";
-            public const string WelcomeNotificationsGroupName = "WelcomeNotificationsGroupName";
-            public const string WelcomeNotificationsJobName = "WelcomeNotificationsJobName";
-
-            public const string GoodbyeNotificationsTriggerId = "GoodbyeNotificationsTriggerId";
-            public const string GoodbyeNotificationsGroupName = "GoodbyeNotificationsGroupName";
-            public const string GoodbyeNotificationsJobName = "GoodbyeNotificationsJobName";
-
-            public const string InProgressRequestsReconciliationTriggerId = "InProgressRequestsReconciliationTriggerId";
-            public const string InProgressRequestsReconciliationGroupName = "InProgressRequestsReconciliationGroupName";
-            public const string InProgressRequestsReconciliationJobName = "InProgressRequestsReconciliationJobName";
-
-            public const string DidYouKnowNotificationsTriggerId = "DidYouKnowNotificationsTriggerId";
-            public const string DidYouKnowNotificationsGroupName = "DidYouKnowNotificationsGroupName";
-            public const string DidYouKnowNotificationsJobName = "DidYouKnowNotificationsJobName";
- 
-            public const string SwimmingPoolInfoNotificationsTriggerId = "SwimmingPoolInfoNotificationsTriggerId";
-            public const string SwimmingPoolInfoNotificationsGroupName = "SwimmingPoolInfoNotificationsGroupName";
-            public const string SwimmingPoolInfoNotificationsJobName = "SwimmingPoolInfoNotificationsJobName";
-
-            public const string DailyQRCodeReservationsToReceptionTriggerId = "DailyQRCodeReservationsToReceptionTriggerId";
-            public const string DailyQRCodeReservationsToReceptionGroupName = "DailyQRCodeReservationsToReceptionGroupName";
-            public const string DailyQRCodeReservationsToReceptionJobName = "DailyQRCodeReservationsToReceptionJobName";
-
-            public const string SmartRoomLogInSessionUpdateJobTriggerId = "SmartRoomLogInSessionUpdateJobTriggerId";
-            public const string SmartRoomLogInSessionUpdateJobGroupName = "SmartRoomLogInSessionUpdateJobGroupName";
-            public const string SmartRoomLogInSessionUpdateJobJobName = "SmartRoomLogInSessionUpdateJobJobName";
+            public static string SmartRoomLogInSessionUpdateJobTriggerId(string tenant) { return "SmartRoomLogInSessionUpdateJobTriggerId_" + tenant; }
+            public static string SmartRoomLogInSessionUpdateJobGroupName(string tenant) { return "SmartRoomLogInSessionUpdateJobGroupName_" + tenant; }
+            public static string SmartRoomLogInSessionUpdateJobJobName(string tenant) { return "SmartRoomLogInSessionUpdateJobJobName_" + tenant; }
         }
     }
 
     public class CustomJobFactory : SimpleJobFactory, ICustomJobFactory
     {
-        private ILifetimeScope LifetimeScope { get; set; }
+        private MultitenantContainer _multitenantContainer { get; set; }
 
-        public CustomJobFactory(ILifetimeScope lifetimeScope)
+        public CustomJobFactory(MultitenantContainer multitenantContainer)
         {
-            LifetimeScope = lifetimeScope;
+            _multitenantContainer = multitenantContainer;
         }
 
         public override IJob NewJob(TriggerFiredBundle bundle, IScheduler scheduler)
         {
+            var tenantName = bundle.JobDetail.JobDataMap["TenantName"];
+
             IJob newJob = base.NewJob(bundle, scheduler);
 
             if (newJob is IServiceDependentJob serviceDependentJob)
             {
-                serviceDependentJob.ChildLifeTimeScope = LifetimeScope.BeginLifetimeScope();
+                serviceDependentJob.ChildLifeTimeScope = _multitenantContainer.GetTenantScope(tenantName).BeginLifetimeScope();
             }
 
             return newJob;

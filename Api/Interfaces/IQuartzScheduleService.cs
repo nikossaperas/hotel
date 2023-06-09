@@ -2,10 +2,9 @@
 
 namespace Api.Interfaces
 {
-	public interface IQuartzScheduleService
-	{
-		Task Reset();
-		Task Start();
-		void Shutdown();
-	}
+    public interface IQuartzScheduleService
+    {
+        Task Start();
+        void Shutdown();
+    }
 }

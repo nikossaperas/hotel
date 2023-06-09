@@ -7,34 +7,34 @@ using Quartz;
 
 namespace Api.Services.Quartz
 {
-	[DisallowConcurrentExecution]
-	public class WelcomeNotificationsJob : IJob, IServiceDependentJob
-	{
-		public ILifetimeScope ChildLifeTimeScope { get; set; }
+    [DisallowConcurrentExecution]
+    public class WelcomeNotificationsJob : IJob, IServiceDependentJob
+    {
+        public ILifetimeScope ChildLifeTimeScope { get; set; }
 
-		public WelcomeNotificationsJob()
-		{
+        public WelcomeNotificationsJob()
+        {
 
-		}
-		public async Task Execute(IJobExecutionContext context)
-		{ 
-			ILogger<WelcomeNotificationsJob> logger = this.ChildLifeTimeScope.Resolve<ILogger<WelcomeNotificationsJob>>();
+        }
+        public async Task Execute(IJobExecutionContext context)
+        {
+            ILogger<WelcomeNotificationsJob> logger = this.ChildLifeTimeScope.Resolve<ILogger<WelcomeNotificationsJob>>();
 
-			logger.LogInformation("Welcome Notification job triggered..");
+            logger.LogInformation("Welcome Notification job triggered..");
 
-			try
-			{
-				IWelcomeNotificationService welcomeNotificationService = this.ChildLifeTimeScope.Resolve<IWelcomeNotificationService>();
-				await welcomeNotificationService.SendWelcomeNotificationToNewCustomers();
-			}
-			catch (Exception ex)
-			{
-				logger.LogError(ex,ex.Message);
-			}
-			finally
-			{
-				ChildLifeTimeScope.Dispose();
-			}
-		}
-	}
+            try
+            {
+                IWelcomeNotificationService welcomeNotificationService = this.ChildLifeTimeScope.Resolve<IWelcomeNotificationService>();
+                await welcomeNotificationService.SendWelcomeNotificationToNewCustomers();
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex, ex.Message);
+            }
+            finally
+            {
+                ChildLifeTimeScope.Dispose();
+            }
+        }
+    }
 }

@@ -146,7 +146,7 @@ namespace Api
 
             builder.RegisterType<AzureNotificationsService>().As<IAzureNotificationsService>()
                 .WithProperty("TenantName", _tenant.Name)
-                .InstancePerDependency();
+                 .InstancePerDependency();
 
             builder.RegisterType<WeatherService>().As<IWeatherService>()
                 .WithProperty("TenantName", _tenant.Name)

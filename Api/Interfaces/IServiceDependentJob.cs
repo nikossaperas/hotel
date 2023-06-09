@@ -2,8 +2,8 @@
 
 namespace Api.Interfaces
 {
-	public interface IServiceDependentJob
-	{
-		ILifetimeScope ChildLifeTimeScope { get; set; }
-	}
+    public interface IServiceDependentJob
+    {
+        ILifetimeScope ChildLifeTimeScope { get; set; }
+    }
 }

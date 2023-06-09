@@ -7,60 +7,60 @@ using Quartz;
 
 namespace Api.Services.Quartz
 {
-	[DisallowConcurrentExecution]
-	public class PMSReservationsJob : IJob, IServiceDependentJob
-	{
-		public ILifetimeScope ChildLifeTimeScope { get; set; }
+    [DisallowConcurrentExecution]
+    public class PMSReservationsJob : IJob, IServiceDependentJob
+    {
+        public ILifetimeScope ChildLifeTimeScope { get; set; }
 
-		public PMSReservationsJob()
-		{
+        public PMSReservationsJob()
+        {
 
-		}
+        }
 
-		public async Task Execute(IJobExecutionContext context)
-		{
-			ILogger<PMSReservationsJob> logger = this.ChildLifeTimeScope.Resolve<ILogger<PMSReservationsJob>>();
+        public async Task Execute(IJobExecutionContext context)
+        {
+            ILogger<PMSReservationsJob> logger = this.ChildLifeTimeScope.Resolve<ILogger<PMSReservationsJob>>();
 
-			logger.LogInformation("PMS Reservations job triggered..");
+            logger.LogInformation("PMS Reservations job triggered..");
 
-			try
-			{
-				IReservationService reservationsService = this.ChildLifeTimeScope.Resolve<IReservationService>();
-				try
-				{
-					await reservationsService.CreatePMSReservations();
-				}
-				catch (Exception ex)
-				{
-					logger.LogError(ex, ex.Message);
-				}
+            try
+            {
+                IReservationService reservationsService = this.ChildLifeTimeScope.Resolve<IReservationService>();
+                try
+                {
+                    await reservationsService.CreatePMSReservations();
+                }
+                catch (Exception ex)
+                {
+                    logger.LogError(ex, ex.Message);
+                }
 
-				try
-				{
-					await reservationsService.CompletePMSRoomNumberForCheckedInReservations();
-				}
-				catch(Exception ex)
-				{
-					logger.LogError(ex, ex.Message);
-				}
+                try
+                {
+                    await reservationsService.CompletePMSRoomNumberForCheckedInReservations();
+                }
+                catch (Exception ex)
+                {
+                    logger.LogError(ex, ex.Message);
+                }
 
-				try
-				{
-					await reservationsService.SendMailToPMSReservations();
-				}
-				catch (Exception ex)
-				{
-					logger.LogError(ex, ex.Message);
-				}
-			}
-			catch (Exception ex)
-			{
-				logger.LogError(ex, ex.Message);
-			}
-			finally
-			{
-				ChildLifeTimeScope.Dispose();
-			}
-		}
-	}
+                try
+                {
+                    await reservationsService.SendMailToPMSReservations();
+                }
+                catch (Exception ex)
+                {
+                    logger.LogError(ex, ex.Message);
+                }
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex, ex.Message);
+            }
+            finally
+            {
+                ChildLifeTimeScope.Dispose();
+            }
+        }
+    }
 }

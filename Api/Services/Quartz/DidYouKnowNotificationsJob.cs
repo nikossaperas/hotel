@@ -7,34 +7,34 @@ using Quartz;
 
 namespace Api.Services.Quartz
 {
-	[DisallowConcurrentExecution]
-	public class DidYouKnowNotificationsJob : IJob, IServiceDependentJob
-	{
-		public ILifetimeScope ChildLifeTimeScope { get; set; }
+    [DisallowConcurrentExecution]
+    public class DidYouKnowNotificationsJob : IJob, IServiceDependentJob
+    {
+        public ILifetimeScope ChildLifeTimeScope { get; set; }
 
-		public DidYouKnowNotificationsJob()
-		{
+        public DidYouKnowNotificationsJob()
+        {
 
-		}
-		public async Task Execute(IJobExecutionContext context)
-		{
-			ILogger<WelcomeNotificationsJob> logger = this.ChildLifeTimeScope.Resolve<ILogger<WelcomeNotificationsJob>>();
+        }
+        public async Task Execute(IJobExecutionContext context)
+        {
+            ILogger<WelcomeNotificationsJob> logger = this.ChildLifeTimeScope.Resolve<ILogger<WelcomeNotificationsJob>>();
 
-			logger.LogInformation("DidYouKnow Notification Notification job triggered..");
+            logger.LogInformation("DidYouKnow Notification Notification job triggered..");
 
-			try
-			{
-				IDidYouKnowNotificationService didYouKnowNotificationService = this.ChildLifeTimeScope.Resolve<IDidYouKnowNotificationService>();
-				await didYouKnowNotificationService.SendDidYouKnowNotificationToCustomers();
-			}
-			catch (Exception ex)
-			{
-				logger.LogError(ex, ex.Message);
-			}
-			finally
-			{
-				ChildLifeTimeScope.Dispose();
-			}
-		}
-	}
+            try
+            {
+                IDidYouKnowNotificationService didYouKnowNotificationService = this.ChildLifeTimeScope.Resolve<IDidYouKnowNotificationService>();
+                await didYouKnowNotificationService.SendDidYouKnowNotificationToCustomers();
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex, ex.Message);
+            }
+            finally
+            {
+                ChildLifeTimeScope.Dispose();
+            }
+        }
+    }
 }
