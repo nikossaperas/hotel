@@ -1,8 +1,6 @@
-﻿using Api.Configuration;
-using Api.Interfaces;
+﻿using Api.Interfaces;
 using Framework.Models;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;

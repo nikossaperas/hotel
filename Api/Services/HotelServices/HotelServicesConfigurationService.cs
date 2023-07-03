@@ -5,7 +5,6 @@ using System.Data.SqlClient;
 using System.Threading.Tasks;
 using Api.Configuration;
 using Dapper;
-using Microsoft.Extensions.Options;
 using System.Collections.Generic;
 using Framework.Common;
 using Api.Services.InMemoryCache;

@@ -1,14 +1,12 @@
 ﻿using System;
 using System.Data.SqlClient;
 using System.Threading.Tasks;
-using Api.Configuration;
 using Api.Interfaces;
 using Autofac.Features.Indexed;
 using Dapper;
 using Framework.Common;
 using Framework.Interfaces;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
 
 namespace Api.Services.Notifications
 {

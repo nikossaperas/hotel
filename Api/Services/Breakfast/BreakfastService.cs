@@ -7,8 +7,6 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
-using Api.Configuration;
-using Microsoft.Extensions.Options;
 using System.Threading.Tasks;
 using Dapper;
 using Framework.Helpers;

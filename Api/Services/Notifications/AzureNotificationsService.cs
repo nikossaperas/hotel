@@ -1,14 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Api.Configuration;
 using Api.Interfaces;
 using Autofac.Features.Indexed;
 using Framework.Common;
 using Framework.Interfaces;
 using Microsoft.Azure.NotificationHubs;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
 using static Framework.Common.Enums;
 
 namespace Api.Services.Notifications

@@ -1,10 +1,8 @@
-﻿using Api.Configuration;
-using Api.Interfaces;
+﻿using Api.Interfaces;
 using Autofac.Features.Indexed;
 using Framework.Common;
 using Framework.Interfaces;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
 using System.IO;

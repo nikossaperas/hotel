@@ -6,7 +6,7 @@ using System;
 
 namespace Api.Services.InMemoryCache
 {
-	public class HotelConfigurationCache : CacheBase, IInMemoryCache<Framework.Models.HotelConfiguration>
+	public class HotelConfigurationCache : MultitenantCacheBase, IInMemoryCache<Framework.Models.HotelConfiguration>
 	{
 		private static string HotelConfigurationKey = "HotelConfigurationKey";
 		private ILogger<HotelConfigurationCache> Logger { get; set; }

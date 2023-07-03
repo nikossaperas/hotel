@@ -13,5 +13,6 @@ namespace Api.Interfaces
         IConstants GetHotelConstants();
         IUrls GetHotelUrls();
         IIdentityService GetIdentityService();
+        string TenantName { get; set; }
     }
 }

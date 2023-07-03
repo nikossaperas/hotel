@@ -8,7 +8,6 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Threading.Tasks;
 using Framework.Models;
 using Newtonsoft.Json.Linq;
@@ -30,7 +29,7 @@ namespace Api.Services.Firebase
             this.HttpRequestService = httpRequestService;
 
             string contentRootPath = webHostEnvironment.ContentRootPath;
-            string pathToJson = Path.Combine(contentRootPath, "Config", $"{TenantName}/FirebaseServiceAccount.json");
+            string pathToJson = Path.Combine(contentRootPath, "Config", $"{hotelServicesConfigurationService.TenantName}/FirebaseServiceAccount.json");
             string jsonContent;
             using (StreamReader stream = new StreamReader(pathToJson))
             {
@@ -42,7 +41,7 @@ namespace Api.Services.Firebase
 
             this.Logger = logger;
 
-            this.RequestsArchiveTemplatePath = Path.Combine(contentRootPath, TenantName ,"RequestsArchives");
+            this.RequestsArchiveTemplatePath = Path.Combine(contentRootPath, hotelServicesConfigurationService.TenantName, "RequestsArchives");
             this.HotelServicesConfigurationService = hotelServicesConfigurationService;
         }
 

@@ -30,6 +30,7 @@ namespace Api.Services
         }
 
         public ApiConfiguration ApiConfiguration { get { return new ApiConfiguration { Settings = GetSettings(Enum.Parse<Enums.Hotel>(TenantName)) }; } }
+
         public string TenantName { get; set; }
 
         public ISettings GetSettings(Enums.Hotel hotel)

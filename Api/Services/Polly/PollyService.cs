@@ -5,7 +5,6 @@ using System.Threading.Tasks;
 using Polly;
 using Polly.Timeout;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
 using Api.Configuration;
 using System.Text;
 using Api.Interfaces;

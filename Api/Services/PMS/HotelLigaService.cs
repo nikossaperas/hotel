@@ -10,7 +10,6 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Text.RegularExpressions;
 using System.Globalization;
-using Quartz.Impl.Triggers;
 using Autofac.Features.Indexed;
 using Framework.Common;
 using Framework.Interfaces;

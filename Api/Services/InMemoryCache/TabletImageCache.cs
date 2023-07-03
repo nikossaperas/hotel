@@ -6,7 +6,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Api.Services.InMemoryCache
 {
-    public class TabletImageCache : CacheBase, IInMemoryCache<TabletImage>
+    public class TabletImageCache : MultitenantCacheBase, IInMemoryCache<TabletImage>
     {
         private static string TabletsImageKey = "TabletsImageKey";
         private ILogger<TabletImageCache> Logger { get; set; }

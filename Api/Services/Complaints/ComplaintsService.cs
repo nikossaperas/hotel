@@ -1,7 +1,5 @@
-﻿using Api.Configuration;
-using Api.Interfaces;
+﻿using Api.Interfaces;
 using Framework.Models;
-using Microsoft.Extensions.Options;
 using System.Threading.Tasks;
 using System.Data.SqlClient;
 using Dapper;

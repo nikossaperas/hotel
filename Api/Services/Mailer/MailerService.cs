@@ -1,13 +1,10 @@
 ﻿using System;
-using Api.Configuration;
 using Api.Interfaces;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
 using System.Threading.Tasks;
 using Autofac;
 using SendGrid;
 using SendGrid.Helpers.Mail;
-using System.IO;
 using Autofac.Features.Indexed;
 using Framework.Common;
 using Framework.Interfaces;

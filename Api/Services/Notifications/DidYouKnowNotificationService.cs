@@ -1,8 +1,6 @@
-﻿using Api.Configuration;
-using Api.Interfaces;
+﻿using Api.Interfaces;
 using Framework.Helpers;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -88,7 +86,6 @@ namespace Api.Services.Notifications
                         this.Logger.LogInformation($"Sending DidYouKnow notification on {Utils.GetCurrentLocalDateTime():dd/MM/yyyy HH:mm} to tag: {tag}");
                         await this.AzureNotificationsService.SendDidYouKnowNotification("Did you know?", tag);
                     }
-
                 }
             }
             catch (Exception ex)

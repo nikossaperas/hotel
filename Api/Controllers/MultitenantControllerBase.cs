@@ -1,7 +1,4 @@
 ﻿using System;
-using Autofac;
-using Autofac.Core.Lifetime;
-using Autofac.Multitenant;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers

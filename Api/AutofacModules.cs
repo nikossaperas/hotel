@@ -36,9 +36,7 @@ using Api.Services.Tablet;
 using Api.Services.SmartRoom;
 using Framework.Interfaces;
 using Framework.Common;
-using System;
 using Framework.Helpers;
-using FirebaseAdmin.Auth.Multitenancy;
 using Api.Configuration;
 using Microsoft.Extensions.Configuration;
 
