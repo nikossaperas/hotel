@@ -5,7 +5,7 @@
     $("#ComplaintsForm").on("submit", function (event) { event.preventDefault() });
 
     $("#backbutton").click(function () {
-        window.location = "/Reception/Menu";
+        window.location = "/ImperialHotel/Reception/Menu";
     });
 
     GetAllComplaints();
@@ -38,7 +38,7 @@ Complaint = function (id, roomNumber, created, status, message) {
 function GetAllComplaints() {
 
     $.ajax({
-        url: "/Complaints/All",
+        url: "/ImperialHotel/Complaints/All",
         cache: false,
         type: "get",
         beforeSend: function (request) {
@@ -63,7 +63,7 @@ function GetAllComplaints() {
         },
         statusCode: {
             401: function () {
-                window.location = "/Reception/LogIn";
+                window.location = "/ImperialHotel/Reception/LogIn";
             }
         },
         error: function (error) {
@@ -79,7 +79,7 @@ function RenderComplaints() {
     var complaints = window.ComplaintsHelpers.GetComplaints();
 
     if (complaints.length > 0) {
-        let template = { 'html': '<div class="tablerowwrapper"><div class="tablerow"> <div class="tablecellone"> <div class="tablecellwrapper"> <div class="displayitem displayitembold">Room Number:${RoomNumber} - At ${Created} - ${Status} </div> <div class="displayitem displayitembold">${Message}</div> </div> </div> <div class="tablecelltwo"> <div class="tablecellwrapper"> <div class="displayitem"> <img id="replytocomplaint-${Id}" class="replytocomplaint" src="../../Images/General/${ImageFileName}" alt="" width="50" height="50"> </div> </div> </div> </div></div>' };
+        let template = { 'html': '<div class="tablerowwrapper"><div class="tablerow"> <div class="tablecellone"> <div class="tablecellwrapper"> <div class="displayitem displayitembold">Room Number:${RoomNumber} - At ${Created} - ${Status} </div> <div class="displayitem displayitembold">${Message}</div> </div> </div> <div class="tablecelltwo"> <div class="tablecellwrapper"> <div class="displayitem"> <img id="replytocomplaint-${Id}" class="replytocomplaint" src="../../Images/ImperialHotel/General/${ImageFileName}" alt="" width="50" height="50"> </div> </div> </div> </div></div>' };
         $('#ComplaintsTable').json2html(JSON.stringify(complaints), template);
 
         BindItemsClickEvent();
@@ -95,7 +95,7 @@ function BindItemsClickEvent() {
 
         var complaintId = event.target.id.replace("replytocomplaint-","");
 
-        window.location = "/HotelServicesAdministration/ReplyToComplaint/" + complaintId;
+        window.location = "/ImperialHotel/HotelServicesAdministration/ReplyToComplaint/" + complaintId;
 
     });
 

@@ -5,39 +5,39 @@
 	StartFirebaeAuthorizationTimer();
 
 	$("#backbutton").click(function () {
-		window.location = "/Reception/Menu";
+		window.location = "/ImperialHotel/Reception/Menu";
 	});
 
 	$(".btn-donotdisturbrequests").click(function () {
-		window.location = "/HotelServicesAdministration/BasicServiceReuqestMonitor?requestType=DoNotDisturbRequests";
+		window.location = "/ImperialHotel/HotelServicesAdministration/BasicServiceReuqestMonitor?requestType=DoNotDisturbRequests";
 	});
 
 	$(".btn-amenitiesrequests").click(function () {
-		window.location = "/HotelServicesAdministration/BasicServiceReuqestMonitor?requestType=AmenitiesRequests";
+		window.location = "/ImperialHotel/HotelServicesAdministration/BasicServiceReuqestMonitor?requestType=AmenitiesRequests";
 	});
 
 	$(".btn-earlycheckinrequests").click(function () {
-		window.location = "/HotelServicesAdministration/BasicServiceReuqestMonitor?requestType=EarlyCheckInRequests";
+		window.location = "/ImperialHotel/HotelServicesAdministration/BasicServiceReuqestMonitor?requestType=EarlyCheckInRequests";
 	});
 
 	$(".btn-latecheckoutrequests").click(function () {
-		window.location = "/HotelServicesAdministration/BasicServiceReuqestMonitor?requestType=LateCheckOutRequests";
+		window.location = "/ImperialHotel/HotelServicesAdministration/BasicServiceReuqestMonitor?requestType=LateCheckOutRequests";
 	});
 
 	$(".btn-baggagerequests").click(function () {
-		window.location = "/HotelServicesAdministration/BasicServiceReuqestMonitor?requestType=BaggageRequests";
+		window.location = "/ImperialHotel/HotelServicesAdministration/BasicServiceReuqestMonitor?requestType=BaggageRequests";
 	});
 
 	$(".btn-winerequests").click(function () {
-		window.location = "/HotelServicesAdministration/WineReuqestsMonitor";
+		window.location = "/ImperialHotel/HotelServicesAdministration/WineReuqestsMonitor";
 	});
 
 	$(".btn-transferrequests").click(function () {
-		window.location = "/HotelServicesAdministration/TransferReuqestsMonitor";
+		window.location = "/ImperialHotel/HotelServicesAdministration/TransferReuqestsMonitor";
 	});
 
 	$(".btn-breakfastrequests").click(function () {
-		window.location = "/HotelServicesAdministration/BreakfastRequestsMonitor";
+		window.location = "/ImperialHotel/HotelServicesAdministration/BreakfastRequestsMonitor";
 	});	
 });
 
@@ -275,7 +275,7 @@ function InitServiceRequestsListener(requestType) {
 function GetCustomTokenAndAuthorizeFirebase() {
 
 	$.ajax({
-		url: "/HotelServicesAdministration/GetFirebaseCustomToken",
+		url: "/ImperialHotel/HotelServicesAdministration/GetFirebaseCustomToken",
 		cache: false,
 		type: "get",
 		contentType: "application/json",

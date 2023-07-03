@@ -14,7 +14,7 @@ $(document).ready(function () {
     });
 
     $("#backbutton").click(function () {
-        window.location = "/HotelServicesAdministration/TransferReuqestsMonitor";
+        window.location = "/ImperialHotel/HotelServicesAdministration/TransferReuqestsMonitor";
     });
 
     $("#SaveBtn").click(function () {
@@ -81,7 +81,7 @@ function SetMapAreasCost() {
         var areaB = $('#MapAreasBddl :selected').text();
 
         $.ajax({
-            url: "/GetMapAreasCost?" + "areaA=" + areaA + "&areaB=" + areaB,
+            url: "/ImperialHotel/GetMapAreasCost?" + "areaA=" + areaA + "&areaB=" + areaB,
             cache: false,
             type: "get",
             beforeSend: function (request) {
@@ -125,7 +125,7 @@ function SaveMapAreasCost() {
         var cost = $("#areasCost").val();
 
         $.ajax({
-            url: "/SaveMapAreasCosts",
+            url: "/ImperialHotel/SaveMapAreasCosts",
             cache: false,
             type: "post",
             data: JSON.stringify({ From: areaA, To: areaB, Cost: cost }),
@@ -199,7 +199,7 @@ function MapLoaded() {
 function GetMapSquaresAreasPolygons() {
 
     $.ajax({
-        url: "/GetMapSquaresAreasPolygons",
+        url: "/ImperialHotel/GetMapSquaresAreasPolygons",
         cache: false,
         type: "get",
         datatype: "text",
@@ -304,7 +304,7 @@ function GetSelectedAreaName() {
 function SavePolygons() {
 
     $.ajax({
-        url: "/SaveMapSquareAreasPolygons",
+        url: "/ImperialHotel/SaveMapSquareAreasPolygons",
         cache: false,
         type: "post",
         data: JSON.stringify(window.ConfigureMapSquareAreasHelpers.Polygons),
@@ -337,7 +337,7 @@ function SavePolygons() {
 function ClearPolygons() {
 
     $.ajax({
-        url: "/ClearMapSquaresAreasPolygons",
+        url: "/ImperialHotel/ClearMapSquaresAreasPolygons",
         cache: false,
         type: "get",
         beforeSend: function (request) {

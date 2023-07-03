@@ -11,24 +11,24 @@
 
         //Clear the radio button
         $('#ReservationRadioButtonGroup').empty();
-      
+
         //Make the ajax call        
         CheckAllReservationsForRoomNumber(roomNumber);
 
     });
 
     $("#backbutton").click(function () {
-        window.location = "/Reception/Menu";
+        window.location = "/ImperialHotel/Reception/Menu";
     });
 });
 
 function CheckAllReservationsForRoomNumber(roomNumber) {
 
     $.ajax({
-        url: "/Reservations/GetAllReservationsForRoomNumber/" + roomNumber,
+        url: "/ImperialHotel/Reservations/GetAllReservationsForRoomNumber/" + roomNumber,
         cache: false,
         type: "get",
-        beforeSend: function (request) {           
+        beforeSend: function (request) {
             $("#CheckBtnLoading").show();
         },
         complete: function () {
@@ -67,7 +67,7 @@ function CheckAllReservationsForRoomNumber(roomNumber) {
         },
         statusCode: {
             401: function () {
-                window.location = "/Reception/LogIn";
+                window.location = "/ImperialHotel/Reception/LogIn";
             }
         },
         error: function (error) {
@@ -78,7 +78,7 @@ function CheckAllReservationsForRoomNumber(roomNumber) {
 }
 
 function GetEChekinDocumentsForReservation(reservationCode, roomNumber) {
-    document.getElementById('download_file_iframe').src = "/GetECheckInData/" + reservationCode;
+    document.getElementById('download_file_iframe').src = "/ImperialHotel/GetECheckInData/" + reservationCode;
 }
 
 function SelectSingleRadioButton() {
@@ -97,9 +97,9 @@ function BindRadioButtonEvents() {
 }
 
 function CheckECheckinDocumentsExist(reservationCode) {
-     
+
     $.ajax({
-        url: "/CheckECheckinDocumentsExist/" + reservationCode,
+        url: "/ImperialHotel/CheckECheckinDocumentsExist/" + reservationCode,
         cache: false,
         type: "get",
         beforeSend: function (request) {
@@ -107,7 +107,7 @@ function CheckECheckinDocumentsExist(reservationCode) {
         },
         complete: function () {
             $("#spinner").hide();
-        },        
+        },
         dataType: "text",
         contentType: "application/json",
         async: true,
@@ -121,12 +121,12 @@ function CheckECheckinDocumentsExist(reservationCode) {
         },
         statusCode: {
             401: function () {
-                window.location = "/Reception/LogIn";
+                window.location = "/ImperialHotel/Reception/LogIn";
             }
         },
         error: function (error) {
 
             console.log(error);
         }
-    });    
+    });
 } 

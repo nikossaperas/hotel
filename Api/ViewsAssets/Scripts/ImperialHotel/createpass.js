@@ -16,7 +16,7 @@ $(document).ready(function () {
 
 
 	$("#backbutton").click(function () {
-		window.location = "/Reception/Menu";
+		window.location = "/ImperialHotel/Reception/Menu";
 	});
 
 	var datepickerOptions = {
@@ -61,14 +61,14 @@ function SubmitForReservationCodeClear() {
 	$('#RoomNumber').val('');
 	$("#ReservatinoCodeLabel").html('');
 	$("#GetReservationCodeFormPrint").hide();
-	$("#ReservatinoCodeImage").attr("src", ("/Images/QRCodes/QRCodeTemplate.svg"));
+	$("#ReservatinoCodeImage").attr("src", ("/Images/ImperialHotel/QRCodes/QRCodeTemplate.svg"));
 
 }
 
 function GetQRCode() {
 
 	$("#ReservatinoCodeLabel").text('');
-	$("#ReservatinoCodeImage").attr("src", ("/Images/QRCodes/QRCodeTemplate.svg"));
+	$("#ReservatinoCodeImage").attr("src", ("/Images/ImperialaHotel/QRCodes/QRCodeTemplate.svg"));
 	$("#RetReservationCodeFormPrint").hide();
 
 	var createReservationCodeModel = {
@@ -90,7 +90,7 @@ function GetQRCode() {
 
 
 	$.ajax({
-		url: "/Reservations/GetQRCode/",
+		url: "/ImperialHotel/Reservations/GetQRCode/",
 		cache: false,
 		type: "post",
 		data: JSON.stringify(createReservationCodeModel),
@@ -109,7 +109,7 @@ function GetQRCode() {
 				return;
 			}
 			
-			$("#ReservatinoCodeImage").attr("src", ("/Images/QRCodes/" + resultJsonObject.ReservationCode + ".png"));
+			$("#ReservatinoCodeImage").attr("src", ("/Images/ImperialHotel/QRCodes/" + resultJsonObject.ReservationCode + ".png"));
 			$("#QRCodeLabel").html(
 				"Scan the " + "<span style='color:#990000'>QR code" + "</span>" + " above to download our application."
 				+ "<br />"
@@ -138,7 +138,7 @@ function GetQRCode() {
 		},
 		statusCode: {
 			401: function () {
-				window.location = "/Reception/LogIn";
+				window.location = "/ImperialHotel/Reception/LogIn";
 			}
 		},
 		error: function (error) {

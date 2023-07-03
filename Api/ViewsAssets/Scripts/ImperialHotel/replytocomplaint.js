@@ -3,7 +3,7 @@
 	$("#ReplyToComplaintForm").on("submit", function (event) { event.preventDefault() });
 
 	$("#backbutton").click(function () {
-		window.location = "/HotelServicesAdministration/Complaints";
+		window.location = "/ImperialHotel/HotelServicesAdministration/Complaints";
 	});
 
 	var complaintId = $("#replayToComplaintComplaintId").val();
@@ -85,7 +85,7 @@ ComplaintReponse = function (complaintId, reply, status) {
 function ReplyToComlaint(complaintId, reply, status, spinnerId) {
 	try {
 
-		var respondToComplaintUrl = "/RespondToComplaint";
+		var respondToComplaintUrl = "/ImperialHotel/RespondToComplaint";
 		var complaintResposne = new ComplaintReponse(complaintId, reply, status);
 
 		$.ajax({

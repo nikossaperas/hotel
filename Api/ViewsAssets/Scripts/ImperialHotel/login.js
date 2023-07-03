@@ -25,7 +25,7 @@ function LogIn() {
 	$('#LoginBtnLoading').show();
 
 	$.ajax({
-		url: "/Reception/RequestLogIn/",
+		url: "/ImperialHotel/Reception/RequestLogIn/",
 		cache: false,
 		type: "post",
 		data: JSON.stringify(logInModel),
@@ -43,7 +43,7 @@ function LogIn() {
 			} else {
 				//Change this on debug
 				Cookies.set("PartnerToken", resultJsonObject.PartnerToken,{ secure: true, expires: 1 });
-				window.location = "/Reception/Menu";
+				window.location = "/ImperialHotel/Reception/Menu";
 			}
 		},
 		error: function (error) {

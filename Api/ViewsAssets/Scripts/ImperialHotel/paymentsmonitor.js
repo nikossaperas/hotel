@@ -24,7 +24,7 @@
 
 
     $("#backbutton").click(function () {
-        window.location = "/Reception/Menu";
+        window.location = "/ImperialHotel/Reception/Menu";
     });
 
 });
@@ -99,12 +99,12 @@ ServiceRequest = function (requestType, value) {
     function GetRequestDataTwo(requestType, value) {
         if (requestType == "WineRequests")
             return " ";
-        else if (requestType == "TransferRequests") {             
+        else if (requestType == "TransferRequests") {
             var toAddress = " To:" + value.DestinationAddress;
             return toAddress;
         }
         else if (requestType == "MealRequests") {
-            return " ";             
+            return " ";
         }
     }
 
@@ -283,7 +283,7 @@ ServiceRequest = function (requestType, value) {
 function CheckReservationsForRoomNumber(roomNumber) {
 
     $.ajax({
-        url: "/Reservations/GetCurrentReservationsForRoomNumber/" + roomNumber,
+        url: "/ImperialHotel/Reservations/GetCurrentReservationsForRoomNumber/" + roomNumber,
         cache: false,
         type: "get",
         beforeSend: function (request) {
@@ -326,7 +326,7 @@ function CheckReservationsForRoomNumber(roomNumber) {
         },
         statusCode: {
             401: function () {
-                window.location = "/Reception/LogIn";
+                window.location = "/ImperialHotel/Reception/LogIn";
             }
         },
         error: function (error) {
@@ -401,7 +401,7 @@ function RenderServiceRequests() {
         var serviceRequests = window.PaymentMonitorHelpers.GetServiceRequests();
 
         if (serviceRequests.length > 0) {
-            let template = { 'html': '  <div class="tablerowwrapper"><div class="tablerow"><div class="tablecellone"><div class="tablecellwrapper"><div class="displayitem"><img src="../../Images/ServiceIcons/${ImageFileName}" alt="" width="50" height="50"></div><div class="displayitem displayitembold">${TotalDisplayText}</div><div class="displayitem displayitembold">${PaymentMethodDisplayText}</div></div></div><div class="tablecelltwo"><div class="tablecellwrapper"><div class="displayitem displayitembold">${RequestTypeDisplayText}</div><div class="displayitem">${StatusDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div><div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div></div></div></div></div>' };
+            let template = { 'html': '  <div class="tablerowwrapper"><div class="tablerow"><div class="tablecellone"><div class="tablecellwrapper"><div class="displayitem"><img src="../../Images/ImperialHotel/ServiceIcons/${ImageFileName}" alt="" width="50" height="50"></div><div class="displayitem displayitembold">${TotalDisplayText}</div><div class="displayitem displayitembold">${PaymentMethodDisplayText}</div></div></div><div class="tablecelltwo"><div class="tablecellwrapper"><div class="displayitem displayitembold">${RequestTypeDisplayText}</div><div class="displayitem">${StatusDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div><div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div></div></div></div></div>' };
             $('#ServicesTable').json2html(JSON.stringify(serviceRequests), template);
         }
         else {
@@ -436,7 +436,7 @@ function GetPendingBasicServiceRequests(requestType, reservationCode) {
 function GetCustomTokenAndAuthorizeFirebase() {
 
     $.ajax({
-        url: "/HotelServicesAdministration/GetFirebaseCustomToken",
+        url: "/ImperialHotel/HotelServicesAdministration/GetFirebaseCustomToken",
         cache: false,
         type: "get",
         contentType: "application/json",
