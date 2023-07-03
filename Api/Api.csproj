@@ -86,12 +86,22 @@
     <None Remove="Images\Tablet\" />
     <None Remove="NetTopologySuite" />
     <None Remove="Views\HotelServicesCostEvaluation\" />
-    <None Remove="Views\Clients\" />
     <None Remove="Services\SmartRoom\" />
     <None Remove="Views\Home\ImperialHotel\" />
     <None Remove="Views\Shared\ImperialHotel\" />
     <None Remove="Helpers\Multitenant\" />
     <None Remove="BackgroundServices\" />
+    <None Remove="Config\ImperialHotel\" />
+    <None Remove="Events\ImperialHotel\" />
+    <None Remove="ViewsAssets\Scripts\ImperialHotel\" />
+    <None Remove="ViewsAssets\Styles\ImperialHotel\" />
+    <None Remove="ViewsAssets\Styles\ImperialHotel\images\" />
+    <None Remove="Views\Emails\ImperialHotel\" />
+    <None Remove="Views\HotelServicesAdministration\ImperialHotel\" />
+    <None Remove="Views\HotelServicesCostEvaluation\ImperialHotel\" />
+    <None Remove="Views\PlatformSelector\ImperialHotel\" />
+    <None Remove="Views\Reception\ImperialHotel\" />
+    <None Remove="Views\Stripe\ImperialHotel\" />
   </ItemGroup>
 
   <ItemGroup>
@@ -116,12 +126,22 @@
     <Folder Include="Services\Tablet\" />
     <Folder Include="Images\Tablet\" />
     <Folder Include="Views\HotelServicesCostEvaluation\" />
-    <Folder Include="Views\Clients\" />
     <Folder Include="Services\SmartRoom\" />
     <Folder Include="Views\Home\ImperialHotel\" />
     <Folder Include="Views\Shared\ImperialHotel\" />
     <Folder Include="Helpers\Multitenant\" />
     <Folder Include="BackgroundServices\" />
+    <Folder Include="Config\ImperialHotel\" />
+    <Folder Include="Events\ImperialHotel\" />
+    <Folder Include="ViewsAssets\Scripts\ImperialHotel\" />
+    <Folder Include="ViewsAssets\Styles\ImperialHotel\" />
+    <Folder Include="ViewsAssets\Styles\ImperialHotel\images\" />
+    <Folder Include="Views\Emails\ImperialHotel\" />
+    <Folder Include="Views\HotelServicesAdministration\ImperialHotel\" />
+    <Folder Include="Views\HotelServicesCostEvaluation\ImperialHotel\" />
+    <Folder Include="Views\PlatformSelector\ImperialHotel\" />
+    <Folder Include="Views\Reception\ImperialHotel\" />
+    <Folder Include="Views\Stripe\ImperialHotel\" />
   </ItemGroup>
 
   <ItemGroup>

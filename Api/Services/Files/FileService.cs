@@ -11,7 +11,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Api.Services.Files
 {
-	public class FileService : ServiceBase, IFileService
+	public class FileService : MultitenantServiceBase, IFileService
     {
 		private IWebHostEnvironment WebHostEnvironment { get; set; }
 		private ILogger<FileService> Logger { get; set; }
@@ -32,7 +32,7 @@ namespace Api.Services.Files
 
 		public void InitFileWatcher()
 		{
-			string eventsFilePath = Path.Combine(this.WebHostEnvironment.ContentRootPath, Files.EventsDirectory);
+			string eventsFilePath = Path.Combine(this.WebHostEnvironment.ContentRootPath,"Events",TenantName);
 			FileSystemWatcher eventsFileWatcher = new FileSystemWatcher {Path = eventsFilePath };
 			eventsFileWatcher.Changed += FileChanged;
 			eventsFileWatcher.EnableRaisingEvents = true;
@@ -45,15 +45,15 @@ namespace Api.Services.Files
 
 		public async Task<string> GetEventFileContents()
 		{
-			if (this.FilesDictionary.ContainsKey(Files.Events))
-				return this.FilesDictionary[Files.Events];
+			if (this.FilesDictionary.ContainsKey($"{TenantName}/events.json"))
+				return this.FilesDictionary[$"{TenantName}/events.json"];
 
 			try
 			{
-				string path = Path.Combine(this.WebHostEnvironment.ContentRootPath,Files.EventsDirectory,Files.Events);
+				string path = Path.Combine(this.WebHostEnvironment.ContentRootPath,"Events",TenantName, "events.json");
 				string fileContents = await File.ReadAllTextAsync(path);
-				this.FilesDictionary.Add(Files.Events, fileContents);
-				return this.FilesDictionary[Files.Events];
+				this.FilesDictionary.Add($"{TenantName}/events.json", fileContents);
+				return this.FilesDictionary[$"{TenantName}/events.json"];
 			}
 			catch (Exception ex)
 			{
@@ -66,12 +66,6 @@ namespace Api.Services.Files
 		{
 			if (this.FilesDictionary.ContainsKey(filename))
 				this.FilesDictionary.Remove(filename);
-		}
-
-		public static class Files
-		{
-			public const string EventsDirectory = "Events";
-			public const string Events = "events.json";
 		}
 	}
 }

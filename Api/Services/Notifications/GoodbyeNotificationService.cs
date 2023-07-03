@@ -14,7 +14,7 @@ using System.Threading.Tasks;
 
 namespace Api.Services.Notifications
 {
-	public class GoodbyeNotificationService : ServiceBase, IGoodbyeNotificationService
+	public class GoodbyeNotificationService : MultitenantServiceBase, IGoodbyeNotificationService
 	{
 		private ILogger<WelcomeNotificationService> Logger { get; set; }
 		private IAzureNotificationsService AzureNotificationsService { get; set; }

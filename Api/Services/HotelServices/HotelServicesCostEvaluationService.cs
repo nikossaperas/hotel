@@ -19,7 +19,7 @@ using Newtonsoft.Json;
 
 namespace Api.Services.HotelServices
 {
-    public class HotelServicesCostEvaluationService : ServiceBase, IHotelServicesCostEvaluationService
+    public class HotelServicesCostEvaluationService : MultitenantServiceBase, IHotelServicesCostEvaluationService
     {
         private ILogger<HotelServicesCostEvaluationService> Logger { get; set; }
 

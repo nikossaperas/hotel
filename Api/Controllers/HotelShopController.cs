@@ -8,29 +8,29 @@ using System.Threading.Tasks;
 namespace Api.Controllers
 {
     [Route("{hotelName}/[controller]")]
-    public class HotelShopController : ControllerBase
-	{
-		private ILogger<HotelShopController> Logger { get; set; }
-		private IHotelShopService HotelShopService { get; set; }
+    public class HotelShopController : MultitenantControllerBase
+    {
+        private ILogger<HotelShopController> Logger { get; set; }
+        private IHotelShopService HotelShopService { get; set; }
 
-		public HotelShopController(ILogger<HotelShopController> logger, IHotelShopService hotelShopService)
-		{
-			this.Logger = logger;
-			this.HotelShopService = hotelShopService;
-		}
+        public HotelShopController(IHotelShopService hotelShopService, ILogger<HotelShopController> logger)
+        {
+            this.Logger = logger;
+            this.HotelShopService = hotelShopService;
+        }
 
-		[Route("GetHotelShopProducts")]
-		[HttpGet]
-		public async Task<IActionResult> GetHotelShopProducts()
-		{
-			try
-			{
-				return new JsonResult(await this.HotelShopService.GetHotelShopProducts());
-			}
-			catch (Exception)
-			{
-				return StatusCode(StatusCodes.Status500InternalServerError);
-			}
-		}
-	}
+        [Route("GetHotelShopProducts")]
+        [HttpGet]
+        public async Task<IActionResult> GetHotelShopProducts()
+        {
+            try
+            {
+                return new JsonResult(await this.HotelShopService.GetHotelShopProducts());
+            }
+            catch (Exception)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError);
+            }
+        }
+    }
 }

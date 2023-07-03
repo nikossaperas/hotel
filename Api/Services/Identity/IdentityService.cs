@@ -16,7 +16,7 @@ using Framework.Interfaces;
 
 namespace Api.Services.Identity
 {
-    public class IdentityService<IdentityUserType, IdentityRoleType> : ServiceBase, IIdentityService where IdentityUserType : IdentityUser where IdentityRoleType : IdentityRole
+    public class IdentityService<IdentityUserType, IdentityRoleType> : MultitenantServiceBase, IIdentityService where IdentityUserType : IdentityUser where IdentityRoleType : IdentityRole
     {
         private SignInManager<IdentityUserType> SignInManager { get; set; }
         private UserManager<IdentityUserType> UserManager { get; set; }

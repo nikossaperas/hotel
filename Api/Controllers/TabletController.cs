@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.Http;
 namespace Api.Controllers
 {
     [Route("{hotelName}/[controller]")]
-    public class TabletController : ControllerBase
+    public class TabletController : MultitenantControllerBase
     {
         ITabletService TabletService { get; set; }
 
@@ -24,6 +24,7 @@ namespace Api.Controllers
         {
             try
             {
+                //TODO: Fix the path
                 byte[] image = await TabletService.GetTabletImage(roomCode);
 
                 return File(image, "image/png", $"{roomCode}.png");

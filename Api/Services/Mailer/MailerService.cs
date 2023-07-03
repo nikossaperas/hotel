@@ -15,7 +15,7 @@ using Autofac.Multitenant;
 
 namespace Api.Services.Mailer
 {
-    public class MailerService : ServiceBase, IMailerService
+    public class MailerService : MultitenantServiceBase, IMailerService
     {
         private MultitenantContainer MultitenantContainer { get;set;}
         private ILogger<MailerService> Logger { get; set; }

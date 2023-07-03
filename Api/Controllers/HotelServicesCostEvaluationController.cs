@@ -14,7 +14,7 @@ using Api.Services.HotelServices;
 namespace Api.Controllers
 {
     [Route("{hotelName}/[controller]")]
-    public class HotelServicesCostEvaluationController : Controller
+    public class HotelServicesCostEvaluationController : MultitenantControllerBase
     {
         private ILogger<HotelServicesCostEvaluationController> Logger { get; set; }
         private IHotelServicesCostEvaluationService HotelServicesCostEvaluationService { get; set; }

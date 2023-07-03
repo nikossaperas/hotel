@@ -21,7 +21,7 @@ using Framework.Interfaces;
 
 namespace Api.Services.Bar
 {
-	public class BarService : ServiceBase, IBarService
+	public class BarService : MultitenantServiceBase, IBarService
 	{
 		private ILogger<BarService> Logger { get; set; }
 		private BarProductsCache BarProductsCache { get; set; }

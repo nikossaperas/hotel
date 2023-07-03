@@ -25,7 +25,7 @@ using Framework.Interfaces;
 
 namespace Api.Services.Breakfast
 {
-    public class BreakfastService : ServiceBase, IBreakfastService
+    public class BreakfastService : MultitenantServiceBase, IBreakfastService
     {
         private BreakfastMenuCache BreakfastMenuCache { get; set; }
         private ILogger<BreakfastService> Logger { get; set; }

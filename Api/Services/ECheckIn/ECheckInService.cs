@@ -18,7 +18,7 @@ using Framework.Interfaces;
 
 namespace Api.Services.ECheckIn
 {
-    public class ECheckInService : ServiceBase, IECheckInService
+    public class ECheckInService : MultitenantServiceBase, IECheckInService
     {
         private ILogger<ECheckInService> Logger { get; set; }
         private IWebHostEnvironment WebHostEnvironment { get; set; }

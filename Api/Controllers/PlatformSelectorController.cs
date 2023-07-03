@@ -3,12 +3,12 @@
 namespace Api.Controllers
 {
     [Route("{hotelName}/[controller]")]
-    public class PlatformSelectorController : Controller
-	{
-		[HttpGet]
-		public IActionResult PlatformSelector()
-		{
-			return View("PlatformSelector");
-		}
-	}
+    public class PlatformSelectorController : MultitenantControllerBase
+    {
+        [HttpGet]
+        public IActionResult PlatformSelector()
+        {
+            return View();
+        }
+    }
 }

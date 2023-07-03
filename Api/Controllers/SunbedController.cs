@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 namespace Api.Controllers
 {
     [Route("{hotelName}/[controller]")]
-    public class SunbedController : ControllerBase
+    public class SunbedController : MultitenantControllerBase
     {
         private ISunbedService SunbedService { get; set; }
 

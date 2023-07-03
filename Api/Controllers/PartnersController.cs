@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 namespace Api.Controllers
 {
     [Route("{hotelName}/[controller]")]
-    public class PartnersController : ControllerBase
+    public class PartnersController : MultitenantControllerBase
     {
         IPartnersService PartnersService { get; set; }
 

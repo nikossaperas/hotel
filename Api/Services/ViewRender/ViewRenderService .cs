@@ -19,7 +19,7 @@ using Framework.Interfaces;
 
 namespace Api.Services.ViewRender
 {
-	public class ViewRenderService : ServiceBase, IViewRenderService
+	public class ViewRenderService : MultitenantServiceBase, IViewRenderService
     {
 		private IRazorViewEngine RazorViewEngine;
 		private ILogger<ViewRenderService> Logger { get; set; }

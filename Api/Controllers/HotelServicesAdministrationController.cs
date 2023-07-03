@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 namespace Api.Controllers
 {
     [Route("{hotelName}/[controller]")]
-    public class HotelServicesAdministrationController : Controller
+    public class HotelServicesAdministrationController : MultitenantControllerBase
     {
         private IFirebaseAuthService FirebaseAuthService { get; set; }
         private IHotelServices HotelServices { get; set; }

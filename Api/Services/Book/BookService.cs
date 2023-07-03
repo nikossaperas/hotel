@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Api.Services.Book
 {
-	public class BookService : ServiceBase, IBookService
+	public class BookService : MultitenantServiceBase, IBookService
     {
 		private IMailerService MailerService { get; set; }
         private IConstants Constants { get; set; }

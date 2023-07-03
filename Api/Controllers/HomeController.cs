@@ -15,12 +15,12 @@ using System.Threading.Tasks;
 namespace Api.Controllers
 {
     [Route("{hotelName}/[controller]")]
-    public class HomeController : Controller
+    public class HomeController : MultitenantControllerBase
     {
         private IKeyGenerator KeyGenerator;
         private IHotelServicesConfigurationService HotelServicesConfigurationService;
         private IReservationService ReservationService;
-       
+
         public HomeController(IKeyGenerator keyGenerator, IHotelServicesConfigurationService hotelServicesConfigurationService, IReservationService reservationService)
         {
             this.KeyGenerator = keyGenerator;
@@ -29,18 +29,18 @@ namespace Api.Controllers
         }
 
         [HttpGet]
-        public IActionResult Home(string hotelName)
+        public IActionResult Home()
         {
             if (this.HotelServicesConfigurationService.GetHotelApiConfiguration().Settings.ApiSettings.ClientMode)
                 return new JsonResult(this.HotelServicesConfigurationService.GetHotelConstants().HotelName);
 
             ViewBag.GoogleMapsAPIKey = this.HotelServicesConfigurationService.GetHotelConstants().GoogleMapsAPIKey;
-            return View($"{hotelName}/{nameof(Home)}");
+            return View();
         }
 
         [HttpGet]
         [Route("smarthotel")]
-        public async Task<IActionResult> SmartHotelHome(string hotelName)
+        public async Task<IActionResult> SmartHotelHome()
         {
             if (this.HotelServicesConfigurationService.GetHotelApiConfiguration().Settings.ApiSettings.ClientMode)
                 return new JsonResult(this.HotelServicesConfigurationService.GetHotelConstants().HotelName);
@@ -59,7 +59,7 @@ namespace Api.Controllers
 
                 await this.ReservationService.CreateReservations(new List<Reservation>() { mockReservation }, sendEmail: true);
 
-                demolink = Utils.GetPlatformSelectorPath(this.HotelServicesConfigurationService.GetHotelConstants(),mockReservation.ReservationCode);
+                demolink = Utils.GetPlatformSelectorPath(this.HotelServicesConfigurationService.GetHotelConstants(), mockReservation.ReservationCode);
             }
             catch (Exception)
             {
@@ -67,12 +67,12 @@ namespace Api.Controllers
             }
 
             ViewBag.demoLink = demolink;
-            return View($"{hotelName}/{nameof(SmartHotelHome)}");
+            return View();
         }
 
         [HttpGet]
         [Route("smarthoteldemo")]
-        public async Task<IActionResult> SmartHotelHomeDemo(string hotelName)
+        public async Task<IActionResult> SmartHotelHomeDemo()
         {
             if (this.HotelServicesConfigurationService.GetHotelApiConfiguration().Settings.ApiSettings.ClientMode)
                 return new JsonResult(this.HotelServicesConfigurationService.GetHotelConstants().HotelName);
@@ -90,29 +90,29 @@ namespace Api.Controllers
 
                 await this.ReservationService.CreateReservations(new List<Reservation>() { mockReservation }, sendEmail: true);
 
-                demolink = Utils.GetPlatformSelectorPath(this.HotelServicesConfigurationService.GetHotelConstants(),mockReservation.ReservationCode);
+                demolink = Utils.GetPlatformSelectorPath(this.HotelServicesConfigurationService.GetHotelConstants(), mockReservation.ReservationCode);
             }
             catch (Exception)
             {
-                return RedirectToAction(nameof(SmartHotelHome), $"{hotelName}/HomeController");
+                return RedirectToAction(nameof(SmartHotelHome), $"{ViewBag.hotelName}/HomeController");
             }
 
             ViewBag.demoLink = demolink;
-            return View($"{hotelName}/{nameof(SmartHotelHomeDemo)}");
+            return View();
         }
 
         [HttpGet]
         [Route("privacy_policy")]
-        public ActionResult PrivacyPolicy(string hotelName)
+        public ActionResult PrivacyPolicy()
         {
-            return View($"{hotelName}/privacy_policy_android");
+            return View("privacy_policy_android");
         }
 
         [HttpGet]
         [Route("privacy_policy_ios")]
-        public ActionResult PrivacyPolicyiOS(string hotelName)
+        public ActionResult PrivacyPolicyiOS()
         {
-            return View($"{hotelName}/privacy_policy_ios");
+            return View($"privacy_policy_ios");
         }
     }
 }

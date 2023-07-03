@@ -35,7 +35,7 @@ using Reservation = Framework.Models.Reservation;
 
 namespace Api.Services.Reservations
 {
-    public class ReservationService : ServiceBase, IReservationService
+    public class ReservationService : MultitenantServiceBase, IReservationService
     {
         private ILogger<ReservationService> Logger { get; set; }
         private IKeyGenerator KeyGenerator { get; set; }

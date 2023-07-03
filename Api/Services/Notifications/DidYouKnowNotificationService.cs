@@ -14,7 +14,7 @@ using Framework.Interfaces;
 
 namespace Api.Services.Notifications
 {
-    public class DidYouKnowNotificationService : ServiceBase, IDidYouKnowNotificationService
+    public class DidYouKnowNotificationService : MultitenantServiceBase, IDidYouKnowNotificationService
     {
         private ILogger<DidYouKnowNotificationService> Logger { get; set; }
 

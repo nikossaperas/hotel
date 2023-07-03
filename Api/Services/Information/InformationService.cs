@@ -8,7 +8,7 @@ using System.Linq;
 
 namespace Api.Services.Information
 {
-    public class InformationService : ServiceBase, IInformationService
+    public class InformationService : MultitenantServiceBase, IInformationService
     {
         private IInMemoryCache<List<InformationItem>> InformationItemsCache { get; set; }
 

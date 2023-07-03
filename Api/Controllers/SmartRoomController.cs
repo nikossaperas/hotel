@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Api.Controllers
 {
     [Route("{hotelName}/[controller]")]
-    public class SmartRoomController : ControllerBase
+    public class SmartRoomController : MultitenantControllerBase
     {
         private ISmartRoomService SmartRoomService { get; set; }
         public SmartRoomController(ISmartRoomService smartRoomService)
@@ -32,11 +32,11 @@ namespace Api.Controllers
 
         [HttpGet]
         [Route("/SmartRoom/AC/On/{roomNumber}/{temprature}/{wind}")]
-        public async Task<IActionResult> ACOn(string roomNumber,string temprature,string wind)
+        public async Task<IActionResult> ACOn(string roomNumber, string temprature, string wind)
         {
             try
             {
-                bool result = await this.SmartRoomService.TurnACOn(roomNumber,temprature,wind);
+                bool result = await this.SmartRoomService.TurnACOn(roomNumber, temprature, wind);
                 return result ? Ok() : Problem();
             }
             catch (Exception)

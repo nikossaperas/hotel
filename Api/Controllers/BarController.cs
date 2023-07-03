@@ -10,61 +10,61 @@ using Framework.Common;
 namespace Api.Controllers
 {
     [Route("{hotelName}/[controller]")]
-    public class BarController : ControllerBase
-	{
-		
-		private IBarService BarService {get;set;}
+    public class BarController : MultitenantControllerBase
+    {
 
-		public BarController(IBarService barService)
-		{			
-			this.BarService = barService;
-		}
-		
-		[Route("GetBarProducts")]
-		[HttpGet]
-		public async Task<IActionResult> GetBarProducts()
-		{
-			try
-			{
-				return new JsonResult(await this.BarService.GetBarProducts());
-			}
-			catch (Exception)
-			{
-				return StatusCode(StatusCodes.Status500InternalServerError);
-			}
-		}
+        private IBarService BarService { get; set; }
 
-		 
-		[HttpPost]
-		[Route("PostBarMenu")]
-		[Authorize(new[] { Enums.Role.Chef, Enums.Role.PartnersAdministrator })]
-		public async Task<IActionResult> Post([FromBody] BarProducts barProducts)
-		{
-			try
-			{
-				await this.BarService.Update(barProducts);
-				return Ok();
-			}
-			catch (Exception)
-			{
-				return StatusCode(StatusCodes.Status500InternalServerError);
-			}
-		}
+        public BarController(IBarService barService)
+        {
+            this.BarService = barService;
+        }
 
-		[HttpPost]
-		[Route("AddBarMenuItem")]
-		[Authorize(new[] { Enums.Role.Chef, Enums.Role.PartnersAdministrator })]
-		public async Task<IActionResult> Post([FromBody] BarProduct barProduct)
-		{
-			try
-			{
-				await this.BarService.AddBarMenuMenuItem(barProduct);
-				return Ok();
-			}
-			catch (Exception)
-			{
-				return StatusCode(StatusCodes.Status500InternalServerError);
-			}
-		}
-	}
+        [Route("GetBarProducts")]
+        [HttpGet]
+        public async Task<IActionResult> GetBarProducts()
+        {
+            try
+            {
+                return new JsonResult(await this.BarService.GetBarProducts());
+            }
+            catch (Exception)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError);
+            }
+        }
+
+
+        [HttpPost]
+        [Route("PostBarMenu")]
+        [Authorize(new[] { Enums.Role.Chef, Enums.Role.PartnersAdministrator })]
+        public async Task<IActionResult> Post([FromBody] BarProducts barProducts)
+        {
+            try
+            {
+                await this.BarService.Update(barProducts);
+                return Ok();
+            }
+            catch (Exception)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError);
+            }
+        }
+
+        [HttpPost]
+        [Route("AddBarMenuItem")]
+        [Authorize(new[] { Enums.Role.Chef, Enums.Role.PartnersAdministrator })]
+        public async Task<IActionResult> Post([FromBody] BarProduct barProduct)
+        {
+            try
+            {
+                await this.BarService.AddBarMenuMenuItem(barProduct);
+                return Ok();
+            }
+            catch (Exception)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError);
+            }
+        }
+    }
 }

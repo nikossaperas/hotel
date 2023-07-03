@@ -20,7 +20,7 @@ using Framework.Interfaces;
 
 namespace Api.Services.HotelServices
 {
-    public class HotelServicesConfigurationService : ServiceBase, IHotelServicesConfigurationService
+    public class HotelServicesConfigurationService : MultitenantServiceBase, IHotelServicesConfigurationService
     {
 
         private HotelConfigurationCache HotelConfigurationCache { get; set; }

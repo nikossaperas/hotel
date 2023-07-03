@@ -14,7 +14,7 @@ using Framework.Interfaces;
 
 namespace Api.Services.Weather
 {
-	public class WeatherService : ServiceBase, IWeatherService
+	public class WeatherService : MultitenantServiceBase, IWeatherService
     {
 		private static string[] ValidWindDirections = new[] { "n", "nnw","nw", "w", "ssw","sw" ,"s", "sse","se" ,"e", "nne","ne","ene" };
 		

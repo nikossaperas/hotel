@@ -18,7 +18,7 @@ using Framework.Interfaces;
 
 namespace Api.Services.Sunbed
 {
-	public class SunbedService : ServiceBase, ISunbedService
+	public class SunbedService : MultitenantServiceBase, ISunbedService
 	{
 		private IThreadSafetyGuard<string, SunbedRequest> ThreadSafetyGuard { get; set; }
 		private ILogger<SunbedService> Logger { get; set; }

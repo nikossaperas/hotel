@@ -15,7 +15,7 @@ using SixLabors.ImageSharp;
 
 namespace Api.Services.Tablet
 {
-    public class TabletService : ServiceBase, ITabletService
+    public class TabletService : MultitenantServiceBase, ITabletService
     {
         private ILogger<TabletService> Logger { get; set; }
         private IReservationService ReservationService { get; set; }

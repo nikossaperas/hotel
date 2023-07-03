@@ -15,7 +15,7 @@ using System.Threading.Tasks;
 
 namespace Api.Services.HttpRequest
 {
-    public class HttpRequestService : ServiceBase, IHttpRequestService
+    public class HttpRequestService : MultitenantServiceBase, IHttpRequestService
     {
         private ILogger<HttpRequestService> Logger { get; set; }
         private IPollyService PollyService { get; set; }

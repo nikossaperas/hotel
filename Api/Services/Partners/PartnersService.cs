@@ -22,7 +22,7 @@ using Autofac.Features.Indexed;
 
 namespace Api.Services.Partners
 {
-	public class PartnersService : ServiceBase, IPartnersService
+	public class PartnersService : MultitenantServiceBase, IPartnersService
     {
 		private ILogger<PartnersService> Logger { get; set; }
 		private IIdentityService IdentityService { get; set; }

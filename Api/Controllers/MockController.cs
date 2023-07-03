@@ -12,7 +12,7 @@ using Microsoft.Extensions.Logging;
 namespace Api.Controllers
 {
     [Route("{hotelName}/[controller]")]
-    public class MockController : ControllerBase
+    public class MockController : MultitenantControllerBase
     {
         private ILogger<MockController> Logger { get; set; }
         private IWeatherService WeatherService { get; set; }

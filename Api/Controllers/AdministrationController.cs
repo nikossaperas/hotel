@@ -14,7 +14,7 @@ using Microsoft.AspNetCore.Http;
 namespace Api.Controllers
 {
     [Route("{hotelName}/[controller]")]
-    public class AdministrationController : ControllerBase
+    public class AdministrationController : MultitenantControllerBase
     {
         private IIdentityService IdentityService { get; set; }
 

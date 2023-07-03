@@ -18,7 +18,7 @@ using Framework.Interfaces;
 
 namespace Api.Services.Images
 {
-    public class ImageService : ServiceBase, IImageService
+    public class ImageService : MultitenantServiceBase, IImageService
     {
         private ILogger<ImageService> Logger { get; set; }
         private IWebHostEnvironment WebHostEnvironment { get; set; }

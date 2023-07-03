@@ -17,7 +17,7 @@ using Framework.Interfaces;
 
 namespace Api.Services.Polly
 {
-    public class PollyService : ServiceBase, IPollyService
+    public class PollyService : MultitenantServiceBase, IPollyService
     {
         private List<IAsyncPolicy> Policies { get; set; }
         private ILogger<PollyService> Logger { get; set; }

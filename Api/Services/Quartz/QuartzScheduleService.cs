@@ -19,7 +19,7 @@ using Quartz.Spi;
 
 namespace Api.Services.Quartz
 {
-    public class QuartzScheduleService : ServiceBase, IQuartzScheduleService
+    public class QuartzScheduleService : MultitenantServiceBase, IQuartzScheduleService
     {
         private IScheduler Scheduler { get; set; }
         private ICustomJobFactory Factory { get; set; }

@@ -13,7 +13,7 @@ using Framework.Interfaces;
 
 namespace Api.Services.SmartRoom
 {
-    public class SmartRoomService : ServiceBase, ISmartRoomService
+    public class SmartRoomService : MultitenantServiceBase, ISmartRoomService
     {
         private IHttpRequestService HttpRequestService { get; set; }
         private IMailerService MailerService { get; set; }

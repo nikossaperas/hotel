@@ -15,7 +15,7 @@ using System.Threading.Tasks;
 
 namespace Api.Services.HotelShop
 {
-	public class HotelShopService : ServiceBase, IHotelShopService
+	public class HotelShopService : MultitenantServiceBase, IHotelShopService
     {
 		private ILogger<HotelShopService> Logger { get; set; }
 		private HotelShopProductsCache HotelShopProductsCache { get; set; }

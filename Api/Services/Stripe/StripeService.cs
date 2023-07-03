@@ -17,7 +17,7 @@ using Framework.Interfaces;
 
 namespace Api.Services.Stripe
 {
-	public class StripeService : ServiceBase, IStripeService
+	public class StripeService : MultitenantServiceBase, IStripeService
 	{
 		private IFirebaseAuthService FirebaseAuthService { get; set; }
 		private IHttpRequestService HttpRequestService { get; set; }

@@ -17,7 +17,7 @@ using Framework.Common;
 
 namespace Api.Services.Firebase
 {
-    public class FirebaseRestClientService : ServiceBase, IFirebaseRestClientService
+    public class FirebaseRestClientService : MultitenantServiceBase, IFirebaseRestClientService
     {
         private ITokenAccess Credential { get; set; }
         private IHttpRequestService HttpRequestService { get; set; }
@@ -30,7 +30,7 @@ namespace Api.Services.Firebase
             this.HttpRequestService = httpRequestService;
 
             string contentRootPath = webHostEnvironment.ContentRootPath;
-            string pathToJson = Path.Combine(contentRootPath, "Config", "FirebaseServiceAccount.json");
+            string pathToJson = Path.Combine(contentRootPath, "Config", $"{TenantName}/FirebaseServiceAccount.json");
             string jsonContent;
             using (StreamReader stream = new StreamReader(pathToJson))
             {

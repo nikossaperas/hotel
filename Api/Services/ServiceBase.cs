@@ -1,30 +1,27 @@
 ﻿using System;
 using Api.Configuration;
-using Newtonsoft.Json;
-using Autofac;
-using Autofac.Features.Indexed;
-using Framework.Interfaces;
-using Framework.Common;
 using Api.Interfaces;
-using System.Collections.Generic;
+using Autofac.Features.Indexed;
+using Framework.Common;
+using Framework.Interfaces;
 
 namespace Api.Services
 {
-	public class ServiceBase
+    public class MultitenantServiceBase
 	{
         private IIndex<Enums.Hotel, IConstants> _constantsIndex;
         private IIndex<Enums.Hotel, IUrls> _urlsIndex;
         private IIndex<Enums.Hotel, ISettings> _settingsIndex;
         private IIndex<Enums.Hotel, IIdentityService> _identityService;
 
-        public ServiceBase(IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex)
+        public MultitenantServiceBase(IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex)
         {
             _constantsIndex = constantsIndex;
             _urlsIndex = urlsIndex;
             _settingsIndex = settingsIndex;
         }
 
-        public ServiceBase(IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex, IIndex<Enums.Hotel, IIdentityService> identityService)
+        public MultitenantServiceBase(IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex, IIndex<Enums.Hotel, IIdentityService> identityService)
         {
             _constantsIndex = constantsIndex;
             _urlsIndex = urlsIndex;

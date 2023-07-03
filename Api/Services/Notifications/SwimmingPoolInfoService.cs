@@ -14,7 +14,7 @@ using Framework.Interfaces;
 
 namespace Api.Services.Notifications
 {
-    public class SwimmingPoolInfoNotificationService : ServiceBase, ISwimmingPoolInfoNotificationService
+    public class SwimmingPoolInfoNotificationService : MultitenantServiceBase, ISwimmingPoolInfoNotificationService
     {
         private ILogger<SwimmingPoolInfoNotificationService> Logger { get; set; }
         private IAzureNotificationsService AzureNotificationsService { get; set; }

@@ -14,14 +14,14 @@ using System.Collections.Generic;
 namespace Api.Controllers
 {
     [Route("{hotelName}/[controller]")]
-    public class BreakfastController : ControllerBase
-	{
-		private IBreakfastService BreakfastMenuService { get; set; }
+    public class BreakfastController : MultitenantControllerBase
+    {
+		private IBreakfastService BreakfastService { get; set; }
 		private ILogger<BreakfastController> Logger { get; set; }
 
-		public BreakfastController(IBreakfastService breakfastMenuService, ILogger<BreakfastController> logger)
+		public BreakfastController(IBreakfastService breakfastService, ILogger<BreakfastController> logger)
 		{
-			this.BreakfastMenuService = breakfastMenuService;
+			this.BreakfastService = breakfastService;
 			this.Logger = logger;
 		}
 
@@ -31,7 +31,7 @@ namespace Api.Controllers
 		{
 			try
 			{
-				return new JsonResult(await this.BreakfastMenuService.GetBreakfastMenu());
+				return new JsonResult(await this.BreakfastService.GetBreakfastMenu());
 			}
 			catch (Exception)
 			{
@@ -46,7 +46,7 @@ namespace Api.Controllers
 		{
 			try
 			{
-				await this.BreakfastMenuService.Update(BreakfastMenu);
+				await this.BreakfastService.Update(BreakfastMenu);
 
 				return Ok();
 			}
@@ -63,7 +63,7 @@ namespace Api.Controllers
 		{
 			try
 			{
-				await this.BreakfastMenuService.AddBreakfastMenuItem(newMenuItem);
+				await this.BreakfastService.AddBreakfastMenuItem(newMenuItem);
 				return Ok();
 			}
 			catch (Exception)
@@ -79,7 +79,7 @@ namespace Api.Controllers
 		{
 			try
 			{
-				await this.BreakfastMenuService.AddBreakfastCategoryPhoto(categoryModel);
+				await this.BreakfastService.AddBreakfastCategoryPhoto(categoryModel);
 				return Ok();
 			}
 			catch (Exception)
@@ -97,7 +97,7 @@ namespace Api.Controllers
 		{
 			try
 			{
-				await this.BreakfastMenuService.UpdateBreakfastMenuCategories(updatedMenuCategories);
+				await this.BreakfastService.UpdateBreakfastMenuCategories(updatedMenuCategories);
 				return Ok();
 			}
 			catch (Exception)
@@ -118,7 +118,7 @@ namespace Api.Controllers
 				var submitBreakfastRequestStopWatch = new Stopwatch();
 				submitBreakfastRequestStopWatch.Start();
 
-				SubmitBreakfastRequestResult submitBreakfastRequestResult = await this.BreakfastMenuService.SubmitBreakfastRequest(breakfastRequest);
+				SubmitBreakfastRequestResult submitBreakfastRequestResult = await this.BreakfastService.SubmitBreakfastRequest(breakfastRequest);
 				
 				submitBreakfastRequestStopWatch.Stop();
 

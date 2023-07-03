@@ -15,7 +15,7 @@ using System.Threading.Tasks;
 
 namespace Api.Services.Firebase
 {
-    public class FirebaseAuthService : ServiceBase, IFirebaseAuthService
+    public class FirebaseAuthService : MultitenantServiceBase, IFirebaseAuthService
     {
         private IWebHostEnvironment WebHostEnvironment { get; set; }
 
@@ -29,7 +29,7 @@ namespace Api.Services.Firebase
 
         public void Start()
         {
-            string pathToJson = Path.Combine(this.WebHostEnvironment.ContentRootPath, "Config", "FirebaseServiceAccount.json");
+            string pathToJson = Path.Combine(this.WebHostEnvironment.ContentRootPath, "Config", $"{TenantName}/FirebaseServiceAccount.json");
             string jsonContent;
             using (StreamReader stream = new StreamReader(pathToJson))
             {

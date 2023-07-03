@@ -14,7 +14,7 @@ using Framework.Interfaces;
 
 namespace Api.Services.Notifications
 {
-    public class WelcomeNotificationService : ServiceBase, IWelcomeNotificationService
+    public class WelcomeNotificationService : MultitenantServiceBase, IWelcomeNotificationService
     {
         private ILogger<WelcomeNotificationService> Logger { get; set; }
         private IAzureNotificationsService AzureNotificationsService { get; set; }

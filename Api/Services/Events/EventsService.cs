@@ -16,7 +16,7 @@ using Newtonsoft.Json;
 
 namespace Api.Services.Events
 {
-    public class EventsService : ServiceBase, IEventsService
+    public class EventsService : MultitenantServiceBase, IEventsService
     {
         private IAzureNotificationsService AzureNotificationsService { get; set; }
         private ILogger<AzureNotificationsService> Logger { get; set; }

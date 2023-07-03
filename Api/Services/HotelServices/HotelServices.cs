@@ -18,7 +18,7 @@ using Newtonsoft.Json;
 
 namespace Api.Services.HotelServices
 {
-    public class HotelServices : ServiceBase, IHotelServices
+    public class HotelServices : MultitenantServiceBase, IHotelServices
     {
         private ILogger<HotelServices> Logger { get; set; }
         private IFirebaseAuthService FirebaseAuthService { get; set; }

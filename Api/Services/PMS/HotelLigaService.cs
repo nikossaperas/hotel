@@ -17,7 +17,7 @@ using Framework.Interfaces;
 
 namespace Api.Services.PMS
 {
-	public class HotelLigaService : ServiceBase, IPMSService
+	public class HotelLigaService : MultitenantServiceBase, IPMSService
     {
 		private ILogger<HotelLigaService> Logger { get; set; }
 		private IKeyGenerator KeyGenerator { get; set; }

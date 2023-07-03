@@ -12,7 +12,7 @@ using Microsoft.Extensions.Options;
 
 namespace Api.Services.Notifications
 {
-    public class NotificationsPersistenceService : ServiceBase, INotificationsPersistenceService
+    public class NotificationsPersistenceService : MultitenantServiceBase, INotificationsPersistenceService
     {
          
         private ILogger<NotificationsPersistenceService> Logger { get; set; }

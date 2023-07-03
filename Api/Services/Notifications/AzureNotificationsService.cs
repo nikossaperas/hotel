@@ -13,7 +13,7 @@ using static Framework.Common.Enums;
 
 namespace Api.Services.Notifications
 {
-    public class AzureNotificationsService : ServiceBase, IAzureNotificationsService
+    public class AzureNotificationsService : MultitenantServiceBase, IAzureNotificationsService
     {
         //https://docs.microsoft.com/en-us/azure/notification-hubs/notification-hubs-aspnet-backend-windows-dotnet-wns-notification
 

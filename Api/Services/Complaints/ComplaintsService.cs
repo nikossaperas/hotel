@@ -17,7 +17,7 @@ using Framework.Interfaces;
 
 namespace Api.Services.Complaints
 {
-    public class ComplaintsService : ServiceBase, IComplaintsService
+    public class ComplaintsService : MultitenantServiceBase, IComplaintsService
     {
         private IAzureNotificationsService AzureNotificationsService { get; set; }
         private ILogger<ComplaintsService> Logger { get; set; }

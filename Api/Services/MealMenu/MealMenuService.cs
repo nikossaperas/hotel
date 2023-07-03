@@ -21,7 +21,7 @@ using Framework.Interfaces;
 
 namespace Api.Services.MealMenu
 {
-    public class MealMenuService : ServiceBase, IMealMenuService
+    public class MealMenuService : MultitenantServiceBase, IMealMenuService
     {
         private MealMenuCache MealMenuCache { get; set; }
         private ILogger<MealMenuService> Logger { get; set; }

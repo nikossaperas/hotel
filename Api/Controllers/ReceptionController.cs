@@ -13,7 +13,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Api.Controllers
 {
     [Route("{hotelName}/[controller]")]
-    public class ReceptionController : Controller
+    public class ReceptionController : MultitenantControllerBase
     {
         private IIdentityService IdentityService { get; set; }
 
