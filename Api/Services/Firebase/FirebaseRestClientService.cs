@@ -42,7 +42,7 @@ namespace Api.Services.Firebase
 
             this.Logger = logger;
 
-            this.RequestsArchiveTemplatePath = Path.Combine(contentRootPath, "RequestsArchives");
+            this.RequestsArchiveTemplatePath = Path.Combine(contentRootPath, TenantName ,"RequestsArchives");
             this.HotelServicesConfigurationService = hotelServicesConfigurationService;
         }
 
@@ -50,7 +50,7 @@ namespace Api.Services.Firebase
         {
             try
             {
-                string path = Path.Combine(this.RequestsArchiveTemplatePath, typeof(T).Name, entry.Key + ".txt");
+                string path = Path.Combine(this.RequestsArchiveTemplatePath, TenantName ,typeof(T).Name, entry.Key + ".txt");
                 File.WriteAllText(path, JsonConvert.SerializeObject(entry));
             }
             catch (Exception ex)

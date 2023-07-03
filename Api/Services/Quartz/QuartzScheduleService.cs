@@ -1,17 +1,13 @@
 ﻿using System;
 using System.Globalization;
 using System.Threading.Tasks;
-using Api.Configuration;
 using Api.Interfaces;
-using Autofac;
 using Autofac.Features.Indexed;
 using Autofac.Multitenant;
-using FirebaseAdmin.Auth.Multitenancy;
 using Framework.Common;
 using Framework.Helpers;
 using Framework.Interfaces;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
 using Quartz;
 using Quartz.Impl;
 using Quartz.Simpl;

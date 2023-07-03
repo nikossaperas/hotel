@@ -80,7 +80,7 @@ namespace Api.Services.Tablet
         private int GetImagesCount()
         {
             string contentRootPath = WebHostEnvironment.ContentRootPath;
-            string tabletImagesPath = Path.Combine(contentRootPath, "Images", "Tablet");
+            string tabletImagesPath = Path.Combine(contentRootPath, "Images", TenantName ,"Tablet");
 
             int imagesCount = Directory.GetFiles(tabletImagesPath, "*", SearchOption.AllDirectories).Length;
 
@@ -91,7 +91,7 @@ namespace Api.Services.Tablet
         {
             string contentRootPath = WebHostEnvironment.ContentRootPath;
 
-            string imagePath = Path.Combine(contentRootPath, "Images", "Tablet", nextIdex.ToString());
+            string imagePath = Path.Combine(contentRootPath, "Images", TenantName ,"Tablet", nextIdex.ToString());
             byte[] result = this.ImageService.GetImage(imagePath + ".png");
 
             return result;

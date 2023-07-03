@@ -29,7 +29,7 @@ namespace Api.Controllers
             var houses = new List<House>();
 
             List<string> allImages = Directory
-                .GetFiles(Path.Combine(WebHostEnvironment.ContentRootPath, "Images", "Hotel"))
+                .GetFiles(Path.Combine(WebHostEnvironment.ContentRootPath, "Images", (string)ViewBag.hotelName, "Hotel"))
                 .Select(f => Path.GetFileNameWithoutExtension(f)).ToList();
 
             //Main

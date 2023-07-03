@@ -114,16 +114,12 @@
     <None Remove="Images\ImperialHotel\QRCodes\" />
     <None Remove="Images\ImperialHotel\ServiceIcons\" />
     <None Remove="Images\ImperialHotel\Tablet\" />
+    <None Remove="RequestsArchives\ImperialHotel\" />
   </ItemGroup>
 
   <ItemGroup>
     <Folder Include="Connected Services\" />
     <Folder Include="Helpers\Concurrency\" />
-    <Folder Include="RequestsArchives\DoNotDisturbRequest\" />
-    <Folder Include="RequestsArchives\AmenitiesRequest\" />
-    <Folder Include="RequestsArchives\EarlyCheckInRequest\" />
-    <Folder Include="RequestsArchives\LateCheckOutRequest\" />
-    <Folder Include="RequestsArchives\MealRequest\" />
     <Folder Include="ViewsAssets\Fonts\" />
     <Folder Include="Services\Tablet\" />
     <Folder Include="Views\HotelServicesCostEvaluation\" />
@@ -156,6 +152,7 @@
     <Folder Include="Images\ImperialHotel\QRCodes\" />
     <Folder Include="Images\ImperialHotel\ServiceIcons\" />
     <Folder Include="Images\ImperialHotel\Tablet\" />
+    <Folder Include="RequestsArchives\ImperialHotel\" />
   </ItemGroup>
 
   <ItemGroup>

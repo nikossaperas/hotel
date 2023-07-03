@@ -43,7 +43,7 @@ namespace Api.Controllers
             try
             {
                 string contentRootPath = WebHostEnvironment.ContentRootPath;
-                string imagePath = Path.Combine(contentRootPath, "Images", "Hotel", imageName);
+                string imagePath = Path.Combine(contentRootPath, "Images", (string)ViewBag.hotelName, "Hotel", imageName);
                 byte[] result = this.ImageService.GetImage(imagePath + ".jpg", width, height);
                 return File(result, "image/jpeg");
             }
@@ -62,7 +62,7 @@ namespace Api.Controllers
             try
             {
                 string contentRootPath = WebHostEnvironment.ContentRootPath;
-                string imagePath = Path.Combine(contentRootPath, "Images", "Hotel", imageName);
+                string imagePath = Path.Combine(contentRootPath, "Images", (string)ViewBag.hotelName, "Hotel", imageName);
                 byte[] result = this.ImageService.GetImage(imagePath + ".jpg");
                 return File(result, "image/jpeg");
             }
@@ -81,7 +81,7 @@ namespace Api.Controllers
             try
             {
                 string contentRootPath = WebHostEnvironment.ContentRootPath;
-                string imagePath = Path.Combine(contentRootPath, "Images", "Meal", imageName);
+                string imagePath = Path.Combine(contentRootPath, "Images", (string)ViewBag.hotelName, "Meal", imageName);
                 byte[] result = this.ImageService.GetImage(imagePath + ".jpg", width, height);
                 return File(result, "image/jpeg");
             }
@@ -100,7 +100,7 @@ namespace Api.Controllers
             try
             {
                 string contentRootPath = WebHostEnvironment.ContentRootPath;
-                string imagePath = Path.Combine(contentRootPath, "Images", "Events", imageName);
+                string imagePath = Path.Combine(contentRootPath, "Images", (string)ViewBag.hotelName, "Events", imageName);
                 byte[] result = this.ImageService.GetImage(imagePath + ".jpg");
                 return File(result, "image/jpeg");
             }
@@ -118,7 +118,7 @@ namespace Api.Controllers
             try
             {
                 string contentRootPath = WebHostEnvironment.ContentRootPath;
-                string imagePath = Path.Combine(contentRootPath, "Images", "Breakfast", imageName);
+                string imagePath = Path.Combine(contentRootPath, "Images", (string)ViewBag.hotelName, "Breakfast", imageName);
                 byte[] result = this.ImageService.GetImage(imagePath + ".jpg");
                 return File(result, "image/jpeg");
             }
@@ -136,7 +136,7 @@ namespace Api.Controllers
             try
             {
                 string contentRootPath = WebHostEnvironment.ContentRootPath;
-                string imagePath = Path.Combine(contentRootPath, "Images", "Breakfast", imageName);
+                string imagePath = Path.Combine(contentRootPath, "Images", (string)ViewBag.hotelName, "Breakfast", imageName);
                 byte[] result = this.ImageService.GetImage(imagePath + ".jpg", width, height);
                 return File(result, "image/jpeg");
             }
@@ -154,7 +154,7 @@ namespace Api.Controllers
             try
             {
                 string contentRootPath = WebHostEnvironment.ContentRootPath;
-                string imagePath = Path.Combine(contentRootPath, "Images", "HotelShop", imageName);
+                string imagePath = Path.Combine(contentRootPath, "Images", (string)ViewBag.hotelName, "HotelShop", imageName);
                 byte[] result = this.ImageService.GetImage(imagePath + ".jpg", width, height);
                 return File(result, "image/jpeg");
             }
@@ -172,7 +172,7 @@ namespace Api.Controllers
             try
             {
                 string contentRootPath = WebHostEnvironment.ContentRootPath;
-                string imagePath = Path.Combine(contentRootPath, "Images", "Bar", imageName);
+                string imagePath = Path.Combine(contentRootPath, "Images", (string)ViewBag.hotelName, "Bar", imageName);
                 byte[] result = this.ImageService.GetImageWithoutBackground(imagePath + ".png", width, height);
                 return File(result, "image/png");
             }
@@ -190,7 +190,7 @@ namespace Api.Controllers
             try
             {
                 string contentRootPath = WebHostEnvironment.ContentRootPath;
-                string imagePath = Path.Combine(contentRootPath, "Images", "Information", imageName);
+                string imagePath = Path.Combine(contentRootPath, "Images", (string)ViewBag.hotelName, "Information", imageName);
                 byte[] result = this.ImageService.GetImage(imagePath + ".jpg");
                 return File(result, "image/jpeg");
             }
@@ -208,7 +208,7 @@ namespace Api.Controllers
             try
             {
                 string contentRootPath = WebHostEnvironment.ContentRootPath;
-                string imagePath = Path.Combine(contentRootPath, "Images", "Information", imageName);
+                string imagePath = Path.Combine(contentRootPath, "Images", (string)ViewBag.hotelName, "Information", imageName);
                 byte[] result = this.ImageService.GetImage(imagePath + ".jpg", width, height);
                 return File(result, "image/jpeg");
             }
@@ -226,7 +226,7 @@ namespace Api.Controllers
             try
             {
                 string contentRootPath = WebHostEnvironment.ContentRootPath;
-                string imagePath = Path.Combine(contentRootPath, "Images", "ThingsToDo", imageName);
+                string imagePath = Path.Combine(contentRootPath, "Images", (string)ViewBag.hotelName, "ThingsToDo", imageName);
                 byte[] result = this.ImageService.GetImage(imagePath + ".jpg");
                 return File(result, "image/jpeg");
             }
@@ -244,7 +244,7 @@ namespace Api.Controllers
             try
             {
                 string contentRootPath = WebHostEnvironment.ContentRootPath;
-                string imagePath = Path.Combine(contentRootPath, "Images", "Gifs", imageName);
+                string imagePath = Path.Combine(contentRootPath, "Images",(string)ViewBag.hotelName, "Gifs", imageName);
                 byte[] result = this.ImageService.GetImageWithoutBackground(imagePath + ".gif", width, height);
                 return File(result, "image/gif");
             }

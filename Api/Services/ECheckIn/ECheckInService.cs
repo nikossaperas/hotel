@@ -78,7 +78,7 @@ namespace Api.Services.ECheckIn
 
             try
             {
-                string identificationDocumentImagePath = Path.Combine(contentRootPath, "Images", "ECheckIn", "IdentificationDocument") + $"/{reservationCode}.txt";
+                string identificationDocumentImagePath = Path.Combine(contentRootPath, "Images", TenantName, "ECheckIn", "IdentificationDocument") + $"/{reservationCode}.txt";
                 if (!File.Exists(identificationDocumentImagePath))
                     return null;
 

@@ -166,7 +166,7 @@ namespace Api.Services.Images
             Func<string, Func<string, string>, List<string>> GetUrls = (imagesSubfolder, getUrlFunc) =>
             {
                 string contentRootPath = WebHostEnvironment.ContentRootPath;
-                string imagesDirectory = Path.Combine(contentRootPath, "Images", imagesSubfolder);
+                string imagesDirectory = Path.Combine(contentRootPath, "Images", TenantName, imagesSubfolder);
                 return Directory.GetFiles(imagesDirectory).Select(Path.GetFileNameWithoutExtension).Select(getUrlFunc).ToList();
             };
 

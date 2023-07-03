@@ -141,7 +141,7 @@ namespace Api.Services.HotelServices
             var houses = new List<House>();
 
             List<string> allImages = Directory
-                .GetFiles(Path.Combine(WebHostEnvironment.ContentRootPath, "Images", "Hotel"))
+                .GetFiles(Path.Combine(WebHostEnvironment.ContentRootPath, "Images", TenantName ,"Hotel"))
                 .Select(f => Path.GetFileNameWithoutExtension(f)).ToList();
 
             //Anthos
