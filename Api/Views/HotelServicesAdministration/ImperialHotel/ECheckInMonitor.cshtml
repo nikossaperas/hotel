@@ -5,11 +5,11 @@
 <html>
 <head>
     <title>Hotel Services ECheckIn Monitor</title>
-    <link rel="stylesheet" href="~/ViewsAssets/Styles/jquery-ui.css">
-    <link rel="stylesheet" href="~/ViewsAssets/Styles/font-awesome.min.css">
-    <link rel="stylesheet" href="~/ViewsAssets/Styles/echeckinmonitor.css">
-    <link rel="stylesheet" href="~/ViewsAssets/Styles/snackbar.css">
-    <link rel="stylesheet" href="~/ViewsAssets/Styles/spinner.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/@(ViewBag.hotelName)/jquery-ui.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/@(ViewBag.hotelName)/font-awesome.min.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/@(ViewBag.hotelName)/echeckinmonitor.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/@(ViewBag.hotelName)/snackbar.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/@(ViewBag.hotelName)/spinner.css">
 
     <style>
         .fontawasomeicon {
@@ -29,7 +29,7 @@
     <div class="bodytablewrapper">
 
         <button id="backbutton" class="roundbutton backbuttonposition">
-            <img src="../../Images/ServiceIcons/ic_back.svg" alt="Details" width="30" height="30">
+            <img src="../../Images/@(ViewBag.hotelName)/ServiceIcons/ic_back.svg" alt="Details" width="30" height="30">
         </button>
 
         <div class="bodytable">
@@ -82,13 +82,13 @@
 
     <iframe id="download_file_iframe" style="display:none;"></iframe>
 
-    <script src="~/ViewsAssets/Scripts/common.js"></script>
-    <script src="~/ViewsAssets/Scripts/jquery.min.js"></script>
-    <script src="~/ViewsAssets/Scripts/js.cookie.min.js"></script>
-    <script src="~/ViewsAssets/Scripts/jquery-ui.js"></script>
-    <script src="~/ViewsAssets/Scripts/json2html.js"></script>
-    <script src="~/ViewsAssets/Scripts/echeckinmonitor.js"></script>
-    <script src="~/ViewsAssets/Scripts/snackbar.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/common.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/jquery.min.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/js.cookie.min.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/jquery-ui.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/json2html.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/echeckinmonitor.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/snackbar.js"></script>
 </body>
 </html>
 

@@ -5,9 +5,9 @@
 <html>
 <head>
     <title>Hotel Services Login</title>
-    <link rel="stylesheet" href="~/ViewsAssets/Styles/jquery-ui.css">
-    <link rel="stylesheet" href="~/ViewsAssets/Styles/font-awesome.min.css">
-    <link rel="stylesheet" href="~/ViewsAssets/Styles/createpass.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/@(ViewBag.hotelName)/jquery-ui.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/@(ViewBag.hotelName)/font-awesome.min.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/@(ViewBag.hotelName)/createpass.css">
 
     <style>
         .fontawasomeicon {
@@ -27,7 +27,7 @@
     <div class="bodytablewrapper">
 
         <button id="backbutton" class="roundbutton backbuttonposition">
-            <img src="../../Images/ServiceIcons/ic_back.svg" alt="Details" width="30" height="30">
+            <img src="../../Images/@(ViewBag.hotelName)/ServiceIcons/ic_back.svg" alt="Details" width="30" height="30">
         </button>
 
         <div class="bodytable">
@@ -65,7 +65,7 @@
 
                 <div id="ReservatinoCodeWrapper" title="Reservation Code" style="text-align: center;display: none;">
                     <div style="width:350px"></div>
-                    <img style="width: 150px;height:150px" id="ReservatinoCodeImage" src="/Images/QRCodes/QRCodeTemplate.svg" alt="QRCode">
+                    <img style="width: 150px;height:150px" id="ReservatinoCodeImage" src="/Images/@(ViewBag.hotelName)/QRCodes/QRCodeTemplate.svg" alt="QRCode">
                     <br />
                     <label id="QRCodeLabel" style="font-weight: bold; color: black"></label>
                     <br />
@@ -78,10 +78,10 @@
 
     </div>
     
-    <script src="~/ViewsAssets/Scripts/common.js"></script>
-    <script src="~/ViewsAssets/Scripts/jquery.min.js"></script>
-    <script src="~/ViewsAssets/Scripts/js.cookie.min.js"></script>
-    <script src="~/ViewsAssets/Scripts/jquery-ui.js"></script>
-    <script src="~/ViewsAssets/Scripts/createpass.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/common.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/jquery.min.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/js.cookie.min.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/jquery-ui.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/createpass.js"></script>
 </body>
 </html>

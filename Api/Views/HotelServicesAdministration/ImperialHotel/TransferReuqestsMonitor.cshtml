@@ -5,11 +5,11 @@
 <html>
 <head>
     <title>Hotel Services Monitor</title>
-    <link rel="stylesheet" href="~/ViewsAssets/Styles/jquery-ui.css">
-    <link rel="stylesheet" href="~/ViewsAssets/Styles/font-awesome.min.css">
-    <link rel="stylesheet" href="~/ViewsAssets/Styles/transferreuqestsmonitor.css">
-    <link rel="stylesheet" href="~/ViewsAssets/Styles/snackbar.css">
-    <link rel="stylesheet" href="~/ViewsAssets/Styles/spinner.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/@(ViewBag.hotelName)/jquery-ui.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/@(ViewBag.hotelName)/font-awesome.min.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/@(ViewBag.hotelName)/transferreuqestsmonitor.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/@(ViewBag.hotelName)/snackbar.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/@(ViewBag.hotelName)/spinner.css">
 
     <style>
         .fontawasomeicon {
@@ -28,7 +28,7 @@
     <div class="bodytablewrapper">
 
         <button id="backbutton" class="roundbutton backbuttonposition">
-            <img src="../../Images/ServiceIcons/ic_back.svg" alt="Details" width="30" height="30">
+            <img src="../../Images/@(ViewBag.hotelName)/ServiceIcons/ic_back.svg" alt="Details" width="30" height="30">
         </button>
 
         <div class="bodytable">
@@ -40,7 +40,7 @@
                     <h2 class="monitorTitle" style="position:absolute"> @ViewBag.RequestType </h2>
                     <div style="display:block;text-align: right;position: absolute;width:100%">
                         <button id="transferRequestsCostSettings" class="roundbutton">
-                            <img src="../../Images/ServiceIcons/ic_gear.svg" alt="Details" width="25" height="25">
+                            <img src="../../Images/@(ViewBag.hotelName)/ServiceIcons/ic_gear.svg" alt="Details" width="25" height="25">
                         </button>
                     </div>
                 </div>
@@ -67,7 +67,7 @@
 
                 <div class="modeselectbuttonwrapper">
                     <button id="modeselectbutton" class="roundbutton roundbuttonborder">
-                        <img src="../../Images/ServiceIcons/details_fab.svg" alt="Details" width="30" height="30">
+                        <img src="../../Images/@(ViewBag.hotelName)/ServiceIcons/details_fab.svg" alt="Details" width="30" height="30">
                     </button>
                 </div>
 
@@ -83,18 +83,18 @@
         </div>
     </div>
 
-    <script src="~/ViewsAssets/Scripts/common.js"></script>
-    <script src="~/ViewsAssets/Scripts/jquery.min.js"></script>
-    <script src="~/ViewsAssets/Scripts/js.cookie.min.js"></script>
-    <script src="~/ViewsAssets/Scripts/jquery-ui.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/common.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/jquery.min.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/js.cookie.min.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/jquery-ui.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.2.6/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.2.6/firebase-auth.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.2.6/firebase-database.js"></script>
-    <script src="~/ViewsAssets/Scripts/firebase.setup.js"></script>
-    <script src="~/ViewsAssets/Scripts/json2html.js"></script>
-    <script src="~/ViewsAssets/Scripts/transferreuqestsmonitor.js"></script>
-    <script src="~/ViewsAssets/Scripts/snackbar.js"></script>
-    <script src="~/ViewsAssets/Scripts/common.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/firebase.setup.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/json2html.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/transferreuqestsmonitor.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/snackbar.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/common.js"></script>
 
     <script src=@Html.Raw($"https://maps.googleapis.com/maps/api/js?key={ViewBag.GoogleMapsAPIKey}")></script>
 

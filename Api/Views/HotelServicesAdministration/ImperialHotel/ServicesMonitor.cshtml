@@ -5,15 +5,15 @@
 <html>
 <head>
     <title>Hotel Services Monitor</title>
-    <link rel="stylesheet" href="~/ViewsAssets/Styles/font-awesome.min.css">
-    <link rel="stylesheet" href="~/ViewsAssets/Styles/servicesmonitor.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/@(ViewBag.hotelName)/font-awesome.min.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/@(ViewBag.hotelName)/servicesmonitor.css">
 </head>
 <body>
 
     <div class="table">
 
         <button id="backbutton" class="roundbutton">
-            <img src="../../Images/ServiceIcons/ic_back.svg" alt="Details" width="30" height="30">
+            <img src="../../Images/@(ViewBag.hotelName)/ServiceIcons/ic_back.svg" alt="Details" width="30" height="30">
         </button>
 
         <div class="title-text"> <span>Please select one of the following Services to monitor</span> </div>
@@ -22,7 +22,7 @@
             <div class="column">
                 <div class="card">
                     <div class="cardcontent cardcontentpointer btn-donotdisturbrequests">
-                        <img src="../../Images/ServiceIcons/ic_menu_do_not_disturb.svg" alt="Do Not Diturb" width="100" height="100">
+                        <img src="../../Images/@(ViewBag.hotelName)/ServiceIcons/ic_menu_do_not_disturb.svg" alt="Do Not Diturb" width="100" height="100">
                     </div>
                     <small id="donotdisturbrequests"></small>
                     <div class="subtitle-text">Do Not Disturb Requests</div>
@@ -31,7 +31,7 @@
             <div class="column">
                 <div class="card">
                     <div class="cardcontent cardcontentpointer btn-breakfastrequests">
-                        <img src="../../Images/ServiceIcons/ic_menu_breakfast_in_bed.svg" alt="Breakfast in bed" width="100" height="100">
+                        <img src="../../Images/@(ViewBag.hotelName)/ServiceIcons/ic_menu_breakfast_in_bed.svg" alt="Breakfast in bed" width="100" height="100">
                     </div>
                     <small id="breakfastrequests"></small>
                     <div class="subtitle-text">Breakfast in Bed Requests</div>
@@ -43,7 +43,7 @@
             <div class="column">
                 <div class="card">
                     <div class="cardcontent cardcontentpointer btn-winerequests">
-                        <img src="../../Images/ServiceIcons/ic_menu_wine.svg" alt="Wine-Coctail" width="100" height="100">
+                        <img src="../../Images/@(ViewBag.hotelName)/ServiceIcons/ic_menu_wine.svg" alt="Wine-Coctail" width="100" height="100">
                     </div>
                     <small id="winerequests"></small>
                     <div class="subtitle-text">Wine Requests</div>
@@ -52,7 +52,7 @@
             <div class="column">
                 <div class="card">
                     <div class="cardcontent">
-                        <img src="../../Images/ServiceIcons/ic_menu_ac_on_demand.svg" alt="A/C On Demand" width="100" height="100">
+                        <img src="../../Images/@(ViewBag.hotelName)/ServiceIcons/ic_menu_ac_on_demand.svg" alt="A/C On Demand" width="100" height="100">
                     </div>
                     <small id="acondemandrequests"></small>
                     <div class="subtitle-text">A/C On Demand Requests</div>
@@ -64,7 +64,7 @@
             <div class="column">
                 <div class="card">
                     <div class="cardcontent cardcontentpointer btn-amenitiesrequests">
-                        <img src="../../Images/ServiceIcons/ic_menu_amenities.svg" alt="Amenities" width="100" height="100">
+                        <img src="../../Images/@(ViewBag.hotelName)/ServiceIcons/ic_menu_amenities.svg" alt="Amenities" width="100" height="100">
                     </div>
                     <small id="amenitiesrequests"></small>
                     <div class="subtitle-text">Amenities Requests</div>
@@ -73,7 +73,7 @@
             <div class="column">
                 <div class="card">
                     <div class="cardcontent">
-                        <img src="../../Images/ServiceIcons/ic_menu_meal_request.svg" alt="Meal Request" width="100" height="100">
+                        <img src="../../Images/@(ViewBag.hotelName)/ServiceIcons/ic_menu_meal_request.svg" alt="Meal Request" width="100" height="100">
                     </div>
                     <small id="mealrequests"></small>
                     <div class="subtitle-text">Meal Requests</div>
@@ -85,7 +85,7 @@
             <div class="column">
                 <div class="card">
                     <div class="cardcontent">
-                        <img src="../../Images/ServiceIcons/ic_menu_sunbed.svg" alt="Sunbed" width="100" height="100">
+                        <img src="../../Images/@(ViewBag.hotelName)/ServiceIcons/ic_menu_sunbed.svg" alt="Sunbed" width="100" height="100">
                     </div>
                     <small id="sunbedrequests"></small>
                     <div class="subtitle-text">Sunbed Requests</div>
@@ -94,7 +94,7 @@
             <div class="column">
                 <div class="card">
                     <div class="cardcontent">
-                        <img src="../../Images/ServiceIcons/ic_menu_shop_request.svg" alt="Shop Request" width="100" height="100">
+                        <img src="../../Images/@(ViewBag.hotelName)/ServiceIcons/ic_menu_shop_request.svg" alt="Shop Request" width="100" height="100">
                     </div>
                     <small id="shoprequests"></small>
                     <div class="subtitle-text">Hotel Shop Requests</div>
@@ -106,7 +106,7 @@
             <div class="column">
                 <div class="card">
                     <div class="cardcontent cardcontentpointer btn-earlycheckinrequests">
-                        <img src="../../Images/ServiceIcons/ic_menu_early_check_in.svg" alt="Early Check In" width="100" height="100">
+                        <img src="../../Images/@(ViewBag.hotelName)/ServiceIcons/ic_menu_early_check_in.svg" alt="Early Check In" width="100" height="100">
                     </div>
                     <small id="earlycheckinrequests"></small>
                     <div class="subtitle-text">Early Checkin Requests</div>
@@ -115,7 +115,7 @@
             <div class="column">
                 <div class="card">
                     <div class="cardcontent cardcontentpointer btn-latecheckoutrequests">
-                        <img src="../../Images/ServiceIcons/ic_menu_late_check_out.svg" alt="Late Check Out" width="100" height="100">
+                        <img src="../../Images/@(ViewBag.hotelName)/ServiceIcons/ic_menu_late_check_out.svg" alt="Late Check Out" width="100" height="100">
                     </div>
                     <small id="latecheckoutrequests"></small>
                     <div class="subtitle-text">Late Checkout Requests</div>
@@ -127,7 +127,7 @@
             <div class="column">
                 <div class="card">
                     <div class="cardcontent cardcontentpointer btn-baggagerequests">
-                        <img src="../../Images/ServiceIcons/ic_menu_baggage_request.svg" alt="Baggage Request" width="100" height="100">
+                        <img src="../../Images/@(ViewBag.hotelName)/ServiceIcons/ic_menu_baggage_request.svg" alt="Baggage Request" width="100" height="100">
                     </div>
                     <small id="baggagerequests"></small>
                     <div class="subtitle-text">Baggage Requests</div>
@@ -136,7 +136,7 @@
             <div class="column">
                 <div class="card">
                     <div class="cardcontent cardcontentpointer btn-transferrequests">
-                        <img src="../../Images/ServiceIcons/ic_menu_transfer_request.svg" alt="Transfer Request" width="100" height="100">
+                        <img src="../../Images/@(ViewBag.hotelName)/ServiceIcons/ic_menu_transfer_request.svg" alt="Transfer Request" width="100" height="100">
                     </div>
                     <small id="transferrequests"></small>
                     <div class="subtitle-text">Transfer Requests</div>
@@ -146,14 +146,14 @@
 
     </div>
 
-    <script src="~/ViewsAssets/Scripts/common.js"></script>
-    <script src="~/ViewsAssets/Scripts/jquery.min.js"></script>
-    <script src="~/ViewsAssets/Scripts/js.cookie.min.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/common.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/jquery.min.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/js.cookie.min.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.2.6/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.2.6/firebase-auth.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.2.6/firebase-database.js"></script>
-    <script src="~/ViewsAssets/Scripts/firebase.setup.js"></script>
-    <script src="~/ViewsAssets/Scripts/servicesmonitor.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/firebase.setup.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/servicesmonitor.js"></script>
 
 </body>
 </html>

@@ -83,7 +83,6 @@
     <None Remove="System.Data.SqlClient" />
     <None Remove="PdfLibCore.ImageSharp" />
     <None Remove="Services\Tablet\" />
-    <None Remove="Images\Tablet\" />
     <None Remove="NetTopologySuite" />
     <None Remove="Views\HotelServicesCostEvaluation\" />
     <None Remove="Services\SmartRoom\" />
@@ -102,21 +101,24 @@
     <None Remove="Views\PlatformSelector\ImperialHotel\" />
     <None Remove="Views\Reception\ImperialHotel\" />
     <None Remove="Views\Stripe\ImperialHotel\" />
+    <None Remove="Images\ImperialHotel\" />
+    <None Remove="Images\ImperialHotel\Bar\" />
+    <None Remove="Images\ImperialHotel\Breakfast\" />
+    <None Remove="Images\ImperialHotel\ECheckIn\" />
+    <None Remove="Images\ImperialHotel\Events\" />
+    <None Remove="Images\ImperialHotel\General\" />
+    <None Remove="Images\ImperialHotel\Gifs\" />
+    <None Remove="Images\ImperialHotel\Hotel\" />
+    <None Remove="Images\ImperialHotel\HotelShop\" />
+    <None Remove="Images\ImperialHotel\Information\" />
+    <None Remove="Images\ImperialHotel\QRCodes\" />
+    <None Remove="Images\ImperialHotel\ServiceIcons\" />
+    <None Remove="Images\ImperialHotel\Tablet\" />
   </ItemGroup>
 
   <ItemGroup>
     <Folder Include="Connected Services\" />
     <Folder Include="Helpers\Concurrency\" />
-    <Folder Include="Images\ECheckIn\IdentificationDocument\" />
-    <Folder Include="Images\ECheckIn\TermsOfService\" />
-    <Folder Include="Images\Meal\" />
-    <Folder Include="Images\Information\" />
-    <Folder Include="Images\Events\" />
-    <Folder Include="Images\Breakfast\" />
-    <Folder Include="Images\Gifs\" />
-    <Folder Include="Images\HotelShop\" />
-    <Folder Include="Images\Bar\" />
-    <Folder Include="Images\Notifications\" />
     <Folder Include="RequestsArchives\DoNotDisturbRequest\" />
     <Folder Include="RequestsArchives\AmenitiesRequest\" />
     <Folder Include="RequestsArchives\EarlyCheckInRequest\" />
@@ -124,7 +126,6 @@
     <Folder Include="RequestsArchives\MealRequest\" />
     <Folder Include="ViewsAssets\Fonts\" />
     <Folder Include="Services\Tablet\" />
-    <Folder Include="Images\Tablet\" />
     <Folder Include="Views\HotelServicesCostEvaluation\" />
     <Folder Include="Services\SmartRoom\" />
     <Folder Include="Views\Home\ImperialHotel\" />
@@ -142,6 +143,19 @@
     <Folder Include="Views\PlatformSelector\ImperialHotel\" />
     <Folder Include="Views\Reception\ImperialHotel\" />
     <Folder Include="Views\Stripe\ImperialHotel\" />
+    <Folder Include="Images\ImperialHotel\" />
+    <Folder Include="Images\ImperialHotel\Bar\" />
+    <Folder Include="Images\ImperialHotel\Breakfast\" />
+    <Folder Include="Images\ImperialHotel\ECheckIn\" />
+    <Folder Include="Images\ImperialHotel\Events\" />
+    <Folder Include="Images\ImperialHotel\General\" />
+    <Folder Include="Images\ImperialHotel\Gifs\" />
+    <Folder Include="Images\ImperialHotel\Hotel\" />
+    <Folder Include="Images\ImperialHotel\HotelShop\" />
+    <Folder Include="Images\ImperialHotel\Information\" />
+    <Folder Include="Images\ImperialHotel\QRCodes\" />
+    <Folder Include="Images\ImperialHotel\ServiceIcons\" />
+    <Folder Include="Images\ImperialHotel\Tablet\" />
   </ItemGroup>
 
   <ItemGroup>

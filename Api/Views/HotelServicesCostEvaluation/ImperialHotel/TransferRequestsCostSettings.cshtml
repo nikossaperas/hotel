@@ -8,11 +8,11 @@
 <html>
 <head>
     <title>Hotel Services Monitor</title>
-    <link rel="stylesheet" href="~/ViewsAssets/Styles/jquery-ui.css">
-    <link rel="stylesheet" href="~/ViewsAssets/Styles/font-awesome.min.css">
-    <link rel="stylesheet" href="~/ViewsAssets/Styles/transferrequestscostsettings.css">
-    <link rel="stylesheet" href="~/ViewsAssets/Styles/snackbar.css">
-    <link rel="stylesheet" href="~/ViewsAssets/Styles/spinner.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/@(ViewBag.hotelName)/jquery-ui.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/@(ViewBag.hotelName)/font-awesome.min.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/@(ViewBag.hotelName)/transferrequestscostsettings.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/@(ViewBag.hotelName)/snackbar.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/@(ViewBag.hotelName)/spinner.css">
 
     <style>
         .fontawasomeicon {
@@ -32,7 +32,7 @@
     <div class="bodytablewrapper">
 
         <button id="backbutton" class="roundbutton backbuttonposition">
-            <img src="../../Images/ServiceIcons/ic_back.svg" alt="Details" width="30" height="30">
+            <img src="../../Images/@(ViewBag.hotelName)/ServiceIcons/ic_back.svg" alt="Details" width="30" height="30">
         </button>
 
         <div id="tabs">
@@ -127,12 +127,12 @@
     </div>
 
     <script src="https://maps.googleapis.com/maps/api/js?key=@ViewBag.GoogleMapsAPIKey"></script>
-    <script src="~/ViewsAssets/Scripts/common.js"></script>
-    <script src="~/ViewsAssets/Scripts/jquery.min.js"></script>
-    <script src="~/ViewsAssets/Scripts/js.cookie.min.js"></script>
-    <script src="~/ViewsAssets/Scripts/jquery-ui.js"></script>
-    <script src="~/ViewsAssets/Scripts/transferrequestscostsettings.js"></script>
-    <script src="~/ViewsAssets/Scripts/snackbar.js"></script>
-    <script src="~/ViewsAssets/Scripts/common.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/common.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/jquery.min.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/js.cookie.min.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/jquery-ui.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/transferrequestscostsettings.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/snackbar.js"></script>
+    <script src="~/ViewsAssets/Scripts/@(ViewBag.hotelName)/common.js"></script>
 </body>
 </html>
