@@ -27,7 +27,7 @@ namespace Api.Services.Notifications
             {
                 int count;
 
-                using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+                using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
                 {
                     await connection.OpenAsync();
 
@@ -52,7 +52,7 @@ namespace Api.Services.Notifications
         {
             try
             {
-                using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+                using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
                 {
                     await connection.OpenAsync();
 
@@ -75,7 +75,7 @@ namespace Api.Services.Notifications
         {
             try
             {
-                using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+                using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
                 {
                     await connection.OpenAsync();
 
@@ -100,7 +100,7 @@ namespace Api.Services.Notifications
             {
                 int count;
 
-                using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+                using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
                 {
                     await connection.OpenAsync();
 

@@ -68,7 +68,7 @@ function SubmitForReservationCodeClear() {
 function GetQRCode() {
 
 	$("#ReservatinoCodeLabel").text('');
-	$("#ReservatinoCodeImage").attr("src", ("/Images/ImperialaHotel/QRCodes/QRCodeTemplate.svg"));
+	$("#ReservatinoCodeImage").attr("src", ("/Images/ImperialHotel/QRCodes/QRCodeTemplate.svg"));
 	$("#RetReservationCodeFormPrint").hide();
 
 	var createReservationCodeModel = {

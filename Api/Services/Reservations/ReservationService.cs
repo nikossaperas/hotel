@@ -175,13 +175,13 @@ namespace Api.Services.Reservations
         {
             IEnumerable<Reservation> comletedReservationsWithUnsentMail = await GetPMSCompletedReservationsWithUnSentMail();
 
-            int daysoffset = this.ApiConfiguration.Settings.PmsSettings.SendEmailBeforeCheckInDays;
+            int daysoffset = this.GetApiConfiguration().Settings.PmsSettings.SendEmailBeforeCheckInDays;
 
             foreach (Reservation reservation in comletedReservationsWithUnsentMail.OrderBy(r => r.CheckInDate))
             {
                 string recepientMail = reservation.EMail;
-                if (!this.ApiConfiguration.Settings.PmsSettings.SendEmailsEnabled)
-                    recepientMail = this.ApiConfiguration.Settings.PmsSettings.SendEmailMock;
+                if (!this.GetApiConfiguration().Settings.PmsSettings.SendEmailsEnabled)
+                    recepientMail = this.GetApiConfiguration().Settings.PmsSettings.SendEmailMock;
 
                 if ((reservation.CheckInDate.Date >= Utils.GetCurrentLocalDateTime().Date) &&
                      ((reservation.CheckInDate.Date - Utils.GetCurrentLocalDateTime().Date).TotalDays == daysoffset))
@@ -203,7 +203,7 @@ namespace Api.Services.Reservations
                 return await Task.FromResult(false);
             else
             {
-                using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+                using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
                 {
                     await connection.OpenAsync();
 
@@ -221,7 +221,7 @@ namespace Api.Services.Reservations
 
         private async Task UpdateLastProcessedPMSReservationId(string newlastProcessedPMSReservationId)
         {
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
             {
                 await connection.OpenAsync();
 
@@ -241,7 +241,7 @@ namespace Api.Services.Reservations
             {
                 string lastProcessedPMSReservationId;
 
-                using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+                using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
                 {
                     await connection.OpenAsync();
                     string sqlStatement = @"Select LastProcessedRecordId from PMSReservationsState";
@@ -259,7 +259,7 @@ namespace Api.Services.Reservations
 
         private async Task AssignRoomNumberToReservation(Reservation reservation)
         {
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
             {
                 await connection.OpenAsync();
 
@@ -271,7 +271,7 @@ namespace Api.Services.Reservations
 
         private async Task AddReservation(Reservation reservation)
         {
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
             {
                 await connection.OpenAsync();
 
@@ -288,7 +288,7 @@ namespace Api.Services.Reservations
         {
             try
             {
-                using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+                using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
                 {
                     ClientInstallation clientInstallation = await connection.QueryFirstOrDefaultAsync<ClientInstallation>("select top 1 * from ClientsInstallationIds where ReservationCode=@ReservationCode AND InstallationId=@InstallationId", new { @ReservationCode = reservationCode, @InstallationId = installationId });
                     if (clientInstallation == null)
@@ -313,7 +313,7 @@ namespace Api.Services.Reservations
         {
             try
             {
-                using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+                using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
                 {
                     await connection.ExecuteAsync("Delete ClientsECheckInKeys Where ReservationCode = @ReservationCode",
                     new
@@ -330,7 +330,7 @@ namespace Api.Services.Reservations
 
             try
             {
-                using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+                using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
                 {
                     await connection.ExecuteAsync("Insert Into ClientsECheckInKeys (ReservationCode, ECheckInIdentificationDocumentKey, ECheckInTermsOfServiceDocumentKey) values (@ReservationCode,@ECheckInIdentificationDocumentKey,@ECheckInTermsOfServiceDocumentKey)",
                     new
@@ -352,7 +352,7 @@ namespace Api.Services.Reservations
         {
             Reservation reservation = null;
 
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
             {
                 await connection.OpenAsync();
 
@@ -381,10 +381,10 @@ namespace Api.Services.Reservations
 
             Authorization authorizationModel = new Authorization
             {
-                ServerAPIToken = this.ApiConfiguration.Settings.ApiSettings.ServerApiToken,
-                FirebaseUserEmail = this.ApiConfiguration.Settings.FirebaseSettings.AuthEmail,
-                FirebaseUserPassword = this.ApiConfiguration.Settings.FirebaseSettings.AuthPassword,
-                StripePublicToken = this.ApiConfiguration.Settings.StripeSettings.StripePublicToken,
+                ServerAPIToken = this.GetApiConfiguration().Settings.ApiSettings.ServerApiToken,
+                FirebaseUserEmail = this.GetApiConfiguration().Settings.FirebaseSettings.AuthEmail,
+                FirebaseUserPassword = this.GetApiConfiguration().Settings.FirebaseSettings.AuthPassword,
+                StripePublicToken = this.GetApiConfiguration().Settings.StripeSettings.StripePublicToken,
                 CheckinDate = reservation.CheckInDate.ToString(Utils.DateFormatString),
                 CheckoutDate = reservation.CheckOutDate.ToString(Utils.DateFormatString),
                 RoomNumber = reservation.RoomNumber
@@ -410,7 +410,7 @@ namespace Api.Services.Reservations
         {
             IEnumerable<Reservation> reservations = new List<Reservation>();
 
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
             {
                 await connection.OpenAsync();
 
@@ -428,7 +428,7 @@ namespace Api.Services.Reservations
         {
             IEnumerable<Reservation> reservations = new List<Reservation>();
 
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
             {
                 await connection.OpenAsync();
 
@@ -446,7 +446,7 @@ namespace Api.Services.Reservations
         {
             IEnumerable<Reservation> reservations = new List<Reservation>();
 
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
             {
                 await connection.OpenAsync();
 
@@ -462,7 +462,7 @@ namespace Api.Services.Reservations
         {
             IEnumerable<Reservation> reservations = new List<Reservation>();
 
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
             {
                 await connection.OpenAsync();
 
@@ -476,7 +476,7 @@ namespace Api.Services.Reservations
 
         private async Task<bool> UpdateEmailSent(string reservationCode)
         {
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
             {
                 await connection.OpenAsync();
 
@@ -495,7 +495,7 @@ namespace Api.Services.Reservations
         {
             IEnumerable<Reservation> reservations = new List<Reservation>();
 
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
             {
                 await connection.OpenAsync();
 
@@ -513,7 +513,7 @@ namespace Api.Services.Reservations
         {
             IEnumerable<Reservation> reservations = new List<Reservation>();
 
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
             {
                 await connection.OpenAsync();
 
@@ -531,7 +531,7 @@ namespace Api.Services.Reservations
         {
             IEnumerable<ClientInstallation> clientInstallations = new List<ClientInstallation>();
 
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
             {
                 await connection.OpenAsync();
 
@@ -549,7 +549,7 @@ namespace Api.Services.Reservations
         {
             byte[] identificationDocumentEncryptionKey;
 
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
             {
                 await connection.OpenAsync();
 
@@ -567,7 +567,7 @@ namespace Api.Services.Reservations
         {
             byte[] termsOfServiceEncryptionKey;
 
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
             {
                 await connection.OpenAsync();
 
@@ -583,7 +583,7 @@ namespace Api.Services.Reservations
 
         public async Task DeleteClientECheckInKeys(string reservationCode)
         {
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
             {
                 await connection.OpenAsync();
 
@@ -636,7 +636,7 @@ namespace Api.Services.Reservations
 
                 DateTime currentDate = (Utils.GetCurrentLocalDateTime()).Date;
 
-                using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+                using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
                 {
                     await connection.OpenAsync();
 
@@ -662,7 +662,7 @@ namespace Api.Services.Reservations
             {
                 IEnumerable<Reservation> reservations = new List<Reservation>();
 
-                using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+                using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
                 {
                     await connection.OpenAsync();
 

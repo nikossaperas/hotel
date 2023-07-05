@@ -141,7 +141,7 @@ namespace Api.Services.HotelServices
                     DateTime requestDate = Utils.GetDateFromUnixTimeMilliseconds(request.RequestTime);
                     DateTime currentDate = Utils.GetCurrentLocalDateTime();
 
-                    int requestMadebBeforeMinutes = this.ApiConfiguration.Settings.ApiSettings.AutoDeclineServiceRequestsJobSettings.RequestMadeBeforeMinutes;
+                    int requestMadebBeforeMinutes = this.GetApiConfiguration().Settings.ApiSettings.AutoDeclineServiceRequestsJobSettings.RequestMadeBeforeMinutes;
                     if (requestDate.Date == currentDate.Date && (currentDate - requestDate).TotalMinutes>=requestMadebBeforeMinutes)
                     {
                         await UpdateBasicServiceRequestStatus(hotelServiceType, request.Key, (int)Enums.BasicServiceRequestsStatus.Declined, "NaN", null, false);
@@ -153,7 +153,7 @@ namespace Api.Services.HotelServices
         public async Task AutoDeclineServiceRequests()
         {
             DateTime currentDate = Utils.GetCurrentLocalDateTime();
-            int requestMadebBeforeMinutes = this.ApiConfiguration.Settings.ApiSettings.AutoDeclineServiceRequestsJobSettings.RequestMadeBeforeMinutes;
+            int requestMadebBeforeMinutes = this.GetApiConfiguration().Settings.ApiSettings.AutoDeclineServiceRequestsJobSettings.RequestMadeBeforeMinutes;
 
             List<string> services = new List<string> {                
                 Enums.RoomServices.Meal.ToString(),

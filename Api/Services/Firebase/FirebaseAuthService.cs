@@ -49,7 +49,7 @@ namespace Api.Services.Firebase
         {
             try
             {
-                UserRecord firebaseUser = await FirebaseAuth.DefaultInstance.GetUserByEmailAsync(this.ApiConfiguration.Settings.FirebaseSettings.AuthEmail);
+                UserRecord firebaseUser = await FirebaseAuth.DefaultInstance.GetUserByEmailAsync(this.GetApiConfiguration().Settings.FirebaseSettings.AuthEmail);
                 FirebaseToken firebaseReceivedToken = await FirebaseAuth.DefaultInstance.VerifyIdTokenAsync(receivedToken);
 
                 return firebaseUser.Uid == firebaseReceivedToken.Uid;
@@ -65,7 +65,7 @@ namespace Api.Services.Firebase
         {
             try
             {
-                UserRecord firebaseAuthUser = await FirebaseAuth.DefaultInstance.GetUserByEmailAsync(this.ApiConfiguration.Settings.FirebaseSettings.AuthEmail);
+                UserRecord firebaseAuthUser = await FirebaseAuth.DefaultInstance.GetUserByEmailAsync(this.GetApiConfiguration().Settings.FirebaseSettings.AuthEmail);
 
                 string customToken = await FirebaseAuth.DefaultInstance.CreateCustomTokenAsync(firebaseAuthUser.Uid);
 

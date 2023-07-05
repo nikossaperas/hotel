@@ -39,6 +39,7 @@ using Framework.Common;
 using Framework.Helpers;
 using Api.Configuration;
 using Microsoft.Extensions.Configuration;
+using Microsoft.AspNetCore.Identity;
 
 namespace Api
 {
@@ -194,6 +195,12 @@ namespace Api
                 .WithProperty("TenantName", _tenant.Name)
                 .InstancePerDependency();
 
+            //builder.RegisterType<IdentityService<ImperialHotelIdentityUser, ImperialHotelIdentityRole>>().As<IIdentityService>()
+            builder.RegisterType<IdentityService<ImperialHotelIdentityUser, ImperialHotelIdentityRole>>()
+                .Named<IIdentityService>(_tenant.Name)
+                .WithProperty("TenantName", _tenant.Name)
+                .InstancePerLifetimeScope();
+
             #endregion
 
             #region Instance Per LifetimeScope
@@ -281,14 +288,12 @@ namespace Api
 
         protected override void Load(ContainerBuilder builder)
         {
-            #warning Add all Tenants
+#warning Add all Tenants
             builder.RegisterType<ImperialHotelConstants>().Keyed<IConstants>(Enums.Hotel.ImperialHotel).SingleInstance();
             builder.RegisterType<ImperialHotelUrls>().Keyed<IUrls>(Enums.Hotel.ImperialHotel).SingleInstance();
 
             var implerialHotelSettings = _configuration.GetSection($"{Enums.Hotel.ImperialHotel}Settings").Get<ImperialHotelSettings>();
             builder.RegisterInstance<ImperialHotelSettings>(implerialHotelSettings).Keyed<ISettings>(Enums.Hotel.ImperialHotel).SingleInstance();
-
-            builder.RegisterType<IdentityService<ImperialHotelIdentityUser,ImperialHotelIdentityRole>>().Keyed<IIdentityService>(Enums.Hotel.ImperialHotel).InstancePerLifetimeScope();
         }
     }
 }

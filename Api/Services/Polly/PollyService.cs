@@ -154,7 +154,7 @@ namespace Api.Services.Polly
                 .WaitAndRetryForeverAsync(
                 (retryAttempt, context) =>
                 {
-                    double calculatedSeconds = (ApiConfiguration.Settings.ApiSettings.PollyMaxRetryDurationInSecondsArray.Length > retryAttempt - 1) ? ApiConfiguration.Settings.ApiSettings.PollyMaxRetryDurationInSecondsArray[retryAttempt - 1] : ApiConfiguration.Settings.ApiSettings.PollyMaxRetryDurationInSecondsArray.ToList().Last();
+                    double calculatedSeconds = (GetApiConfiguration().Settings.ApiSettings.PollyMaxRetryDurationInSecondsArray.Length > retryAttempt - 1) ? GetApiConfiguration().Settings.ApiSettings.PollyMaxRetryDurationInSecondsArray[retryAttempt - 1] : GetApiConfiguration().Settings.ApiSettings.PollyMaxRetryDurationInSecondsArray.ToList().Last();
 
                     TimeSpan timeSpan = TimeSpan.FromSeconds(calculatedSeconds);
 
@@ -163,7 +163,7 @@ namespace Api.Services.Polly
                 async (exception, retryAttempt, timeSpan, context) =>
                 {
                     Logger.LogError($"{context.PolicyKey} at {context.OperationKey}: execution retry after {timeSpan.TotalSeconds} seconds. Task error: {exception}.");
-                    if (retryAttempt == ApiConfiguration.Settings.ApiSettings.PollyRetryCount)
+                    if (retryAttempt == GetApiConfiguration().Settings.ApiSettings.PollyRetryCount)
                     {
                         await SendEmail(exception, timeSpan, retryAttempt);
                     }

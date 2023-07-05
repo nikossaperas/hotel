@@ -114,7 +114,7 @@ namespace Api.Services.Stripe
 					ReturnUrl = $"http://{this.HotelServicesConfigurationService.GetHotelConstants().ApplicationDomain}/Checkouts/ReturnURLHandler/" + requestKey + "/" + requestType
 				};
 
-				StripeConfiguration.ApiKey = this.ApiConfiguration.Settings.StripeSettings.StripePrivateToken;
+				StripeConfiguration.ApiKey = this.GetApiConfiguration().Settings.StripeSettings.StripePrivateToken;
 				PaymentIntentService stripeService = new PaymentIntentService();
 
 				PaymentIntent intent = null;
@@ -123,7 +123,7 @@ namespace Api.Services.Stripe
 				{
 					intent = await stripeService.CreateAsync(paymentIntentCreateOptions);
 
-				}, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
+				}, this.GetApiConfiguration().Settings.ApiSettings.PollyRetryCount, () =>
 				{
 					intent = null;
 					return null;
@@ -160,7 +160,7 @@ namespace Api.Services.Stripe
 				if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(paymentId))
 					return;
 
-				StripeConfiguration.ApiKey = this.ApiConfiguration.Settings.StripeSettings.StripePrivateToken;
+				StripeConfiguration.ApiKey = this.GetApiConfiguration().Settings.StripeSettings.StripePrivateToken;
 				PaymentIntentService stripeService = new PaymentIntentService();
 
 				PaymentIntent paymentIntent = await stripeService.GetAsync(paymentId);
@@ -197,7 +197,7 @@ namespace Api.Services.Stripe
 				int UpdatedStatus = -1;
 				string redirectURL = "";
 
-				StripeConfiguration.ApiKey = this.ApiConfiguration.Settings.StripeSettings.StripePrivateToken;
+				StripeConfiguration.ApiKey = this.GetApiConfiguration().Settings.StripeSettings.StripePrivateToken;
 				PaymentIntentService paymentService = new PaymentIntentService();
 				PaymentIntent paymentIntent = null;
 
@@ -212,7 +212,7 @@ namespace Api.Services.Stripe
 						throw new Exception();
 					}
 
-				}, this.ApiConfiguration.Settings.ApiSettings.PollyRetryDurationInMinutes,
+				}, this.GetApiConfiguration().Settings.ApiSettings.PollyRetryDurationInMinutes,
 				onFailure: () =>
 				{
 					paymentIntent = null;

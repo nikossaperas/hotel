@@ -324,7 +324,7 @@ namespace Api.Services.Breakfast
 
         private async Task UpdateBreakfastMenuToDatabase(BreakfastMenu model)
         {
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
             {
                 await connection.ExecuteAsync("Update Data " +
                         "SET Value = @Value" +
@@ -343,7 +343,7 @@ namespace Api.Services.Breakfast
             {
                 BreakfastMenu breakfastMenu;
 
-                using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+                using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
                 {
                     await connection.OpenAsync();
 

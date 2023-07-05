@@ -33,9 +33,9 @@ namespace Api.Services.Mailer
 
                     IHttpRequestService httpRequestService = childLifeTimeScope.Resolve<IHttpRequestService>();
 
-                    return await httpRequestService.PostJsonAsyncWithBearerToken(this.ApiConfiguration.Settings.SendGridSettings.PostUrl,
+                    return await httpRequestService.PostJsonAsyncWithBearerToken(this.GetApiConfiguration().Settings.SendGridSettings.PostUrl,
                         mailJsonToSend,
-                        authenticationBearerToken: this.ApiConfiguration.Settings.SendGridSettings.ApiKey);
+                        authenticationBearerToken: this.GetApiConfiguration().Settings.SendGridSettings.ApiKey);
                 }
             }
             catch (Exception ex)
@@ -50,7 +50,7 @@ namespace Api.Services.Mailer
         {
             try
             {
-                SendGridClient sendGridClient = new SendGridClient(this.ApiConfiguration.Settings.SendGridSettings.ApiKey);
+                SendGridClient sendGridClient = new SendGridClient(this.GetApiConfiguration().Settings.SendGridSettings.ApiKey);
                 SendGridMessage sendGridMessage = MailHelper.CreateSingleEmail(new EmailAddress(from), new EmailAddress(to), subject, body, "");
 
                 foreach (Tuple<string, byte[]> fileTuple in files)
@@ -74,7 +74,7 @@ namespace Api.Services.Mailer
 
         public string GetAdministratorEmail()
         {
-            return this.ApiConfiguration.Settings.ApiSettings.AdministratorEmail;
+            return this.GetApiConfiguration().Settings.ApiSettings.AdministratorEmail;
         }
     }
 }

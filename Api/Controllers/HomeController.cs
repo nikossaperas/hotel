@@ -1,12 +1,7 @@
-﻿using Api.Configuration;
-using Api.Interfaces;
-using Autofac;
-using Autofac.Multitenant;
-using Framework.Common;
+﻿using Api.Interfaces;
 using Framework.Helpers;
 using Framework.Models;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;

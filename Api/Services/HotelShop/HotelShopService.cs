@@ -49,7 +49,7 @@ namespace Api.Services.HotelShop
 			{
 				HotelShopProducts hotelShopProducts;
 
-				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
 				{
 					await connection.OpenAsync();
 

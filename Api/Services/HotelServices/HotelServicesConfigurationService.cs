@@ -27,10 +27,10 @@ namespace Api.Services.HotelServices
         private IStringLocalizer<HotelController> Localizer { get; set; }
         private IWebHostEnvironment WebHostEnvironment { get; set; }
 
-        public HotelServicesConfigurationService(IStringLocalizer<HotelController> localizer, IWebHostEnvironment webHostEnvironment, IInMemoryCache<HotelConfiguration> hotelConfigurationCache, ILogger<HotelServicesConfigurationService> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex, IIndex<Enums.Hotel, IIdentityService> identityService) : base(constantsIndex, urlsIndex, settingsIndex, identityService)
+        public HotelServicesConfigurationService(IStringLocalizer<HotelController> localizer, IWebHostEnvironment webHostEnvironment, IInMemoryCache<HotelConfiguration> hotelConfigurationCache, ILogger<HotelServicesConfigurationService> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex) : base(constantsIndex, urlsIndex, settingsIndex)
         {
             this.HotelConfigurationCache = (HotelConfigurationCache)hotelConfigurationCache;
-            WebHostEnvironment = webHostEnvironment;
+            this.WebHostEnvironment = webHostEnvironment;
             this.Localizer = localizer;
             this.Logger = logger;
         }
@@ -41,7 +41,7 @@ namespace Api.Services.HotelServices
             {
                 bool isRealTimeService;
 
-                using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+                using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
                 {
                     await connection.OpenAsync();
 
@@ -65,7 +65,7 @@ namespace Api.Services.HotelServices
             {
                 int? serviceRequestLimit;
 
-                using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+                using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
                 {
                     await connection.OpenAsync();
 
@@ -211,7 +211,7 @@ namespace Api.Services.HotelServices
             {
                 List<SunbedConfiguration> sunbeds;
 
-                using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+                using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
                 {
                     await connection.OpenAsync();
                     string sqlStatement = @"Select * from SunbedsConfiguration;";
@@ -266,7 +266,7 @@ namespace Api.Services.HotelServices
 
         public ApiConfiguration GetHotelApiConfiguration()
         {
-            return this.ApiConfiguration;
+            return this.GetApiConfiguration();
         }
 
         public IConstants GetHotelConstants()

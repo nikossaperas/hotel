@@ -2,8 +2,6 @@
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 using Api.Interfaces;
-using System.Linq;
-using Framework.Models;
 using Microsoft.AspNetCore.Http;
 
 namespace Api.Controllers
@@ -24,7 +22,6 @@ namespace Api.Controllers
         {
             try
             {
-                //TODO: Fix the path
                 byte[] image = await TabletService.GetTabletImage(roomCode);
 
                 return File(image, "image/png", $"{roomCode}.png");

@@ -65,7 +65,7 @@ namespace Api.Services.Bar
 			{
 				BarProducts barProducts;
 
-				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
 				{
 					await connection.OpenAsync();
 
@@ -190,7 +190,7 @@ namespace Api.Services.Bar
 
 		private async Task UpdateBarProductsToDatabase(BarProducts model)
 		{
-			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
 			{
 				await connection.ExecuteAsync("Update Data " +
 						"SET Value = @Value" +

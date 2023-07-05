@@ -3,15 +3,12 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Api.Interfaces;
-using Api.Services.Reservations;
 using Autofac.Features.Indexed;
 using Framework.Common;
 using Framework.Interfaces;
 using Framework.Models;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.Extensions.Logging;
-using SixLabors.ImageSharp;
 
 namespace Api.Services.Tablet
 {

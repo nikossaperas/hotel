@@ -60,10 +60,10 @@ namespace Api.Services.Partners
 
 				Authorization authorizationResponse = new Authorization
 				{
-					ServerAPIToken = this.ApiConfiguration.Settings.ApiSettings.ServerApiToken,
-					PartnerToken = this.ApiConfiguration.Settings.ApiSettings.PartnerToken,
-					FirebaseUserEmail = this.ApiConfiguration.Settings.FirebaseSettings.AuthEmail,
-					FirebaseUserPassword = this.ApiConfiguration.Settings.FirebaseSettings.AuthPassword,
+					ServerAPIToken = this.GetApiConfiguration().Settings.ApiSettings.ServerApiToken,
+					PartnerToken = this.GetApiConfiguration().Settings.ApiSettings.PartnerToken,
+					FirebaseUserEmail = this.GetApiConfiguration().Settings.FirebaseSettings.AuthEmail,
+					FirebaseUserPassword = this.GetApiConfiguration().Settings.FirebaseSettings.AuthPassword,
 					Role = ((Enums.Role)partner.Role).ToString()
 				};
 
@@ -170,7 +170,7 @@ namespace Api.Services.Partners
 
 		public async Task SendServiceRequestNotification(string serviceType, string key)
 		{
-			if (this.ApiConfiguration.Settings.ApiSettings.PartnerNotificationsJobSettings.Enabled)
+			if (this.GetApiConfiguration().Settings.ApiSettings.PartnerNotificationsJobSettings.Enabled)
 			{
 				await StoreServiceRequestNotfication(serviceType, key);
 			}
@@ -256,7 +256,7 @@ namespace Api.Services.Partners
 		{
 			try
 			{
-				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
 				{
 					await connection.OpenAsync();
 
@@ -281,7 +281,7 @@ namespace Api.Services.Partners
 		{
 			try
 			{
-				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
 				{
 					await connection.OpenAsync();
 					return await connection.QueryAsync<PartnerNotification>("select Id,ServiceType,Key,Status from PartnerNotifications where Status = @Status", new { @Status = status.ToString() });
@@ -298,7 +298,7 @@ namespace Api.Services.Partners
 		{
 			try
 			{
-				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
 				{
 					await connection.OpenAsync();
 
@@ -323,7 +323,7 @@ namespace Api.Services.Partners
 			{
 				Installation userInstallation;
 
-				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
 				{
 					userInstallation = await connection.QueryFirstOrDefaultAsync<Installation>("select top 1 * from InstallationIds where UserId = @UserId", new { @UserId = userId });
 				}
@@ -341,7 +341,7 @@ namespace Api.Services.Partners
 		{
 			try
 			{
-				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
 				{
 					await connection.ExecuteAsync("insert into InstallationIds (UserId, InstallationId) " +
 												  "values (@UserId,@InstallationId) ",
@@ -363,7 +363,7 @@ namespace Api.Services.Partners
 		{
 			try
 			{
-				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
 				{
 					await connection.ExecuteAsync("Update InstallationIds " +
 											  "SET InstallationId = @InstallationId " +
@@ -395,7 +395,7 @@ namespace Api.Services.Partners
 
 				InstallationIdEntry installationIdEntry;
 
-				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
 				{
 					await connection.OpenAsync();
 

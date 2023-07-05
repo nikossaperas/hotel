@@ -25,7 +25,7 @@ namespace Api.Controllers
             string tenantBasedPath;
 
             if (string.IsNullOrEmpty(viewName))
-                tenantBasedPath = $"{(string)ViewBag.hotelName}/{base.ControllerContext.ActionDescriptor.ControllerName}";
+                tenantBasedPath = $"{(string)ViewBag.hotelName}/{base.ControllerContext.ActionDescriptor.ActionName}";
             else
                 tenantBasedPath = $"{(string)ViewBag.hotelName}/{viewName}";
 

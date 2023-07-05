@@ -30,7 +30,7 @@ namespace Api.Services.Complaints
         {
             try
             {
-                using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+                using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
                 {
                     await connection.OpenAsync();
 
@@ -61,7 +61,7 @@ namespace Api.Services.Complaints
 
                 IEnumerable<Complaint> complaints = new List<Complaint>();
 
-                using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+                using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
                 {
                     await connection.OpenAsync();
 
@@ -84,7 +84,7 @@ namespace Api.Services.Complaints
         {
             try
             {
-                using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+                using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
                 {
                     await connection.OpenAsync();
 
@@ -132,7 +132,7 @@ namespace Api.Services.Complaints
         private async Task ReplyToComplaint(ComplaintResponse complaintResponse)
         {
             string installationId;
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
             {
                 await connection.OpenAsync();
 
@@ -157,7 +157,7 @@ namespace Api.Services.Complaints
 
         private async Task IgnoreComplaint(ComplaintResponse complaintResponse)
         {
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
             {
                 await connection.OpenAsync();
 

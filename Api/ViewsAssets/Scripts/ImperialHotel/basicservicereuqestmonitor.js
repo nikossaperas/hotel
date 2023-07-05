@@ -480,7 +480,7 @@ function IsOperationInProgressForServiceRequest(serviceRequestId) {
 function UpdateBasicServiceRequestStatus(spinnerId, serviceRequestId, serviceRequestKey, newStatus) {
     try {
 
-        var updateBasicRequestStatusUrl = "/HotelServicesAdministration/UpdateStatus/BasicService/" + window.BasicServiceRequestsMonitorHelpers.GetRequestType() + "/" + serviceRequestKey + "/" + newStatus + "/" + "NaN";
+        var updateBasicRequestStatusUrl = "/ImperialHotel/HotelServicesAdministration/UpdateStatus/BasicService/" + window.BasicServiceRequestsMonitorHelpers.GetRequestType() + "/" + serviceRequestKey + "/" + newStatus + "/" + "NaN";
 
         $.ajax({
             url: updateBasicRequestStatusUrl,
@@ -524,7 +524,7 @@ function UpdateBasicServiceRequestStatus(spinnerId, serviceRequestId, serviceReq
 function GetCustomTokenAndAuthorizeFirebase() {
 
     $.ajax({
-        url: "/HotelServicesAdministration/GetFirebaseCustomToken",
+        url: "/ImperialHotel/HotelServicesAdministration/GetFirebaseCustomToken",
         cache: false,
         type: "get",
         contentType: "application/json",

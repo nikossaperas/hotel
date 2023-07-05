@@ -32,8 +32,7 @@ namespace Api.Controllers
         {
             return StatusCode(StatusCodes.Status401Unauthorized);
         }
-
-        //TODO: Add the tenant name on the file paths!
+        
         //http://localhost:65195/HouseImages/Landscape_Anthos_1/100/1200/800
         [Route("HouseImages/{imageName}/{quality}/{width}/{height}")]
         [HttpGet]

@@ -7,7 +7,7 @@ using System.Collections.Generic;
 namespace Api.Interfaces
 {
 	public interface IIdentityService
-	{
+    {
 		Task Init();
 
 		Task<IdentityResult> CreateRole(string roleName);

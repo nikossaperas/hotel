@@ -1,5 +1,4 @@
-﻿using Api.Configuration;
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -41,18 +40,18 @@ namespace Api.Services.Identity
             {
                 await CreateAllRoles();
 
-                IdentityUser administrationUser = await this.UserManager.FindByEmailAsync(ApiConfiguration.Settings.ApiSettings.AdministratorEmail);
+                IdentityUser administrationUser = await this.UserManager.FindByEmailAsync(GetApiConfiguration().Settings.ApiSettings.AdministratorEmail);
 
                 if (administrationUser != null)
                     return;
 
-                IdentityUser newAdministratorUser = new IdentityUser { UserName = ApiConfiguration.Settings.ApiSettings.AdministratorEmail, Email = ApiConfiguration.Settings.ApiSettings.AdministratorEmail, EmailConfirmed = true };
-                IdentityResult newAdministratorUserCreationResult = await UserManager.CreateAsync((IdentityUserType)newAdministratorUser, ApiConfiguration.Settings.ApiSettings.AdministratorPassword);
+                IdentityUser newAdministratorUser = new IdentityUser { UserName = GetApiConfiguration().Settings.ApiSettings.AdministratorEmail, Email = GetApiConfiguration().Settings.ApiSettings.AdministratorEmail, EmailConfirmed = true };
+                IdentityResult newAdministratorUserCreationResult = await UserManager.CreateAsync((IdentityUserType)newAdministratorUser, GetApiConfiguration().Settings.ApiSettings.AdministratorPassword);
 
                 if (!newAdministratorUserCreationResult.Succeeded)
                     throw new Exception("Administrator User Creation Failed");
 
-                IdentityResult AddAdministratorUserToRoleResult = await this.UserManager.AddToRoleAsync(await this.UserManager.FindByEmailAsync(ApiConfiguration.Settings.ApiSettings.AdministratorEmail), "Administrator");
+                IdentityResult AddAdministratorUserToRoleResult = await this.UserManager.AddToRoleAsync(await this.UserManager.FindByEmailAsync(GetApiConfiguration().Settings.ApiSettings.AdministratorEmail), "Administrator");
 
                 if (!AddAdministratorUserToRoleResult.Succeeded)
                     throw new Exception("Add Administrator User to Administration Role Failed");
@@ -125,7 +124,7 @@ namespace Api.Services.Identity
                 if (singInResult.Succeeded)
                 {
                     string loginId = this.KeyGenerator.GetUniqueId();
-                    result = new ReceptionLogInResponse { ErrorMessage = string.Empty, PartnerToken = this.ApiConfiguration.Settings.ApiSettings.PartnerToken, Success = true };
+                    result = new ReceptionLogInResponse { ErrorMessage = string.Empty, PartnerToken = this.GetApiConfiguration().Settings.ApiSettings.PartnerToken, Success = true };
                 }
                 else
                 {

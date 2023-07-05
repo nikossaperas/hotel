@@ -161,7 +161,7 @@ namespace Api.Services.Quartz
         {
             await RemoveCDNImageCacheScheduleFromQuartz();
 
-            int minutes = this.ApiConfiguration.Settings.ApiSettings.CDNImageCacheJobSettings.Minutes;
+            int minutes = this.GetApiConfiguration().Settings.ApiSettings.CDNImageCacheJobSettings.Minutes;
 
             DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime();
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local).AddMinutes(1);
@@ -191,8 +191,8 @@ namespace Api.Services.Quartz
         {
             await RemoveEventsNotificationsScheduleFromQuartz();
 
-            int hour = this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsJobSettings.Hour;
-            int minutes = this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsJobSettings.Minutes;
+            int hour = this.GetApiConfiguration().Settings.ApiSettings.EventsNotificationsJobSettings.Hour;
+            int minutes = this.GetApiConfiguration().Settings.ApiSettings.EventsNotificationsJobSettings.Minutes;
 
             DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
@@ -220,8 +220,8 @@ namespace Api.Services.Quartz
         {
             await RemoveWeatherNotificationsScheduleFromQuartz();
 
-            int hour = this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsJobSettings.Hour;
-            int minutes = this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsJobSettings.Minutes;
+            int hour = this.GetApiConfiguration().Settings.ApiSettings.WeatherNotificationsJobSettings.Hour;
+            int minutes = this.GetApiConfiguration().Settings.ApiSettings.WeatherNotificationsJobSettings.Minutes;
 
             DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
@@ -250,7 +250,7 @@ namespace Api.Services.Quartz
         {
             await RemoveSmartRoomLogInSessionScheduleFromQuartz();
 
-            int minutes = this.ApiConfiguration.Settings.ApiSettings.SmartRoomLoginSessionUpdateJobSettings.Minutes;
+            int minutes = this.GetApiConfiguration().Settings.ApiSettings.SmartRoomLoginSessionUpdateJobSettings.Minutes;
 
             DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime();
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local).AddMinutes(1);
@@ -293,7 +293,7 @@ namespace Api.Services.Quartz
 
             ITrigger jobTrigger = null;
 
-            string hours = this.ApiConfiguration.Settings.ApiSettings.AutoDeclineServiceRequestsJobSettings.Hours;
+            string hours = this.GetApiConfiguration().Settings.ApiSettings.AutoDeclineServiceRequestsJobSettings.Hours;
 
             if (!string.IsNullOrEmpty(hours))
             {
@@ -304,7 +304,7 @@ namespace Api.Services.Quartz
             }
             else
             {
-                int minutes = this.ApiConfiguration.Settings.ApiSettings.AutoDeclineServiceRequestsJobSettings.Minutes;
+                int minutes = this.GetApiConfiguration().Settings.ApiSettings.AutoDeclineServiceRequestsJobSettings.Minutes;
 
                 SimpleScheduleBuilder everyminutesSchedule = SimpleScheduleBuilder.Create()
                 .WithIntervalInMinutes(minutes)
@@ -329,8 +329,8 @@ namespace Api.Services.Quartz
         {
             await RemovePartnerNotificationsScheduleFromQuartz();
 
-            int hour = this.ApiConfiguration.Settings.ApiSettings.PartnerNotificationsJobSettings.Hour;
-            int minutes = this.ApiConfiguration.Settings.ApiSettings.PartnerNotificationsJobSettings.Minutes;
+            int hour = this.GetApiConfiguration().Settings.ApiSettings.PartnerNotificationsJobSettings.Hour;
+            int minutes = this.GetApiConfiguration().Settings.ApiSettings.PartnerNotificationsJobSettings.Minutes;
 
             DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
@@ -359,8 +359,8 @@ namespace Api.Services.Quartz
         {
             await RemoveWelcomeNotificationsScheduleFromQuartz();
 
-            int hour = this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsJobSettings.Hour;
-            int minutes = this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsJobSettings.Minutes;
+            int hour = this.GetApiConfiguration().Settings.ApiSettings.WelcomeNotificationsJobSettings.Hour;
+            int minutes = this.GetApiConfiguration().Settings.ApiSettings.WelcomeNotificationsJobSettings.Minutes;
 
             DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
@@ -389,8 +389,8 @@ namespace Api.Services.Quartz
         {
             await RemoveDidYouKnowNotificationsScheduleFromQuartz();
 
-            int hour = this.ApiConfiguration.Settings.ApiSettings.DidYouKnowNotificationsJobSettings.Hour;
-            int minutes = this.ApiConfiguration.Settings.ApiSettings.DidYouKnowNotificationsJobSettings.Minutes;
+            int hour = this.GetApiConfiguration().Settings.ApiSettings.DidYouKnowNotificationsJobSettings.Hour;
+            int minutes = this.GetApiConfiguration().Settings.ApiSettings.DidYouKnowNotificationsJobSettings.Minutes;
 
             DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
@@ -419,8 +419,8 @@ namespace Api.Services.Quartz
         {
             await RemoveSwimmingPoolInfoScheduleFromQuartz();
 
-            int hour = this.ApiConfiguration.Settings.ApiSettings.SwimmingPoolInfoNotificationsJobSettings.Hour;
-            int minutes = this.ApiConfiguration.Settings.ApiSettings.SwimmingPoolInfoNotificationsJobSettings.Minutes;
+            int hour = this.GetApiConfiguration().Settings.ApiSettings.SwimmingPoolInfoNotificationsJobSettings.Hour;
+            int minutes = this.GetApiConfiguration().Settings.ApiSettings.SwimmingPoolInfoNotificationsJobSettings.Minutes;
 
             DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
@@ -449,8 +449,8 @@ namespace Api.Services.Quartz
         {
             await RemoveDailyQRCodeReservationsMailToReceptionScheduleToQuartz();
 
-            int hour = this.ApiConfiguration.Settings.ApiSettings.DailyQRCodeReservationsMailToReceptionJobSettings.Hour;
-            int minutes = this.ApiConfiguration.Settings.ApiSettings.DailyQRCodeReservationsMailToReceptionJobSettings.Minutes;
+            int hour = this.GetApiConfiguration().Settings.ApiSettings.DailyQRCodeReservationsMailToReceptionJobSettings.Hour;
+            int minutes = this.GetApiConfiguration().Settings.ApiSettings.DailyQRCodeReservationsMailToReceptionJobSettings.Minutes;
 
             DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
@@ -479,8 +479,8 @@ namespace Api.Services.Quartz
         {
             await RemoveGoodbyeNotificationsScheduleFromQuartz();
 
-            int hour = this.ApiConfiguration.Settings.ApiSettings.GoodbyeNotificationsJobSettings.Hour;
-            int minutes = this.ApiConfiguration.Settings.ApiSettings.GoodbyeNotificationsJobSettings.Minutes;
+            int hour = this.GetApiConfiguration().Settings.ApiSettings.GoodbyeNotificationsJobSettings.Hour;
+            int minutes = this.GetApiConfiguration().Settings.ApiSettings.GoodbyeNotificationsJobSettings.Minutes;
 
             DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
@@ -509,8 +509,8 @@ namespace Api.Services.Quartz
         {
             await RemoveInProgressRequestsReconciliationScheduleFromQuartz();
 
-            int hour = this.ApiConfiguration.Settings.ApiSettings.InProgressRequestsReconciliationJobSettings.Hour;
-            int minutes = this.ApiConfiguration.Settings.ApiSettings.InProgressRequestsReconciliationJobSettings.Minutes;
+            int hour = this.GetApiConfiguration().Settings.ApiSettings.InProgressRequestsReconciliationJobSettings.Hour;
+            int minutes = this.GetApiConfiguration().Settings.ApiSettings.InProgressRequestsReconciliationJobSettings.Minutes;
 
             DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
@@ -539,7 +539,7 @@ namespace Api.Services.Quartz
         {
             await RemoveCreatePMSReservationsScheduleFromQuartz();
 
-            int repeatInSeconds = this.ApiConfiguration.Settings.PmsSettings.PMSReservationsSecondsInterval;
+            int repeatInSeconds = this.GetApiConfiguration().Settings.PmsSettings.PMSReservationsSecondsInterval;
 
             IJobDetail PMSReservationsJob = JobBuilder.Create<PMSReservationsJob>()
                 .WithIdentity(ScheduleConstants.PMSReservationsJobName(TenantName) + "_" + ScheduleConstants.PMSReservationsTriggerId(TenantName), ScheduleConstants.PMSReservationsGroupName(TenantName))
@@ -604,43 +604,43 @@ namespace Api.Services.Quartz
             Scheduler = await StdSchedulerFactory.GetDefaultScheduler();
             Scheduler.JobFactory = (IJobFactory)this.Factory;
 
-            if (this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsJobSettings.Enabled)
+            if (this.GetApiConfiguration().Settings.ApiSettings.EventsNotificationsJobSettings.Enabled)
                 await AddEventsNotificationsScheduleToQuartz();
 
-            if (this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsJobSettings.Enabled)
+            if (this.GetApiConfiguration().Settings.ApiSettings.WeatherNotificationsJobSettings.Enabled)
                 await AddWeatherNotificationsScheduleToQuartz();
 
-            if (this.ApiConfiguration.Settings.ApiSettings.CDNImageCacheJobSettings.Enabled)
+            if (this.GetApiConfiguration().Settings.ApiSettings.CDNImageCacheJobSettings.Enabled)
                 await AddCDNImageCacheScheduleToQuartz();
 
-            if (this.ApiConfiguration.Settings.ApiSettings.AutoDeclineServiceRequestsJobSettings.Enabled)
+            if (this.GetApiConfiguration().Settings.ApiSettings.AutoDeclineServiceRequestsJobSettings.Enabled)
                 await AddAutoDeclineServiceRequestsScheduleToQuartz();
 
-            if (this.ApiConfiguration.Settings.ApiSettings.PartnerNotificationsJobSettings.Enabled)
+            if (this.GetApiConfiguration().Settings.ApiSettings.PartnerNotificationsJobSettings.Enabled)
                 await AddPartnerNotificationsScheduleToQuartz();
 
-            if (this.ApiConfiguration.Settings.PmsSettings.PMSReservationsEnabled)
+            if (this.GetApiConfiguration().Settings.PmsSettings.PMSReservationsEnabled)
                 await AddCreatePMSReservationsScheduleToQuartz();
 
-            if (this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsJobSettings.Enabled)
+            if (this.GetApiConfiguration().Settings.ApiSettings.WelcomeNotificationsJobSettings.Enabled)
                 await AddWelcomeNotificationsScheduleToQuartz();
 
-            if (this.ApiConfiguration.Settings.ApiSettings.GoodbyeNotificationsJobSettings.Enabled)
+            if (this.GetApiConfiguration().Settings.ApiSettings.GoodbyeNotificationsJobSettings.Enabled)
                 await AddGoodbyeNotificationsScheduleToQuartz();
 
-            if (this.ApiConfiguration.Settings.ApiSettings.InProgressRequestsReconciliationJobSettings.Enabled)
+            if (this.GetApiConfiguration().Settings.ApiSettings.InProgressRequestsReconciliationJobSettings.Enabled)
                 await AddInProgressRequestsReconciliationScheduleToQuartz();
 
-            if (this.ApiConfiguration.Settings.ApiSettings.DidYouKnowNotificationsJobSettings.Enabled)
+            if (this.GetApiConfiguration().Settings.ApiSettings.DidYouKnowNotificationsJobSettings.Enabled)
                 await AddDidYouKnowScheduleToQuartz();
 
-            if (this.ApiConfiguration.Settings.ApiSettings.SwimmingPoolInfoNotificationsJobSettings.Enabled)
+            if (this.GetApiConfiguration().Settings.ApiSettings.SwimmingPoolInfoNotificationsJobSettings.Enabled)
                 await AddSwimmingPoolInfoScheduleToQuartz();
 
-            if (this.ApiConfiguration.Settings.ApiSettings.DailyQRCodeReservationsMailToReceptionJobSettings.Enabled)
+            if (this.GetApiConfiguration().Settings.ApiSettings.DailyQRCodeReservationsMailToReceptionJobSettings.Enabled)
                 await AddDailyQRCodeReservationsMailToReceptionScheduleToQuartz();
 
-            if (this.ApiConfiguration.Settings.ApiSettings.SmartRoomLoginSessionUpdateJobSettings.Enabled)
+            if (this.GetApiConfiguration().Settings.ApiSettings.SmartRoomLoginSessionUpdateJobSettings.Enabled)
                 await AddSmartRoomLogInSessionUpdateJobScheduleToQuartz();
 
             await Scheduler.Start();

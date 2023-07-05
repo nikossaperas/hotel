@@ -49,7 +49,7 @@ namespace Api.Services.HttpRequest
                         operationResult = true;
                     }
 
-                }, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
+                }, this.GetApiConfiguration().Settings.ApiSettings.PollyRetryCount, () =>
                 {
                     operationResult = false;
                     return Task.CompletedTask;
@@ -93,7 +93,7 @@ namespace Api.Services.HttpRequest
                     StreamReader reader = new StreamReader(stream);
                     operationResult = reader.ReadToEnd();
 
-                }, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
+                }, this.GetApiConfiguration().Settings.ApiSettings.PollyRetryCount, () =>
                 {
                     return Task.CompletedTask;
                 });
@@ -133,7 +133,7 @@ namespace Api.Services.HttpRequest
                         operationResult = true;
                     }
 
-                }, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
+                }, this.GetApiConfiguration().Settings.ApiSettings.PollyRetryCount, () =>
                 {
                     operationResult = false;
                     return null;
@@ -179,7 +179,7 @@ namespace Api.Services.HttpRequest
                         operationResult = true;
                     }
 
-                }, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
+                }, this.GetApiConfiguration().Settings.ApiSettings.PollyRetryCount, () =>
                 {
                     operationResult = false;
                     return Task.CompletedTask;
@@ -222,7 +222,7 @@ namespace Api.Services.HttpRequest
                         operationResult = await resultsResponse.Content.ReadAsStringAsync();
                     }
 
-                }, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
+                }, this.GetApiConfiguration().Settings.ApiSettings.PollyRetryCount, () =>
                 {
                     return Task.CompletedTask;
                 });
@@ -271,7 +271,7 @@ namespace Api.Services.HttpRequest
                         operationResult = await resultsResponse.Content.ReadAsStringAsync();
                     }
 
-                }, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
+                }, this.GetApiConfiguration().Settings.ApiSettings.PollyRetryCount, () =>
                 {
                     return Task.CompletedTask;
                 });

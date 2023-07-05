@@ -18,7 +18,7 @@ namespace Api.Services.Notifications
         private ILogger<AzureNotificationsService> Logger { get; set; }
 
         private NotificationHubClient _hub;
-        public NotificationHubClient Hub { get { return _hub ?? NotificationHubClient.CreateClientFromConnectionString(this.ApiConfiguration.Settings.AzureNotificationsHubSettings.FullSharedAccessConnectionString, this.ApiConfiguration.Settings.AzureNotificationsHubSettings.HubName); } set { _hub = value; } }
+        public NotificationHubClient Hub { get { return _hub ?? NotificationHubClient.CreateClientFromConnectionString(this.GetApiConfiguration().Settings.AzureNotificationsHubSettings.FullSharedAccessConnectionString, this.GetApiConfiguration().Settings.AzureNotificationsHubSettings.HubName); } set { _hub = value; } }
 
         public AzureNotificationsService(ILogger<AzureNotificationsService> logger, IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex)
             : base(constantsIndex, urlsIndex, settingsIndex)

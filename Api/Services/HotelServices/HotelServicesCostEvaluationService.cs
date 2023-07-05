@@ -112,14 +112,14 @@ namespace Api.Services.HotelServices
 
         public Dictionary<string,MapSquareAreaConfiguration> GetTransferRequestSquareBasedMapSettings()
         {
-            return this.ApiConfiguration.Settings.CostEvaluationSettings.TransferRequestSquareBasedMapSettings;
+            return this.GetApiConfiguration().Settings.CostEvaluationSettings.TransferRequestSquareBasedMapSettings;
         }
 
         #region Circles Based Implementation
 
         public TransferRequestCostResponse EvaluateTransferRequestCostCirclesBased(double fromLat, double fromLng, double toLat, double toLng)
         {
-            Dictionary<string, Dictionary<string, MapCircleArea>> mapAreas = this.ApiConfiguration.Settings.CostEvaluationSettings.TransferRequestCirclesBasedMapSettings;
+            Dictionary<string, Dictionary<string, MapCircleArea>> mapAreas = this.GetApiConfiguration().Settings.CostEvaluationSettings.TransferRequestCirclesBasedMapSettings;
 
             string fromArea = GetAreaForPoint(fromLat, fromLng, mapAreas);
             string toArea = GetAreaForPoint(toLat, toLng, mapAreas);
@@ -133,7 +133,7 @@ namespace Api.Services.HotelServices
 
         private string GetShowMapAreasUrlCirclesBased()
         {
-            Dictionary<string, Dictionary<string, MapCircleArea>> mapAreas = this.ApiConfiguration.Settings.CostEvaluationSettings.TransferRequestCirclesBasedMapSettings;
+            Dictionary<string, Dictionary<string, MapCircleArea>> mapAreas = this.GetApiConfiguration().Settings.CostEvaluationSettings.TransferRequestCirclesBasedMapSettings;
 
             List<string> urlCirlces = new List<string>();
             foreach (string area in mapAreas.Keys)
@@ -466,7 +466,7 @@ namespace Api.Services.HotelServices
 
         private async Task SaveMapSquareAreasToDatabase(List<MapSquareArea> mapSquareAreas)
         {
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
             {
                 await connection.ExecuteAsync("Update Data " + "SET Value = @Value" + " WHERE DataType = @DataType",
                         new
@@ -481,7 +481,7 @@ namespace Api.Services.HotelServices
         {
             List<MapSquareArea> mapSquareAreas;
 
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
             {
                 await connection.OpenAsync();
 
@@ -499,7 +499,7 @@ namespace Api.Services.HotelServices
 
         private async Task<bool> ClearMapSquareAreasPolygonsFromDatabase()
         {
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
             {
                 await connection.OpenAsync();
 
@@ -523,7 +523,7 @@ namespace Api.Services.HotelServices
         {
             List<MapAreasCostItem> transferRequestMapAreasCostConfigurationItems;
 
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
             {
                 await connection.OpenAsync();
 
@@ -541,7 +541,7 @@ namespace Api.Services.HotelServices
 
         public async Task SaveMapAreasCostsToDatabase(List<MapAreasCostItem> mapSquareAreas)
         {
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
             {
                 await connection.ExecuteAsync("Update Data " + "SET Value = @Value" + " WHERE DataType = @DataType",
                         new

@@ -55,7 +55,7 @@ namespace Api.Services.Events
 
                     //Sending tag null to include everyone!
                     await this.AzureNotificationsService.SendEventNotification(
-                        this.ApiConfiguration.Settings.NotificationResources.NotificationMessage,
+                        this.GetApiConfiguration().Settings.NotificationResources.NotificationMessage,
                         eventTakingPlaceToday.Id.ToString(),
                         null);
                 }

@@ -55,7 +55,7 @@ namespace Api.Controllers
             }
         }
 
-        [Route("Complaints/All")]
+        [Route("All")]
         [HttpGet]
         [Authorize(new[] { Enums.Role.PartnersAdministrator })]
         //[RequireHttps]

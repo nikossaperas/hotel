@@ -41,7 +41,7 @@ namespace Api.Services.ECheckIn
             {
                 //Identification Document
                 //TODO:Use Path.Combine as in the method below
-                string identificationDocumentImagePath = contentRootPath + $"\\Images\\ECheckIn\\IdentificationDocument\\{eCheckInModel.ReservationCode}.txt";
+                string identificationDocumentImagePath = contentRootPath + $"\\Images\\{TenantName}\\ECheckIn\\IdentificationDocument\\{eCheckInModel.ReservationCode}.txt";
                 if (File.Exists(identificationDocumentImagePath))
                     File.Delete(identificationDocumentImagePath);
 
@@ -49,7 +49,7 @@ namespace Api.Services.ECheckIn
 
                 //Terms Of Service
                 //TODO:Use Path.Combine
-                string termsOfServiceImagePath = contentRootPath + $"\\Images\\ECheckIn\\TermsOfService\\{eCheckInModel.ReservationCode}.txt";
+                string termsOfServiceImagePath = contentRootPath + $"\\Images\\{TenantName}\\ECheckIn\\TermsOfService\\{eCheckInModel.ReservationCode}.txt";
                 if (File.Exists(termsOfServiceImagePath))
                     File.Delete(termsOfServiceImagePath);
 
@@ -101,7 +101,7 @@ namespace Api.Services.ECheckIn
 
             try
             {
-                string termsOfServiceDocumentImagePath = contentRootPath + $"\\Images\\ECheckIn\\TermsOfService\\{reservationCode}.txt";
+                string termsOfServiceDocumentImagePath = contentRootPath + $"\\Images\\{TenantName}\\ECheckIn\\TermsOfService\\{reservationCode}.txt";
                 if (!File.Exists(termsOfServiceDocumentImagePath))
                     return null;
 
@@ -128,7 +128,7 @@ namespace Api.Services.ECheckIn
             byte[] termsOfServiceFile = await GetTermsOfServiceFile(reservationCode);
             eCheckInFiles.Add(new ECheckInFile { Content = termsOfServiceFile, FileName = "TermsOfService", Mime = "jpg" });
 
-            return await GetZipArchive(eCheckInFiles, this.ApiConfiguration.Settings.ApiSettings.AdministratorPassword);
+            return await GetZipArchive(eCheckInFiles, this.GetApiConfiguration().Settings.ApiSettings.AdministratorPassword);
         }
 
         public async Task<bool> CheckInFilesExist(string reservationCode)
@@ -168,12 +168,12 @@ namespace Api.Services.ECheckIn
             string contentRootPath = this.WebHostEnvironment.ContentRootPath;
 
             //Identification Document
-            string identificationDocumentImagePath = contentRootPath + $"\\Images\\ECheckIn\\IdentificationDocument\\{reservationCode}.txt";
+            string identificationDocumentImagePath = contentRootPath + $"\\Images\\{TenantName}\\ECheckIn\\IdentificationDocument\\{reservationCode}.txt";
             if (File.Exists(identificationDocumentImagePath))
                 File.Delete(identificationDocumentImagePath);
 
             //Terms of Service
-            string termsOfServiceDocumentImagePath = contentRootPath + $"\\Images\\ECheckIn\\TermsOfService\\{reservationCode}.txt";
+            string termsOfServiceDocumentImagePath = contentRootPath + $"\\Images\\{TenantName}\\ECheckIn\\TermsOfService\\{reservationCode}.txt";
             if (File.Exists(termsOfServiceDocumentImagePath))
                 File.Delete(termsOfServiceDocumentImagePath);
 

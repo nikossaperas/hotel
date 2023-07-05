@@ -4,15 +4,15 @@ using Api.Interfaces;
 using Autofac.Features.Indexed;
 using Framework.Common;
 using Framework.Interfaces;
+using Autofac;
 
 namespace Api.Services
 {
     public class MultitenantServiceBase
-	{
+    {
         private IIndex<Enums.Hotel, IConstants> _constantsIndex;
         private IIndex<Enums.Hotel, IUrls> _urlsIndex;
         private IIndex<Enums.Hotel, ISettings> _settingsIndex;
-        private IIndex<Enums.Hotel, IIdentityService> _identityService;
 
         public MultitenantServiceBase(IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex)
         {
@@ -21,15 +21,10 @@ namespace Api.Services
             _settingsIndex = settingsIndex;
         }
 
-        public MultitenantServiceBase(IIndex<Enums.Hotel, IConstants> constantsIndex, IIndex<Enums.Hotel, IUrls> urlsIndex, IIndex<Enums.Hotel, ISettings> settingsIndex, IIndex<Enums.Hotel, IIdentityService> identityService)
+        public ApiConfiguration GetApiConfiguration()
         {
-            _constantsIndex = constantsIndex;
-            _urlsIndex = urlsIndex;
-            _settingsIndex = settingsIndex;
-            _identityService = identityService;
+            return new ApiConfiguration { Settings = GetSettings(Enum.Parse<Enums.Hotel>(TenantName)) };
         }
-
-        public ApiConfiguration ApiConfiguration { get { return new ApiConfiguration { Settings = GetSettings(Enum.Parse<Enums.Hotel>(TenantName)) }; } }
 
         public string TenantName { get; set; }
 
@@ -52,7 +47,8 @@ namespace Api.Services
 
         public IIdentityService GetIdentityService(Enums.Hotel hotel)
         {
-            return _identityService[hotel];
+            var identityService = Startup.MultitenantContainer.GetTenantScope(hotel.ToString()).ResolveNamed<IIdentityService>(hotel.ToString()); 
+            return identityService;
         }
     }
 }

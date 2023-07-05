@@ -172,7 +172,7 @@ namespace Api.Services.SmartRoom
 
         public async Task VerifyLoginSessions()
         {
-            string[] roomNumbers = this.ApiConfiguration.Settings.SmartRoomSettings.LoginSessionPerRoomNumber.Keys.ToArray();
+            string[] roomNumbers = this.GetApiConfiguration().Settings.SmartRoomSettings.LoginSessionPerRoomNumber.Keys.ToArray();
             Dictionary<string, bool> operationResults = new Dictionary<string, bool>();
 
             foreach (string roomNumber in roomNumbers)

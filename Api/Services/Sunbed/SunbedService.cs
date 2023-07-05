@@ -41,7 +41,7 @@ namespace Api.Services.Sunbed
 		{
 			try
 			{
-				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				using (SqlConnection connection = new SqlConnection(this.GetApiConfiguration().Settings.ConnectionStrings.RTHotelConnectionString))
 				{
 					await connection.ExecuteAsync("Update SunbedsConfiguration " +
 							"SET IsReservable = @IsReservable" +
