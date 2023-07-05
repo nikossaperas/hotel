@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Threading.Tasks;
-using Api.Configuration;
 using Api.Filters;
 using Api.Interfaces;
 using Framework.Common;
@@ -8,12 +7,10 @@ using Framework.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Routing;
-using Microsoft.Azure.NotificationHubs;
-using Microsoft.Extensions.Options;
 
 namespace Api.Controllers
 {
-    [Route("[controller]")]
+    [Route("{hotelName}/[controller]")]
     public class ReservationsController : MultitenantControllerBase
     {
         IReservationService ReservationService { get; set; }

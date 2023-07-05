@@ -623,7 +623,7 @@ function ClearBreakfastMenu() {
 function GetBreakfastMenu() {
 
     $.ajax({
-        url: "/ImperialHotel/GetBreakfastMenu",
+        url: "/ImperialHotel/Breakfast/GetBreakfastMenu",
         cache: false,
         type: "get",
         contentType: "application/json",
