@@ -3,13 +3,10 @@ using System.Threading.Tasks;
 using System.Collections.Generic;
 using Api.Configuration;
 using Api.Interfaces;
-using Framework.Common;
 using Framework.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
-using Api.Services.HotelServices;
 
 namespace Api.Controllers
 {

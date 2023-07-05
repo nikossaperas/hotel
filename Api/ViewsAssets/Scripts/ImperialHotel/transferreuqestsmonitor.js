@@ -9,7 +9,7 @@
     });
 
     $("#transferRequestsCostSettings").click(function () {
-        window.location = "/ImperialHotel/TransferRequestsCostSettings";
+        window.location = "/ImperialHotel/HotelServicesCostEvaluation/TransferRequestsCostSettings";
     });
 
     $("#modeselectbutton").on('click', function (event) {

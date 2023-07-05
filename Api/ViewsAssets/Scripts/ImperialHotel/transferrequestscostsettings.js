@@ -199,7 +199,7 @@ function MapLoaded() {
 function GetMapSquaresAreasPolygons() {
 
     $.ajax({
-        url: "/ImperialHotel/GetMapSquaresAreasPolygons",
+        url: "/ImperialHotel/HotelServicesCostEvaluation/GetMapSquaresAreasPolygons",
         cache: false,
         type: "get",
         datatype: "text",
@@ -304,7 +304,7 @@ function GetSelectedAreaName() {
 function SavePolygons() {
 
     $.ajax({
-        url: "/ImperialHotel/SaveMapSquareAreasPolygons",
+        url: "/ImperialHotel/HotelServicesCostEvaluation/SaveMapSquareAreasPolygons",
         cache: false,
         type: "post",
         data: JSON.stringify(window.ConfigureMapSquareAreasHelpers.Polygons),
@@ -337,7 +337,7 @@ function SavePolygons() {
 function ClearPolygons() {
 
     $.ajax({
-        url: "/ImperialHotel/ClearMapSquaresAreasPolygons",
+        url: "/ImperialHotel/HotelServicesCostEvaluation/ClearMapSquaresAreasPolygons",
         cache: false,
         type: "get",
         beforeSend: function (request) {
