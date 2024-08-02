@@ -1,9 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net7.0-ios</TargetFramework>
-    <OutputType>Exe</OutputType>   
+    <OutputType>Exe</OutputType>
     <ImplicitUsings>true</ImplicitUsings>
     <SupportedOSPlatformVersion>12.1</SupportedOSPlatformVersion>
+    <Configurations>Debug;Release</Configurations>
+    <Platforms>AnyCPU;iPhone</Platforms>
+  </PropertyGroup>
+  <PropertyGroup>
+  <UseMauiEssentials>true</UseMauiEssentials>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <CreatePackage>false</CreatePackage>
@@ -13,16 +18,34 @@
     <MtouchDebug>true</MtouchDebug>
     <MtouchLink>None</MtouchLink>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-     <CreatePackage>false</CreatePackage>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|iPhone' ">
     <MtouchLink>SdkOnly</MtouchLink>
+    <Optimize>true</Optimize>
+    <CreatePackage>false</CreatePackage>
     <MtouchFloat32>true</MtouchFloat32>
-    <CodesignProvision>2024 Hotel Provisioning Distribution Profile</CodesignProvision>
-    <CodesignKey>iPhone Distribution</CodesignKey>
+    <DefineConstants>__IOS__;__MOBILE__;__UNIFIED__;TRACE;RELEASE;NET;NET7_0;NETCOREAPP</DefineConstants>    
+    <MtouchUseLlvm>false</MtouchUseLlvm>
   </PropertyGroup>
-  <PropertyGroup>
-  <UseMauiEssentials>true</UseMauiEssentials>
-</PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|iPhone' ">
+     <CreatePackage>false</CreatePackage>
+    <CodesignProvision>2024 ImperiaHotel Development Provisioning Profile</CodesignProvision>
+    <CodesignKey>Apple Development: Stamatina Kontou (SB7QRMRYK3)</CodesignKey>
+    <WarningLevel>4</WarningLevel>
+    <MtouchDebug>true</MtouchDebug>
+    <MtouchLink>None</MtouchLink>
+    <ConsolePause>true</ConsolePause>
+    <CodesignExtraArgs></CodesignExtraArgs>
+    <CrashReportingDelay>-1</CrashReportingDelay>
+    <AllowUnsafeBlocks></AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <RunWithWarnings>true</RunWithWarnings>
+    <CreatePackage>false</CreatePackage>
+    <MtouchVerbosity></MtouchVerbosity>
+    <MtouchFloat32>true</MtouchFloat32>
+    <MtouchUseLlvm>false</MtouchUseLlvm>
+    <MtouchLink>SdkOnly</MtouchLink>
+  </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageReference Include="Autofac" Version="7.0.0" />
@@ -281,7 +304,9 @@
     </ImageAsset>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Framework\Framework.csproj" />
+    <ProjectReference Include="..\Framework\Framework.csproj">
+      <ReferenceSourceTarget>ProjectReference</ReferenceSourceTarget>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="CustomViews\TTGSnackbar\" />

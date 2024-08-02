@@ -48,6 +48,9 @@ namespace Hotel.iOS
 
         public override bool FinishedLaunching(UIApplication application, NSDictionary launchOptions)
         {
+            //TODO: Verify this for initializing Essentials
+            //https://learn.microsoft.com/en-us/dotnet/maui/migration/native-essentials?tabs=ios
+
             // Override point for customization after application launch.
             // If not required for your application you can safely delete this method
 
