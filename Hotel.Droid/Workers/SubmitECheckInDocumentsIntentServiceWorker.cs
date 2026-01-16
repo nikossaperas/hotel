@@ -1,4 +1,4 @@
-﻿using Android.Content;
+using Android.Content;
 using AndroidX.Work;
 using System;
 using System.Text;
@@ -8,7 +8,6 @@ using Hotel.Droid.Helpers;
 using Newtonsoft.Json;
 using System.Net.Http;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
 using System.IO;
 
 namespace Hotel.Droid.Workers
@@ -25,7 +24,7 @@ namespace Hotel.Droid.Workers
 			bool success = false;
 			try
 			{
-				string localpath = Path.Combine(FileSystem.CacheDirectory, "tempfile.txt");
+				string localpath = System.IO.Path.Combine(FileSystem.CacheDirectory, "tempfile.txt");
 				var jsonECheckInSubmitString = File.ReadAllText(localpath);
 
 				ECheckInSubmitModel eCheckInSubmitModel = JsonConvert.DeserializeObject<ECheckInSubmitModel>(jsonECheckInSubmitString);
@@ -50,7 +49,7 @@ namespace Hotel.Droid.Workers
 			}
 			finally
 			{
-				string localpath = Path.Combine(FileSystem.CacheDirectory, "tempfile.txt");
+				string localpath = System.IO.Path.Combine(FileSystem.CacheDirectory, "tempfile.txt");
 				File.WriteAllText(localpath,String.Empty);
 			}
 

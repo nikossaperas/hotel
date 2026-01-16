@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Android.Hardware.Lights;
@@ -15,7 +15,6 @@ using Hotel.Droid.Interfaces;
 using Hotel.Droid.Services;
 using Hotel.Droid.ViewHolders;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
 
 namespace Hotel.Droid.Adapters
 {

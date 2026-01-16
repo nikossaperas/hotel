@@ -1,4 +1,4 @@
-﻿using Android.App;
+using Android.App;
 using Android.Content.PM;
 using Android.OS;
 using Android.Views;
@@ -9,7 +9,6 @@ using Framework.Helpers;
 using Google.Android.Material.Snackbar;
 using Hotel.Droid.Helpers;
 using System.Threading.Tasks;
-using Xamarin.Essentials;
 using System.Net.Http;
 using System;
 using Microsoft.AppCenter.Crashes;

@@ -1,4 +1,4 @@
-ï»¿using System;
+using System;
 using Android.OS;
 using Android.Views;
 using Android.Widget;
@@ -13,7 +13,6 @@ using Hotel.Droid.Interfaces;
 using Framework.Helpers;
 using Newtonsoft.Json;
 using Framework.Common;
-using Xamarin.Essentials;
 using Google.Android.Material.Snackbar;
 using System.Threading.Tasks;
 using System.Net.Http;
@@ -124,7 +123,7 @@ namespace Hotel.Droid.Activities
                 this.WineRequestRecycler.SetAdapter(new WineRequestBasketAdapter(ServicesProvider.WineRequestBasket.GetBasketItems().Select(b => b.Clone()).ToList()));
                 this.WineRequestRecycler.GetAdapter().NotifyDataSetChanged();
 
-                this.OrderTotalTextView.Text = $"Total {Utils.MoneyDecimalToString(ServicesProvider.WineRequestBasket.GetBasketTotal())} â‚¬";
+                this.OrderTotalTextView.Text = $"Total {Utils.MoneyDecimalToString(ServicesProvider.WineRequestBasket.GetBasketTotal())} €";
             }
         }
 
@@ -160,7 +159,7 @@ namespace Hotel.Droid.Activities
             this.WineRequestRecycler.SetAdapter(new WineRequestBasketAdapter(ServicesProvider.WineRequestBasket.GetBasketItems().Select(b => b.Clone()).ToList()));
             this.WineRequestRecycler.GetAdapter().NotifyDataSetChanged();
 
-            this.OrderTotalTextView.Text = $"Total {Utils.MoneyDecimalToString(ServicesProvider.WineRequestBasket.GetBasketTotal())} â‚¬";
+            this.OrderTotalTextView.Text = $"Total {Utils.MoneyDecimalToString(ServicesProvider.WineRequestBasket.GetBasketTotal())} €";
         }
 
         public void DisposeSubscriptions()

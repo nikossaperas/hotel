@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Android.OS;
@@ -9,7 +9,6 @@ using AndroidX.ViewPager.Widget;
 using Hotel.Droid.Adapters;
 using Hotel.Droid.CustomViews;
 using Hotel.Droid.Helpers;
-using Xamarin.Essentials;
 using Fragment = AndroidX.Fragment.App.Fragment;
 
 namespace Hotel.Droid.Fragments

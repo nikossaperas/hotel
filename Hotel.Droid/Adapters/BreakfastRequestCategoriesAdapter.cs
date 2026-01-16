@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Android.Runtime;
 using Android.Views;
@@ -11,7 +11,6 @@ using System.Threading.Tasks;
 using FFImageLoading;
 using Hotel.Droid.Helpers;
 using Framework.Common;
-using Xamarin.Essentials;
 
 namespace Hotel.Droid.Adapters
 {

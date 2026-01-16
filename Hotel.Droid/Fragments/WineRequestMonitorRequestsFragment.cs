@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Android.OS;
@@ -10,7 +10,6 @@ using Android.Runtime;
 using Firebase.Database;
 using Java.Util;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
 using Plugin.SimpleAudioPlayer;
 using System.IO;
 using AndroidX.Fragment.App;

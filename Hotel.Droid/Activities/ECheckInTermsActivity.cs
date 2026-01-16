@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Android.Content;
 using Android.OS;
 using Android.Views;
@@ -10,7 +10,6 @@ using AndroidX.AppCompat.Widget;
 using Hotel.Droid.Services;
 using Android.Graphics;
 using System.Threading.Tasks;
-using Xamarin.Essentials;
 using Android.Text.Method;
 using Hotel.Droid.Helpers;
 

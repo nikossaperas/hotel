@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Android.OS;
 using Android.Views;
 using Android.App;
@@ -8,7 +8,6 @@ using Hotel.Droid.Services;
 using Microsoft.AppCenter.Crashes;
 using System.Threading.Tasks;
 using Hotel.Droid.Helpers;
-using Xamarin.Essentials;
 using Framework.Helpers;
 using AndroidX.ConstraintLayout.Widget;
 using AndroidX.AppCompat.Widget;

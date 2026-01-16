@@ -1,4 +1,4 @@
-﻿using Android.App;
+using Android.App;
 using Android.Content.PM;
 using Android.OS;
 using Android.Views;
@@ -12,7 +12,6 @@ using System.Globalization;
 using Framework.Helpers;
 using System.Threading.Tasks;
 using Framework.Models;
-using Xamarin.Essentials;
 using Newtonsoft.Json;
 using System.Net.Http;
 using System.Text;

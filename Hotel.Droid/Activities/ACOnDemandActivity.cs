@@ -1,4 +1,4 @@
-﻿using System.Net.Http;
+using System.Net.Http;
 using Android.App;
 using Android.Content.PM;
 using Android.OS;
@@ -8,7 +8,6 @@ using AndroidX.ConstraintLayout.Widget;
 using Framework.Helpers;
 using Hotel.Droid.Helpers;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
 using System;
 using Google.Android.Material.Snackbar;
 using System.Threading.Tasks;

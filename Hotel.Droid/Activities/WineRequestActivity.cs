@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Android.OS;
 using Android.Views;
@@ -15,7 +15,6 @@ using Hotel.Droid.Interfaces;
 using Framework.Helpers;
 using Newtonsoft.Json;
 using Framework.Common;
-using Xamarin.Essentials;
 using Google.Android.Material.Snackbar;
 using System.Threading.Tasks;
 using System.Net.Http;

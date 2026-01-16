@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Android.Content;
 using Android.OS;
 using Android.Views;
@@ -10,7 +10,6 @@ using Hotel.Droid.Helpers;
 using Framework.Common;
 using System.Threading.Tasks;
 using Hotel.Droid.Services;
-using Xamarin.Essentials;
 
 namespace Hotel.Droid.Activities
 {

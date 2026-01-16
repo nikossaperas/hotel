@@ -1,9 +1,8 @@
-﻿using System;
+using System;
 using System.Globalization;
 using System.Threading.Tasks;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.Interfaces;
-using Xamarin.Essentials;
 using Framework.Common;
 using Framework.Helpers;
 using System.Net.Http;

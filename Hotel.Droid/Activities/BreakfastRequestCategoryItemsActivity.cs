@@ -1,4 +1,4 @@
-﻿using Android.App;
+using Android.App;
 using Android.Content.PM;
 using Android.OS;
 using Android.Views;
@@ -17,7 +17,6 @@ using Google.Android.Material.FloatingActionButton;
 using Hotel.Droid.Helpers;
 using Framework.Common;
 using Android.Content;
-using Xamarin.Essentials;
 using Firebase.Database;
 using Hotel.Droid.Interfaces;
 using Hotel.Droid.Listeners;

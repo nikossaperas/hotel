@@ -1,4 +1,4 @@
-ï»¿using Android.Runtime;
+using Android.Runtime;
 using System;
 using Android.Views;
 using AndroidX.RecyclerView.Widget;
@@ -9,7 +9,6 @@ using System.Linq;
 using Hotel.Droid.ViewHolders;
 using Framework.Helpers;
 using System.Threading.Tasks;
-using Xamarin.Essentials;
 using AndroidX.Core.Content;
 using Android.Graphics;
 using Hotel.Droid.Helpers;
@@ -73,7 +72,7 @@ namespace Hotel.Droid.Adapters
 				{
 					itemHolder.ImageViewOne.Tag = modelOneItem.Id.ToString();
 					itemHolder.TitleTextViewOne.Text = modelOneItem.Title;
-					itemHolder.PriceTextViewOne.Text = $"{modelOneItem.Price} â‚¬";
+					itemHolder.PriceTextViewOne.Text = $"{modelOneItem.Price} €";
 					itemHolder.AddToBasketImageViewOne.Visibility = this.HotelShopEnabled ? ViewStates.Visible : ViewStates.Gone;
 
 					if (modelOneItem.IsAvailable)
@@ -101,7 +100,7 @@ namespace Hotel.Droid.Adapters
 				{
 					itemHolder.ImageViewTwo.Tag = modelTwoItem.Id.ToString();
 					itemHolder.TitleTextViewTwo.Text = modelTwoItem.Title;
-					itemHolder.PriceTextViewTwo.Text = $"{modelTwoItem.Price} â‚¬";
+					itemHolder.PriceTextViewTwo.Text = $"{modelTwoItem.Price} €";
 					itemHolder.AddToBasketImageViewTwo.Visibility = this.HotelShopEnabled ? ViewStates.Visible : ViewStates.Gone;
 
 					if (modelTwoItem.IsAvailable)

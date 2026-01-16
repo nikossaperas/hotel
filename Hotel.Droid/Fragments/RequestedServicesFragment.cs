@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,7 +15,6 @@ using Hotel.Droid.CustomViews;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.Listeners;
 using Hotel.Droid.Services;
-using Xamarin.Essentials;
 using Framework.Common;
 using Framework.Helpers;
 using Framework.Interfaces;

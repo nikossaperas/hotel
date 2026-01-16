@@ -1,4 +1,4 @@
-﻿using Android.Runtime;
+using Android.Runtime;
 using System;
 using System.Collections.Generic;
 using Android.Views;
@@ -12,7 +12,6 @@ using System.Linq;
 using Hotel.Droid.ViewHolders;
 using Framework.Helpers;
 using System.Threading.Tasks;
-using Xamarin.Essentials;
 using AndroidX.Core.Content;
 using Android.Graphics;
 using Android.Widget;

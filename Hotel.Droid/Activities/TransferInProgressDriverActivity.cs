@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Android.App;
 using Android.Content;
 using Android.Content.PM;
@@ -35,8 +35,6 @@ using Android.Runtime;
 using System.Linq;
 using System.Collections.Generic;
 using System.Net.Http;
-using Xamarin.Essentials;
-using Location = Android.Locations.Location;
 
 namespace Hotel.Droid.Activities
 {
@@ -55,7 +53,7 @@ namespace Hotel.Droid.Activities
 		private IDisposable currentLocationSubscription;
 		private Android.Locations.ILocationListener networkLocationListener;
 		private Android.Locations.ILocationListener gpsLocationListener;
-		private FusedLocationProviderClient fusedLocationProviderClient;
+		private IFusedLocationProviderClient fusedLocationProviderClient;
 		private LocationCallbackBase fusedLocationProviderListener;
 		private Subject<TransferRequestInProgressLocationModel> heartBeatSubject;
 		private IObservable<TransferRequestInProgressLocationModel> heartBeatObservable;

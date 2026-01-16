@@ -1,4 +1,4 @@
-﻿using Android.Runtime;
+using Android.Runtime;
 using Android.Views;
 using AndroidX.RecyclerView.Widget;
 using FFImageLoading;
@@ -10,7 +10,6 @@ using Microsoft.AppCenter.Crashes;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Xamarin.Essentials;
 using Framework.Common;
 using Android.Graphics;
 using Hotel.Droid.Helpers;
@@ -50,7 +49,7 @@ namespace Hotel.Droid.Adapters
 			{
 				itemHolder.QuantityTextView.Text = $"{modelItem.Quantity} x  ";
 				itemHolder.TitleTextView.Text = modelItem.Title;
-				itemHolder.PriceTextView.Text = $"{Utils.MoneyDecimalToString(modelItem.Quantity * Utils.MoneyStringToDecimal(modelItem.Price))} €";
+				itemHolder.PriceTextView.Text = $"{Utils.MoneyDecimalToString(modelItem.Quantity * Utils.MoneyStringToDecimal(modelItem.Price))} �";
 				itemHolder.ConstraintItemWrapper.Tag = modelItem.Id;
 				itemHolder.RemoveItemButton.Tag = modelItem.Id.ToString();
 				itemHolder.ItemImageView.Tag = modelItem.Id.ToString();

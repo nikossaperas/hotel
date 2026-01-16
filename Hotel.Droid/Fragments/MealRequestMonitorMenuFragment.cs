@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Android.OS;
@@ -17,7 +17,6 @@ using Google.Android.Material.Snackbar;
 using Hotel.Droid.Activities;
 using Hotel.Droid.Adapters;
 using Hotel.Droid.Helpers;
-using Xamarin.Essentials;
 using Framework.Helpers;
 using Hotel.Droid.Listeners;
 using Hotel.Droid.Services;

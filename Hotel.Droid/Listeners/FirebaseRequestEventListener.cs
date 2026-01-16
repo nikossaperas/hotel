@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,7 +8,6 @@ using Android.Runtime;
 using Firebase.Database;
 using Java.Util;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
 using Framework.Interfaces;
 using Object = Java.Lang.Object;
 using Hotel.Droid.Interfaces;

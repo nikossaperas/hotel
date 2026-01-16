@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Android.OS;
 using Android.Views;
 using Android.Widget;
@@ -9,7 +9,6 @@ using Hotel.Droid.Helpers;
 using Hotel.Droid.Services;
 using Framework.Helpers;
 using Framework.Common;
-using Xamarin.Essentials;
 using System.Threading.Tasks;
 using AndroidX.AppCompat.Widget;
 using Google.Android.Material.FloatingActionButton;
@@ -294,7 +293,7 @@ namespace Hotel.Droid.Activities
 
             this.ProductTitleTextView.Text = this.BarProduct.Title;
             this.ProductDescriptionTextView.Text = string.Empty;
-            this.ProductPriceTextView.Text = $"{this.BarProduct.Price} €";
+            this.ProductPriceTextView.Text = $"{this.BarProduct.Price} �";
 
             int itemQuantity = ServicesProvider.WineRequestBasket.GetBasketItemQuantity(this.ProductId);
             this.QuantityTextView.Text = itemQuantity == default ? "1" : itemQuantity.ToString();

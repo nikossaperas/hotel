@@ -1,4 +1,4 @@
-﻿using Android.App;
+using Android.App;
 using Android.Content;
 using Android.Content.PM;
 using Android.OS;
@@ -13,7 +13,6 @@ using Framework.Helpers;
 using Hotel.Droid.Services;
 using Microsoft.AppCenter.Crashes;
 using Framework.Common;
-using Xamarin.Essentials;
 using Framework.Models;
 
 namespace Hotel.Droid.Activities

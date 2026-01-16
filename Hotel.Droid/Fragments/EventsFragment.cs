@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading.Tasks;
@@ -13,7 +13,6 @@ using Framework.Models;
 using Hotel.Droid.Listeners;
 using Hotel.Droid.Services;
 using Framework.Common;
-using Xamarin.Essentials; 
 
 namespace Hotel.Droid.Fragments
 {

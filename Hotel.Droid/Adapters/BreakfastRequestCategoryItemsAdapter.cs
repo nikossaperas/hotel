@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Android.Runtime;
@@ -11,7 +11,6 @@ using Hotel.Droid.ViewHolders;
 using Microsoft.AppCenter.Crashes;
 using Android.Graphics;
 using AndroidX.Core.Content;
-using Xamarin.Essentials;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.Interfaces;
 using Framework.Common;

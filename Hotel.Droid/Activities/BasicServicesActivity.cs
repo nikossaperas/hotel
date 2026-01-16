@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Net.Http;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
@@ -20,7 +20,6 @@ using Hotel.Droid.Helpers;
 using Hotel.Droid.Services;
 using Java.Util;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
 using AndroidX.Core.App;
 using Hotel.Droid.Listeners;
 using Observable = System.Reactive.Linq.Observable;

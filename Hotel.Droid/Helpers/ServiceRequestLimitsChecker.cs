@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,7 +12,6 @@ using Hotel.Droid.Interfaces;
 using Hotel.Droid.Listeners;
 using Hotel.Droid.Services;
 using Newtonsoft.Json;
-using Xamarin.Essentials;
 
 namespace Hotel.Droid.Helpers
 {

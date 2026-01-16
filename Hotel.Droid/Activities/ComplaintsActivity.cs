@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Android.OS;
 using Android.Views;
 using Android.App;
@@ -10,7 +10,6 @@ using Android.Text.Method;
 using Android.Views.InputMethods;
 using Android.Content;
 using System.Threading.Tasks;
-using Xamarin.Essentials;
 using Hotel.Droid.Services;
 using Newtonsoft.Json;
 using Framework.Models;

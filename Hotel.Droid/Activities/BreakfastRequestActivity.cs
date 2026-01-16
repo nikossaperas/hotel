@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Android.OS;
@@ -24,7 +24,6 @@ using System.Net.Http;
 using Framework.Common;
 using Newtonsoft.Json;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
 
 namespace Hotel.Droid.Activities
 {

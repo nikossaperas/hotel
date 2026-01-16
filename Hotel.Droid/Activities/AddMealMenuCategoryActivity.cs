@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using System.Reactive.Linq;
 using Android.App;
 using Android.Content.PM;
@@ -19,7 +19,6 @@ using Framework.Helpers;
 using Google.Android.Material.Snackbar;
 using Hotel.Droid.Helpers;
 using System.Threading.Tasks;
-using Xamarin.Essentials;
 using System.Text;
 using System.Net.Http;
 using System;

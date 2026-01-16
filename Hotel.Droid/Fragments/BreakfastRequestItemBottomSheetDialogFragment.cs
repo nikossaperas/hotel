@@ -1,4 +1,4 @@
-﻿using Android.OS;
+using Android.OS;
 using Android.Views;
 using Android.Widget;
 using AndroidX.AppCompat.Widget;
@@ -19,7 +19,6 @@ using Framework.Interfaces;
 using System.Collections.Generic;
 using Google.Android.Material.Snackbar;
 using Android.App;
-using Xamarin.Essentials;
 using Android.Content;
 using AndroidX.CoordinatorLayout.Widget;
 

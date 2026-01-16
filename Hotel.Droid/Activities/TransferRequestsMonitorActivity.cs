@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
@@ -12,7 +12,6 @@ using Android.Widget;
 using AndroidX.RecyclerView.Widget;
 using Firebase.Database;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
 using Plugin.SimpleAudioPlayer;
 using System.IO;
 using Framework.Common;

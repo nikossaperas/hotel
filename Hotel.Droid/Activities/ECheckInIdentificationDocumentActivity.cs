@@ -1,11 +1,10 @@
-﻿using System;
+using System;
 using Android.OS;
 using Android.Views;
 using Android.App;
 using Android.Content.PM;
 using Android.Widget;
 using Hotel.Droid.Helpers;
-using Xamarin.Essentials;
 using System.Threading.Tasks;
 using Android.Graphics;
 using Microsoft.AppCenter.Crashes;

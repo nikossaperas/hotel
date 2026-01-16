@@ -1,4 +1,4 @@
-ï»¿using System;
+using System;
 using Android.App;
 using Android.Content.PM;
 using Android.OS;
@@ -15,7 +15,6 @@ using Framework.Models;
 using Google.Android.Material.TextField;
 using Hotel.Droid.Helpers;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
 using Framework.Helpers;
 using Hotel.Droid.Services;
 using Google.Android.Material.Snackbar;
@@ -318,8 +317,8 @@ namespace Hotel.Droid.Activities
 
         private void EvaluateTotals()
         {
-            subTotalTextView.Text = $"{this.quantity} x {this.mealMenuItemModel.Price} â‚¬";
-            totalTextView.Text = $"Total: {Utils.MoneyDecimalToString(this.quantity * Utils.MoneyStringToDecimal(this.mealMenuItemModel.Price))} â‚¬";
+            subTotalTextView.Text = $"{this.quantity} x {this.mealMenuItemModel.Price} €";
+            totalTextView.Text = $"Total: {Utils.MoneyDecimalToString(this.quantity * Utils.MoneyStringToDecimal(this.mealMenuItemModel.Price))} €";
         }
 
         protected override void OnSaveInstanceState(Bundle outState)

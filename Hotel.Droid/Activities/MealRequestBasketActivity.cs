@@ -1,4 +1,4 @@
-ï»¿using System;
+using System;
 using System.Linq;
 using System.Net.Http;
 using System.Reactive.Concurrency;
@@ -27,7 +27,6 @@ using Newtonsoft.Json;
 using Observable = System.Reactive.Linq.Observable;
 using Framework.Helpers;
 using Hotel.Droid.Services;
-using Xamarin.Essentials;
 using Object = Java.Lang.Object;
 using Hotel.Droid.Interfaces;
 
@@ -112,7 +111,7 @@ namespace Hotel.Droid.Activities
             this.orderItemsRecycler.SetAdapter(new MealRequestBasketAdapter(ServicesProvider.MealRequestBasket.GetBasketItems()));
             this.orderItemsRecycler.GetAdapter().NotifyDataSetChanged();
 
-            this.orderTotalTextView.Text = $"Total  {ServicesProvider.MealRequestBasket.GetBasketTotal()} â‚¬";
+            this.orderTotalTextView.Text = $"Total  {ServicesProvider.MealRequestBasket.GetBasketTotal()} €";
 
             this.orderSubmitProgressBar.Visibility = ViewStates.Gone;
 
@@ -142,7 +141,7 @@ namespace Hotel.Droid.Activities
                 this.orderItemsRecycler.SetAdapter(new MealRequestBasketAdapter(ServicesProvider.MealRequestBasket.GetBasketItems()));
                 this.orderItemsRecycler.GetAdapter().NotifyDataSetChanged();
 
-                this.orderTotalTextView.Text = $"Total  {ServicesProvider.MealRequestBasket.GetBasketTotal()} â‚¬";
+                this.orderTotalTextView.Text = $"Total  {ServicesProvider.MealRequestBasket.GetBasketTotal()} €";
             }
         }
 

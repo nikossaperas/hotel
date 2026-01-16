@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -18,7 +18,6 @@ using Google.Android.Material.TextField;
 using Hotel.Droid.Helpers;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
-using Xamarin.Essentials;
 using Framework.Helpers;
 using Encoding = System.Text.Encoding;
 using Exception = System.Exception;

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Android.App;
 using Android.Content;
 using Android.Gms.Maps;
@@ -11,7 +11,6 @@ using AndroidX.ConstraintLayout.Widget;
 using Google.Android.Material.FloatingActionButton;
 using Hotel.Droid.CustomViews;
 using Hotel.Droid.Helpers;
-using Xamarin.Essentials;
 using Framework.Common;
 using Hotel.Droid.Activities;
 using Framework.Helpers;

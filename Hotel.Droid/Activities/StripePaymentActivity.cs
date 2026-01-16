@@ -1,4 +1,4 @@
-ï»¿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Threading.Tasks;
@@ -9,7 +9,6 @@ using Android.OS;
 using Android.Views;
 using Android.Widget;
 using Firebase.Database;
-using Xamarin.Essentials;
 using System.Linq;
 using System.Reactive.Linq;
 using Android.Graphics;
@@ -362,7 +361,7 @@ namespace Hotel.Droid.Activities
 
             this.scheduled = !string.IsNullOrEmpty(transferRequest.ScheduleTime);
 
-            this.totalTextView.Text = $"Total: {this.total} â‚¬";
+            this.totalTextView.Text = $"Total: {this.total} €";
 
             this.messageSnackBar?.Dismiss();
             this.messageSnackBar = null;
@@ -436,7 +435,7 @@ namespace Hotel.Droid.Activities
 
             this.total = mealRequest.Total;
 
-            this.totalTextView.Text = $"Total: {this.total} â‚¬";
+            this.totalTextView.Text = $"Total: {this.total} €";
 
             this.messageSnackBar?.Dismiss();
             this.messageSnackBar = null;

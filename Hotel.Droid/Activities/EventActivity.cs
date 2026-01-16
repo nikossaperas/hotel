@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
@@ -15,7 +15,6 @@ using Framework.Models;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.Services;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
 
 namespace Hotel.Droid.Activities
 {

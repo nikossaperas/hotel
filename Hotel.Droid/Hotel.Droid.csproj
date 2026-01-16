@@ -9,6 +9,8 @@
     <ApplicationVersion>1</ApplicationVersion>
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
     <JavaSdkDirectory>C:\Users\nsaperas\AppData\Local\Programs\Microsoft\jdk-21.0.9.10-hotspot</JavaSdkDirectory>
+    <!-- Disable AOT to avoid compatibility issues with legacy packages -->
+    <RunAOTCompilation>false</RunAOTCompilation>
   </PropertyGroup>
 
   <ItemGroup>
@@ -25,9 +27,15 @@
     <PackageReference Include="Microsoft.AppCenter.Analytics" Version="5.0.5" />
     <PackageReference Include="Microsoft.AppCenter.Crashes" Version="5.0.5" />
 
-    <!-- AndroidX packages (latest stable bindings) -->
+    <!-- AndroidX packages (aligned versions to avoid conflicts) -->
     <PackageReference Include="Xamarin.AndroidX.Work.Runtime" Version="2.11.0" />
     <PackageReference Include="Xamarin.AndroidX.MediaRouter" Version="1.7.0.3" />
+
+    <!-- Explicitly pin AndroidX SavedState -->
+    <PackageReference Include="Xamarin.AndroidX.SavedState" Version="1.3.1.1" ExcludeAssets="none" />
+
+    <!-- Exclude SavedState KTX transitive dependency to avoid duplicate ViewKt class -->
+    <PackageReference Include="Xamarin.AndroidX.SavedState.SavedState.Ktx" Version="1.2.1.17" ExcludeAssets="all" PrivateAssets="all" />
     <PackageReference Include="Xamarin.FFImageLoading" Version="2.4.11.982" />
    
     <!-- Google Play Services -->
@@ -52,8 +60,8 @@
     <PackageReference Include="SkiaSharp" Version="3.119.1" />
     <PackageReference Include="SkiaSharp.Views" Version="3.119.1" />
 
-    <!-- Lottie animations (via SkiaSharp Extended for MAUI/Android) -->
-    <PackageReference Include="SkiaSharp.Extended.UI.Maui" Version="3.0.0" />
+    <!-- Lottie animations (native Android binding) -->
+    <PackageReference Include="Com.Airbnb.Android.Lottie" Version="4.2.2" />
 
     <!-- Caching -->
     <PackageReference Include="MonkeyCache.FileStore" Version="2.0.1" />
@@ -63,6 +71,22 @@
 
     <!-- Biometrics (replaces Plugin.Fingerprint - stable MAUI alternative) -->
     <PackageReference Include="Oscore.Maui.Biometric" Version="2.4.1" />
+
+    <!-- Audio playback -->
+    <PackageReference Include="Xam.Plugin.SimpleAudioPlayer" Version="1.6.0" />
+
+    <!-- Charts -->
+    <PackageReference Include="Microcharts" Version="0.9.5.9" />
+    <PackageReference Include="Microcharts.Android" Version="1.0.0-preview1" />
+
+    <!-- Google Play Install Referrer -->
+    <PackageReference Include="Xamarin.Android.Binding.InstallReferrer" Version="2.2.0" />
+
+    <!-- ZXing Barcode Scanner -->
+    <PackageReference Include="ZXing.Net.Mobile" Version="3.1.0-beta2" />
+
+    <!-- Azure Notification Hubs -->
+    <PackageReference Include="Xamarin.Azure.NotificationHubs.Android" Version="1.1.4.1" />
   </ItemGroup>
 
   <ItemGroup>

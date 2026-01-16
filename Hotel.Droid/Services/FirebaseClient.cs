@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading.Tasks;
 using Android.Content;
 using Android.Gms.Extensions;
@@ -7,7 +7,6 @@ using Firebase.Auth;
 using Firebase.Database;
 using Hotel.Droid.Interfaces;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
 
 namespace Hotel.Droid.Services
 {

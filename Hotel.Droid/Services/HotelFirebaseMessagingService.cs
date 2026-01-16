@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Android.App;
 using Firebase.Messaging;
@@ -10,7 +10,6 @@ using Hotel.Droid.Activities;
 using Microsoft.AppCenter.Crashes;
 using Framework.Helpers;
 using Microsoft.AppCenter;
-using Xamarin.Essentials;
 using TaskStackBuilder = Android.App.TaskStackBuilder;
 
 namespace Hotel.Droid.Services

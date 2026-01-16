@@ -1,10 +1,9 @@
-﻿using System;
+using System;
 using Android.App;
 using Android.Content.PM;
 using Android.OS;
 using Android.Views;
 using Android.Widget;
-using Xamarin.Essentials;
 using AndroidX.ConstraintLayout.Widget;
 
 namespace Hotel.Droid.Activities

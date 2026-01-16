@@ -1,4 +1,4 @@
-﻿using Android.App;
+using Android.App;
 using Android.OS;
 using Android.Views;
 using Android.Widget;
@@ -20,7 +20,6 @@ using Hotel.Droid.Factories;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.Services;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
 using Plugin.Fingerprint;
 using Plugin.Fingerprint.Abstractions;
 using System.Threading;

@@ -1,4 +1,4 @@
-﻿using Android.Graphics;
+using Android.Graphics;
 using Android.Runtime;
 using Android.Views;
 using AndroidX.Core.Content;
@@ -13,7 +13,6 @@ using Microsoft.AppCenter.Crashes;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Xamarin.Essentials;
 using Framework.Common;
 using Hotel.Droid.Services;
 using Newtonsoft.Json;

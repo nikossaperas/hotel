@@ -1,4 +1,4 @@
-﻿using Android.Runtime;
+using Android.Runtime;
 using System;
 using Android.Views;
 using AndroidX.RecyclerView.Widget;
@@ -9,7 +9,6 @@ using System.Linq;
 using Hotel.Droid.ViewHolders;
 using Framework.Helpers;
 using System.Threading.Tasks;
-using Xamarin.Essentials;
 using Android.Graphics;
 using Hotel.Droid.Helpers;
 using FFImageLoading;

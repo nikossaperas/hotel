@@ -1,4 +1,4 @@
-﻿using Android.App;
+using Android.App;
 using Android.Content.PM;
 using Android.OS;
 using Android.Text.Method;
@@ -13,7 +13,6 @@ using AndroidX.AppCompat.Widget;
 using static Framework.Common.Enums;
 using Hotel.Droid.Helpers;
 using System.Threading.Tasks;
-using Xamarin.Essentials;
 using System.Net.Http;
 using System.Text;
 using Google.Android.Material.Snackbar;

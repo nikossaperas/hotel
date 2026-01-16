@@ -1,10 +1,9 @@
-﻿using Android.Content;
+using Android.Content;
 using System;
 using System.Net.Http;
 using Com.Android.Installreferrer.Api;
 using Hotel.Droid.Interfaces;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
 using System.Threading.Tasks;
 using Framework.Helpers;
 using Framework.Models;

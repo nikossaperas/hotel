@@ -1,4 +1,4 @@
-﻿using Android;
+using Android;
 using Android.App;
 using Android.Content;
 using Android.Content.PM;
@@ -38,8 +38,6 @@ using Hotel.Droid.Helpers;
 using Hotel.Droid.Interfaces;
 using Java.Lang.Reflect;
 using Java.Util;
-using Xamarin.Essentials;
-using Location = Android.Locations.Location;
 using Object = Java.Lang.Object;
 using Framework.Helpers;
 using Hotel.Droid.Listeners;
@@ -56,7 +54,7 @@ namespace Hotel.Droid.Activities
         private LocationManager locationManager;
         private Android.Locations.ILocationListener networkLocationListener;
         private Android.Locations.ILocationListener gpsLocationListener;
-        private FusedLocationProviderClient fusedLocationProviderClient;
+        private IFusedLocationProviderClient fusedLocationProviderClient;
         private LocationCallbackBase fusedLocationProviderListener;
 
         private CancellationTokenSource getAddressCTS;
@@ -869,7 +867,7 @@ namespace Hotel.Droid.Activities
                 {
                     Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                     {
-                        SetText(this.pickUpAddress, this.destinationAddress, $"Cost \n {this.transferRequestCost} €");
+                        SetText(this.pickUpAddress, this.destinationAddress, $"Cost \n {this.transferRequestCost} �");
                         DisableProgressBar();
                         EnableButton();
                     });

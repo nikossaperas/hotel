@@ -1,11 +1,10 @@
-﻿using Framework.Helpers;
+using Framework.Helpers;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.Interfaces;
 using Microsoft.AppCenter.Crashes;
 using System;
 using System.Net.Http;
 using System.Threading.Tasks;
-using Xamarin.Essentials;
 
 namespace Hotel.Droid.Services
 {
