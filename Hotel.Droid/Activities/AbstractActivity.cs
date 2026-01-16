@@ -16,7 +16,7 @@ namespace Hotel.Droid.Activities
 	public abstract class AbstractActivity : AppCompatActivity
 	{
 		private Snackbar lostInternetAccessSnackBar;
-		public View ParentView { get; set; }
+		public Android.Views.View ParentView { get; set; }
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{ 

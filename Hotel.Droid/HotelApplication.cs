@@ -21,7 +21,7 @@ namespace Hotel.Droid
 #else
     [Application(Debuggable = false)]
 #endif
-	public class HotelApplication : Application, Application.IActivityLifecycleCallbacks
+	public class HotelApplication : Android.App.Application, Android.App.Application.IActivityLifecycleCallbacks
 	{
 		private WeakReference<Activity> currentActivityReference;
 		public static HotelApplication Instance { get; set; }

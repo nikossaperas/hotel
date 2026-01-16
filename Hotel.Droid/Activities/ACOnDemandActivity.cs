@@ -33,7 +33,7 @@ namespace Hotel.Droid.Activities
             this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
             this.SupportActionBar.SetDisplayShowHomeEnabled(true);
 
-            View titleBarView = LayoutInflater.From(this)?.Inflate(Resource.Layout.activity_title_bar, null);
+            Android.Views.View titleBarView = LayoutInflater.From(this)?.Inflate(Resource.Layout.activity_title_bar, null);
             TextView titleBarTextView = titleBarView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
 
             if (titleBarView == null || titleBarTextView == null)
@@ -75,7 +75,7 @@ namespace Hotel.Droid.Activities
 
         private async void PowerOffConstraint_Click(object sender, System.EventArgs e)
         {
-            await Task.Run(async () => {
+            await Task.Run(action: async () => {
 
                 HotelHttpClient httpClient = null;
                 try
@@ -109,7 +109,7 @@ namespace Hotel.Droid.Activities
 
         private async void PowerOnConstraint_Click(object sender, System.EventArgs e)
         {
-            await Task.Run(async () => {
+            await Task.Run(action: async () => {
 
                 HotelHttpClient httpClient = null;
                 try
