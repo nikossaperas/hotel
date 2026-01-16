@@ -8,7 +8,6 @@
     <ApplicationId>com.realtimemechanics.Hotel.Droid</ApplicationId>
     <ApplicationVersion>1</ApplicationVersion>
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
-    <JavaSdkDirectory>C:\Users\nsaperas\AppData\Local\Programs\Microsoft\jdk-21.0.9.10-hotspot</JavaSdkDirectory>
     <!-- Disable AOT to avoid compatibility issues with legacy packages -->
     <RunAOTCompilation>false</RunAOTCompilation>
   </PropertyGroup>
@@ -29,18 +28,26 @@
 
     <!-- AndroidX packages (aligned versions to avoid conflicts) -->
     <PackageReference Include="Xamarin.AndroidX.Work.Runtime" Version="2.11.0" />
-    <PackageReference Include="Xamarin.AndroidX.MediaRouter" Version="1.7.0.3" />
+    <PackageReference Include="Xamarin.AndroidX.MediaRouter" Version="1.8.1.1" />
+
+    <!-- Explicitly pin AndroidX Lifecycle packages to compatible versions -->
+    <PackageReference Include="Xamarin.AndroidX.Lifecycle.Runtime" Version="2.10.0" />
+    <PackageReference Include="Xamarin.AndroidX.Lifecycle.Common" Version="2.10.0" />
+    <PackageReference Include="Xamarin.AndroidX.Lifecycle.ViewModel" Version="2.10.0" />
+    <PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData.Core" Version="2.10.0" />
+    <PackageReference Include="Xamarin.AndroidX.Lifecycle.Process" Version="2.10.0" />
+
+    <!-- Explicitly pin AndroidX Fragment packages -->
+    <PackageReference Include="Xamarin.AndroidX.Fragment" Version="1.8.9" />
+    <PackageReference Include="Xamarin.AndroidX.Fragment.Ktx" Version="1.8.9" />
 
     <!-- Explicitly pin AndroidX SavedState -->
     <PackageReference Include="Xamarin.AndroidX.SavedState" Version="1.3.1.1" ExcludeAssets="none" />
-
-    <!-- Exclude SavedState KTX transitive dependency to avoid duplicate ViewKt class -->
-    <PackageReference Include="Xamarin.AndroidX.SavedState.SavedState.Ktx" Version="1.2.1.17" ExcludeAssets="all" PrivateAssets="all" />
     <PackageReference Include="Xamarin.FFImageLoading" Version="2.4.11.982" />
    
     <!-- Google Play Services -->
-    <PackageReference Include="Xamarin.GooglePlayServices.Maps" Version="119.0.0.3" />
-    <PackageReference Include="Xamarin.GooglePlayServices.Location" Version="121.0.1.6" />
+    <PackageReference Include="Xamarin.GooglePlayServices.Maps" Version="119.2.0.3" />
+    <PackageReference Include="Xamarin.GooglePlayServices.Location" Version="121.3.0.7" />
 
     <!-- Google Material Design -->
     <PackageReference Include="Xamarin.Google.Android.Material" Version="1.12.0.4" />
