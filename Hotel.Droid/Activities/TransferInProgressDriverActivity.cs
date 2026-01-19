@@ -315,7 +315,7 @@ namespace Hotel.Droid.Activities
 					//if the client's location has not updated or is null after one minute show message - options "keep waiting the client.." - cancel!
 					if (this.clientLatestLocation == null || ((DroidUtils.GetCurrentLocalDateTime() - this.clientLatestLocation.LatestUpdate).TotalMinutes >= 1))
 					{
-						Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+						MainThread.BeginInvokeOnMainThread(() =>
 						{
 							transferRequestNoClientResponseElapsedTime += 1;
 
@@ -647,7 +647,7 @@ namespace Hotel.Droid.Activities
 			{
 				httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 
-				string serverAPIToken = await Xamarin.Essentials.SecureStorage.GetAsync("ServerAPIToken");
+				string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
 				httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
 
 				string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();

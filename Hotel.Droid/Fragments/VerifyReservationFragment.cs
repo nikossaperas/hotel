@@ -1,29 +1,24 @@
-using System;
-using System.Collections.Generic;
-using System.Net.Http;
-using System.Threading.Tasks;
 using Android.Content;
 using Android.OS;
 using Android.Views;
-using Android.Widget;
 using AndroidX.AppCompat.Widget;
 using AndroidX.CardView.Widget;
-using AndroidX.Fragment.App;
 using Framework.Models;
 using Google.Android.Material.FloatingActionButton;
 using Google.Android.Material.Snackbar;
 using Hotel.Droid.Helpers;
 using Microsoft.AppCenter.Crashes;
-using ZXing.Mobile;
 using Framework.Helpers;
 using Hotel.Droid.Activities;
 using Hotel.Droid.Services;
-using ZXing;
 using Hotel.Droid.CustomViews;
 using Framework.Common;
 using Android.Text;
-using System.Linq;
+using Android.Gms.Tasks;
+using Xamarin.Google.MLKit.Vision.Barcode.Common;
+using Xamarin.Google.MLKit.Vision.CodeScanner;
 using Fragment = AndroidX.Fragment.App.Fragment;
+using Task = System.Threading.Tasks.Task;
 
 namespace Hotel.Droid.Fragments
 {
@@ -148,25 +143,26 @@ namespace Hotel.Droid.Fragments
             if (status != PermissionStatus.Granted)
                 return;
 
-            MobileBarcodeScanner scanner = new MobileBarcodeScanner();
-            //Tell our scanner to use the default overlay
-            scanner.UseCustomOverlay = false;
+            var options = new GmsBarcodeScannerOptions.Builder()
+                .SetBarcodeFormats(Barcode.FormatQrCode)
+                .EnableAutoZoom()
+                .Build();
 
-            //We can customize the top and bottom text of the default overlay
-            scanner.TopText = "Hold the camera up to the barcode\nAbout 6 inches away";
-            scanner.BottomText = "Wait for the barcode to automatically scan!";
+            // Get scanner client
+            var scanner = GmsBarcodeScanning.GetClient(this.Activity, options);
 
-            ZXing.Result result = await scanner.Scan();
-
-            if (result != null)
+            // Start scan and await result
+            var barcode = await ScanAsync(scanner);
+            
+            if (barcode != null)
             {
                 string reservationCode = null;
-                DroidUtils.GetQueryStringDictionaryFromURL(result.Text)?.TryGetValue("uniqueId", out reservationCode);
+                DroidUtils.GetQueryStringDictionaryFromURL(barcode.RawValue)?.TryGetValue("uniqueId", out reservationCode);
                 if (!string.IsNullOrEmpty(reservationCode?.Trim()))
                 {
                     this.submitProgress.Visibility = ViewStates.Visible;
                     //Verify the Reservation
-                    await Task.Run(async () =>
+                    await Task.Run(action: async () =>
                     {
                         Tuple<bool, string> verifyReservartionResult = await VerifyReservation(reservationCode.Trim(), HotelApplication.Instance.InstallationId);
                         await MainThread.InvokeOnMainThreadAsync(() =>
@@ -182,6 +178,27 @@ namespace Hotel.Droid.Fragments
             }
         }
 
+        private Task<Barcode?> ScanAsync(IGmsBarcodeScanner scanner)
+        {
+            var tcs = new TaskCompletionSource<Barcode?>();
+
+            scanner.StartScan()
+                .AddOnSuccessListener(new OnBarCodeSuccessListener(barcode => 
+                {
+                    tcs.TrySetResult(barcode);
+                }))
+                .AddOnFailureListener(new OnBarCodeFailureListener(ex => 
+                {
+                    tcs.TrySetException(new Exception(ex.Message));
+                }))
+                .AddOnCanceledListener(new OnBarCodeCanceledListener(() => 
+                {
+                    tcs.TrySetCanceled();
+                }));
+
+            return tcs.Task;
+        }
+        
         private async void LogOutButton_Click(object sender, EventArgs e)
         {
             string message;
@@ -831,6 +848,52 @@ namespace Hotel.Droid.Fragments
                     filters.Remove(existingMaxLengthFilter);
                     _editText.SetFilters(filters.ToArray());
                 }
+            }
+        }
+        
+        // Helper classes for Google Task callbacks
+        public class OnBarCodeSuccessListener : Java.Lang.Object, IOnSuccessListener
+        {
+            private readonly Action<Barcode> _onSuccess;
+
+            public OnBarCodeSuccessListener(Action<Barcode> onSuccess)
+            {
+                _onSuccess = onSuccess;
+            }
+
+            public void OnSuccess(Java.Lang.Object result)
+            {
+                _onSuccess?.Invoke((Barcode)result);
+            }
+        }
+
+        public class OnBarCodeFailureListener : Java.Lang.Object, IOnFailureListener
+        {
+            private readonly Action<Java.Lang.Exception> _onFailure;
+
+            public OnBarCodeFailureListener(Action<Java.Lang.Exception> onFailure)
+            {
+                _onFailure = onFailure;
+            }
+
+            public void OnFailure(Java.Lang.Exception e)
+            {
+                _onFailure?.Invoke(e);
+            }
+        }
+
+        public class OnBarCodeCanceledListener : Java.Lang.Object, IOnCanceledListener
+        {
+            private readonly Action _onCanceled;
+
+            public OnBarCodeCanceledListener(Action onCanceled)
+            {
+                _onCanceled = onCanceled;
+            }
+
+            public void OnCanceled()
+            {
+                _onCanceled?.Invoke();
             }
         }
     }

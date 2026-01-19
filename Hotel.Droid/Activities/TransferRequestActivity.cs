@@ -818,7 +818,7 @@ namespace Hotel.Droid.Activities
 
         public void EvaluateTransferRequestCost(int passengers, int laguage)
         {
-            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+            MainThread.BeginInvokeOnMainThread(() =>
             {
                 EnableProgressBar();
             });
@@ -865,7 +865,7 @@ namespace Hotel.Droid.Activities
 
                 if (!string.IsNullOrEmpty(this.transferRequestCost))
                 {
-                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                    MainThread.BeginInvokeOnMainThread(() =>
                     {
                         SetText(this.pickUpAddress, this.destinationAddress, $"Cost \n {this.transferRequestCost} �");
                         DisableProgressBar();
@@ -874,7 +874,7 @@ namespace Hotel.Droid.Activities
                 }
                 else
                 {
-                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                    MainThread.BeginInvokeOnMainThread(() =>
                     {
                         DisableProgressBar();
                         DisableButton();

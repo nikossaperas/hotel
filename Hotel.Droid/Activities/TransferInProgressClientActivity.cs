@@ -134,7 +134,7 @@ namespace Hotel.Droid.Activities
 				}
 				else
 				{
-					Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(async () =>
+					MainThread.BeginInvokeOnMainThread(async () =>
 					{
 						await CheckGPSPermission();
 					});
@@ -299,12 +299,12 @@ namespace Hotel.Droid.Activities
 
 		private async Task CheckGPSPermission()
 		{
-			Xamarin.Essentials.PermissionStatus locationAlways = await Xamarin.Essentials.Permissions.CheckStatusAsync<Xamarin.Essentials.Permissions.LocationAlways>();
-			Xamarin.Essentials.PermissionStatus locationWhenInUse = await Xamarin.Essentials.Permissions.CheckStatusAsync<Xamarin.Essentials.Permissions.LocationWhenInUse>();
-			if (!(locationAlways == Xamarin.Essentials.PermissionStatus.Granted || locationWhenInUse == Xamarin.Essentials.PermissionStatus.Granted))
+			PermissionStatus locationAlways = await Permissions.CheckStatusAsync<Permissions.LocationAlways>();
+			 PermissionStatus locationWhenInUse = await Permissions.CheckStatusAsync<Permissions.LocationWhenInUse>();
+			if (!(locationAlways == PermissionStatus.Granted || locationWhenInUse == PermissionStatus.Granted))
 			{
-				Xamarin.Essentials.PermissionStatus status = await Xamarin.Essentials.Permissions.RequestAsync<Xamarin.Essentials.Permissions.LocationWhenInUse>();
-				if (status != Xamarin.Essentials.PermissionStatus.Granted)
+				PermissionStatus status = await Permissions.RequestAsync<Permissions.LocationWhenInUse>();
+				if (status != PermissionStatus.Granted)
 				{
 					UIHelper.ShowSnackBar(this, GetString(Resource.String.no_gps_permission_message), Snackbar.LengthLong);
 				}
@@ -357,7 +357,7 @@ namespace Hotel.Droid.Activities
 					//if the driver's location has not updated or is null after one minute show message - options "keep waiting the driver.." - cancel!
 					if (this.driverLatestLocation == null || ((DroidUtils.GetCurrentLocalDateTime() - this.driverLatestLocation.LatestUpdate).TotalMinutes >= 1))
 					{
-						Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+						MainThread.BeginInvokeOnMainThread(() =>
 						{
 							transferRequestNoDriverResponseElapsedTime += 1;
 
@@ -679,7 +679,7 @@ namespace Hotel.Droid.Activities
 			{
 				    httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 								 
-					string serverAPIToken = await Xamarin.Essentials.SecureStorage.GetAsync("ServerAPIToken");
+					string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
 					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
 
 					string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();

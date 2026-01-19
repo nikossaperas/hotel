@@ -111,7 +111,7 @@ namespace Hotel.Droid.Activities
             this.orderItemsRecycler.SetAdapter(new MealRequestBasketAdapter(ServicesProvider.MealRequestBasket.GetBasketItems()));
             this.orderItemsRecycler.GetAdapter().NotifyDataSetChanged();
 
-            this.orderTotalTextView.Text = $"Total  {ServicesProvider.MealRequestBasket.GetBasketTotal()} €";
+            this.orderTotalTextView.Text = $"Total  {ServicesProvider.MealRequestBasket.GetBasketTotal()} ï¿½";
 
             this.orderSubmitProgressBar.Visibility = ViewStates.Gone;
 
@@ -141,7 +141,7 @@ namespace Hotel.Droid.Activities
                 this.orderItemsRecycler.SetAdapter(new MealRequestBasketAdapter(ServicesProvider.MealRequestBasket.GetBasketItems()));
                 this.orderItemsRecycler.GetAdapter().NotifyDataSetChanged();
 
-                this.orderTotalTextView.Text = $"Total  {ServicesProvider.MealRequestBasket.GetBasketTotal()} €";
+                this.orderTotalTextView.Text = $"Total  {ServicesProvider.MealRequestBasket.GetBasketTotal()} ï¿½";
             }
         }
 
@@ -320,7 +320,7 @@ namespace Hotel.Droid.Activities
 
                     bool keepWaiting = minutes < 3;
 
-                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                    MainThread.BeginInvokeOnMainThread(() =>
                     {
                         string minutesString = string.Empty;
 

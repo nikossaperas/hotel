@@ -88,7 +88,7 @@ namespace Hotel.Droid.Activities
 
                     if (turinACOff.IsSuccessStatusCode)
                     {
-                        await Xamarin.Essentials.MainThread.InvokeOnMainThreadAsync(() =>
+                        await MainThread.InvokeOnMainThreadAsync(() =>
                         {
                             var messageSnackBar = UIHelper.GetSnackBar(this.ParentView, "Powered Off", Snackbar.LengthShort);
                             messageSnackBar.Show();
@@ -122,7 +122,7 @@ namespace Hotel.Droid.Activities
 
                     if (turinACOn.IsSuccessStatusCode)
                     {
-                        await Xamarin.Essentials.MainThread.InvokeOnMainThreadAsync(() =>
+                        await MainThread.InvokeOnMainThreadAsync(() =>
                         {
                             var messageSnackBar = UIHelper.GetSnackBar(this.ParentView, "Powered On", Snackbar.LengthShort);
                             messageSnackBar.Show();

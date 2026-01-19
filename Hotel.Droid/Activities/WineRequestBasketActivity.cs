@@ -123,7 +123,7 @@ namespace Hotel.Droid.Activities
                 this.WineRequestRecycler.SetAdapter(new WineRequestBasketAdapter(ServicesProvider.WineRequestBasket.GetBasketItems().Select(b => b.Clone()).ToList()));
                 this.WineRequestRecycler.GetAdapter().NotifyDataSetChanged();
 
-                this.OrderTotalTextView.Text = $"Total {Utils.MoneyDecimalToString(ServicesProvider.WineRequestBasket.GetBasketTotal())} €";
+                this.OrderTotalTextView.Text = $"Total {Utils.MoneyDecimalToString(ServicesProvider.WineRequestBasket.GetBasketTotal())} ï¿½";
             }
         }
 
@@ -159,7 +159,7 @@ namespace Hotel.Droid.Activities
             this.WineRequestRecycler.SetAdapter(new WineRequestBasketAdapter(ServicesProvider.WineRequestBasket.GetBasketItems().Select(b => b.Clone()).ToList()));
             this.WineRequestRecycler.GetAdapter().NotifyDataSetChanged();
 
-            this.OrderTotalTextView.Text = $"Total {Utils.MoneyDecimalToString(ServicesProvider.WineRequestBasket.GetBasketTotal())} €";
+            this.OrderTotalTextView.Text = $"Total {Utils.MoneyDecimalToString(ServicesProvider.WineRequestBasket.GetBasketTotal())} ï¿½";
         }
 
         public void DisposeSubscriptions()
@@ -384,7 +384,7 @@ namespace Hotel.Droid.Activities
 
                     bool keepWaiting = minutes < 3;
 
-                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                    MainThread.BeginInvokeOnMainThread(() =>
                     {
                         string minutesString = string.Empty;
 
