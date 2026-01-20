@@ -878,7 +878,7 @@ namespace Hotel.Droid.Fragments
 
             public void OnFailure(Java.Lang.Exception e)
             {
-                _onFailure?.Invoke(e);
+                //_onFailure?.Invoke(e);
             }
         }
 
@@ -893,7 +893,7 @@ namespace Hotel.Droid.Fragments
 
             public void OnCanceled()
             {
-                _onCanceled?.Invoke();
+                //_onCanceled?.Invoke();
             }
         }
     }
