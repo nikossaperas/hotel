@@ -25,7 +25,8 @@ namespace Api.Services.Quartz
             try
             {
                 ISmartRoomService smartRoomService = this.ChildLifeTimeScope.Resolve<ISmartRoomService>();
-                await smartRoomService.VerifyLoginSessions();
+                //TODO: This was to verify that a user on some room and with a session id(declared in config) is loged on the Broadlink device that was used to controll the aircondition. 
+                //await smartRoomService.VerifyLoginSessions();
             }
             catch (Exception ex)
             {
