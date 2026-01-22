@@ -8,6 +8,8 @@
     <ApplicationId>com.realtimemechanics.Hotel.Droid</ApplicationId>
     <ApplicationVersion>1</ApplicationVersion>
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <!-- Ensure the manifest merger uses a modern heap size if needed -->
+    <AndroidPackageJavaMaxHeapSize>1G</AndroidPackageJavaMaxHeapSize>
     <!-- Disable AOT to avoid compatibility issues with legacy packages -->
     <RunAOTCompilation>false</RunAOTCompilation>
   </PropertyGroup>
