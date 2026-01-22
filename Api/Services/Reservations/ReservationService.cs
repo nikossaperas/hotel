@@ -1,8 +1,6 @@
 ﻿using Api.Configuration;
 using Api.Interfaces;
-using Api.Services.PMS;
 using Dapper;
-using EllipticCurve.Utils;
 using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
@@ -13,8 +11,6 @@ using PdfLibCore;
 using PdfLibCore.Enums;
 using PdfSharpCore;
 using PdfSharpCore.Drawing;
-using PdfSharpCore.Pdf;
-using SixLabors.ImageSharp.Formats;
 using SixLabors.ImageSharp.Formats.Png;
 using SixLabors.ImageSharp.Processing;
 using System;

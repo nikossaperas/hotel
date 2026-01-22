@@ -12,7 +12,7 @@ namespace Api.Configuration
 
         public StripeSettings StripeSettings { get; set; }
 
-        public SendGridSettings SendGridSettings { get; set; }
+        public MailjetSettings MailjetSettings { get; set; }
 
         public AzureNotificationsHubSettings AzureNotificationsHubSettings { get; set; }
 
@@ -34,7 +34,7 @@ namespace Api.Configuration
             this.AzureNotificationsHubSettings = new AzureNotificationsHubSettings();
             this.NotificationResources = new NotificationResources();
             this.FirebaseSettings = new FirebaseSettings();
-            this.SendGridSettings = new SendGridSettings();
+            this.MailjetSettings = new MailjetSettings();
             this.PmsSettings = new PMSSettings();
             this.CostEvaluationSettings = new CostEvaluationSettings();
             this.SmartRoomSettings = new SmartRoomSettings();
@@ -132,11 +132,11 @@ namespace Api.Configuration
         public string StripePrivateToken { get; set; }
     }
 
-    public class SendGridSettings
+    public class MailjetSettings
     {
-        public string ApiKey { get; set; }
-
-        public string PostUrl { get; set; }
+        public string APIKey { get; set; }
+        public string SECRETKey { get; set; }
+        public string POSTUrl { get; set; } 
     }
 
     public class ConnectionStrings

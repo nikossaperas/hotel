@@ -289,6 +289,53 @@ namespace Api.Services.HttpRequest
 
             return operationResult;
         }
+
+        public async Task<bool> PostContentAsyncWithBasicAuth(string url, string jsonValue, string basicAuthValue)
+        {
+            HttpClient httpClient = new HttpClient();
+            bool operationResult = false;
+
+            try
+            {
+                await this.PollyService.RetryControl<Exception>(async (context) =>
+                {
+                    HttpRequestMessage request = new HttpRequestMessage(new HttpMethod(HTTPMethod.POST.ToString()), url);
+
+                    request.Content = new StringContent(jsonValue, Encoding.UTF8, "application/json");  
+
+                    if (!string.IsNullOrEmpty(basicAuthValue))
+                        httpClient.DefaultRequestHeaders.Authorization =  new AuthenticationHeaderValue("Basic", basicAuthValue);
+
+                    HttpResponseMessage resultsResponse = await httpClient.SendAsync(request);
+
+                    if (!resultsResponse.IsSuccessStatusCode)
+                    {
+                        var errorBody = await resultsResponse.Content.ReadAsStringAsync();
+                        this.Logger.LogError($"Post to failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}-{errorBody}");
+                        operationResult = false;
+                    }
+                    else
+                    {
+                        operationResult = true;
+                    }
+
+                }, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
+                {
+                    operationResult = false;
+                    return Task.CompletedTask;
+                });
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogError(ex, ex.Message);
+            }
+            finally
+            {
+                httpClient.Dispose();
+            }
+
+            return operationResult;
+        }
     }
 
     public enum HTTPMethod

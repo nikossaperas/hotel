@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Net.Http;
 using System.Threading.Tasks;
 
 namespace Api.Interfaces
@@ -11,5 +12,6 @@ namespace Api.Interfaces
         Task<bool> PostJsonAsyncWithBearerToken(string url, string jsonValue, string authenticationBearerToken);
         Task<string> PostJsonAsync(string url, string jsonValue, string accessToken = null);
         Task<string> PostContnetAsync(string url, string textValue, string contentType, Dictionary<string, string> headers, string accessToken = null);
+        Task<bool> PostContentAsyncWithBasicAuth(string url, string jsonValue, string basicAuthValue);
     }
 }
