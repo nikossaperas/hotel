@@ -1,14 +1,16 @@
 ﻿using System;
 using System.IO;
-using System.Linq;
 using System.Threading.Tasks;
 using Api.Interfaces;
-using Api.Services.Reservations;
 using Framework.Models;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.Extensions.Logging;
-using SixLabors.ImageSharp;
+using Framework.Helpers;
+using System.Drawing;
+using System.Drawing.Imaging;
+using ZXing;
+using ZXing.QrCode;
+using ZXing.Rendering;
 
 namespace Api.Services.Tablet
 {
@@ -74,6 +76,11 @@ namespace Api.Services.Tablet
             }
         }
 
+        public async Task<byte[]> GetRoomQRCodeImage(string roomCode)
+        {
+            return await GetQRCodeImageForRoomCode(roomCode);
+        }
+        
         private int GetImagesCount()
         {
             string contentRootPath = WebHostEnvironment.ContentRootPath;
@@ -94,7 +101,7 @@ namespace Api.Services.Tablet
             return result;
         }
 
-        private async Task<byte[]> GetQRCodeImageForRoomCode(string roomCode)
+        private int GetRoomNumber(string roomCode)
         {
             //Room Code will be consisted of 3 parts. The first two must be even and will be dived by 2 before evaluated in the Sum.
             //The 3rd part can be even or odd and will not be divided.
@@ -114,15 +121,89 @@ namespace Api.Services.Tablet
                 else
                     roomNumber += int.Parse(parts[i]);
             }
+            
+            return roomNumber;
+        }
+        
+        private async Task<byte[]> GetQRCodeImageForRoomCode(string roomCode)
+        {
+            var roomNumber = this.GetRoomNumber(roomCode);
+            
+            byte[] image =  GetQRCodeForRoomInfoAsImage(roomNumber);
 
-            Reservation currentReservation = (await this.ReservationService.GetCurrentReservationsForRoomNumber(roomNumber.ToString())).FirstOrDefault();
+           return await Task.FromResult(image);
+        }
 
-            if (string.IsNullOrEmpty(currentReservation?.ReservationCode))
-                throw new InvalidOperationException($"{nameof(TabletService)} - Reservation for room code {roomCode} not found");
+        private byte[] GetQRCodeForRoomInfoAsImage(int roomNumber)
+        {
+            try
+            {
+                string contentRootPath = this.WebHostEnvironment.ContentRootPath;
+                string pathToQRCodes = contentRootPath + "\\Images\\QRCodes";
+                string QRCodesfilepath = pathToQRCodes + $"\\{roomNumber}.png";
 
-            byte[] image = this.ReservationService.GetQRCodeForReservationInfoAsImage(currentReservation?.ReservationCode);
+                if (!System.IO.File.Exists(QRCodesfilepath))
+                {
+                    GenerateQRCodeForRoomNumber(roomNumber);
+                }
 
-            return image;
+                byte[] imageBytes = System.IO.File.ReadAllBytes(QRCodesfilepath);
+
+                return imageBytes;
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogError(ex, ex.Message);
+                return null;
+            }
+        }
+        
+        private void GenerateQRCodeForRoomNumber(int roomNumber)
+        {
+            string contentRootPath = this.WebHostEnvironment.ContentRootPath;
+            string pathToQRCodes = contentRootPath + "\\Images\\QRCodes";
+            string QRCodesfilepath = pathToQRCodes + $"\\{roomNumber}.png";
+
+            if (System.IO.File.Exists(QRCodesfilepath))
+                return;
+
+            QrCodeEncodingOptions options = new QrCodeEncodingOptions
+            {
+                DisableECI = true,
+                CharacterSet = "UTF-8",
+                Width = 250,
+                Height = 250,
+            };
+
+            BarcodeWriterPixelData qr = new BarcodeWriterPixelData { Options = options, Format = BarcodeFormat.QR_CODE };
+
+            string qrCodeUrlText = Utils.GetPlatformSelectorPathForRoomNumber(roomNumber.ToString());
+
+            PixelData pixelData = qr.Write(qrCodeUrlText);
+
+            #warning this does not work on Mac or Linux, it's a windows only solution - Use ImageSharp instead
+            //https://stackoverflow.com/questions/63593258/can-not-use-system-drawing-bitmap-on-mac-system-platformnotsupportedexception
+            using (Bitmap bitmap = new Bitmap(pixelData.Width, pixelData.Height, PixelFormat.Format32bppRgb))
+            {
+                using (MemoryStream ms = new MemoryStream())
+                {
+                    // lock the data area for fast access
+                    BitmapData bitmapData = bitmap.LockBits(new Rectangle(0, 0, pixelData.Width, pixelData.Height), ImageLockMode.WriteOnly, PixelFormat.Format32bppRgb);
+                    try
+                    {
+                        // we assume that the row stride of the bitmap is aligned to 4 byte multiplied by the width of the image
+                        System.Runtime.InteropServices.Marshal.Copy(pixelData.Pixels, 0, bitmapData.Scan0, pixelData.Pixels.Length);
+                    }
+                    finally
+                    {
+                        bitmap.UnlockBits(bitmapData);
+                    }
+                    // save to stream as PNG
+                    bitmap.Save(ms, ImageFormat.Png);
+
+                    bitmap.Save(QRCodesfilepath, ImageFormat.Png);
+                }
+            }
         }
     }
 }

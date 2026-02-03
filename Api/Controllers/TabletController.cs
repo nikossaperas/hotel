@@ -33,6 +33,21 @@ namespace Api.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError);
             }
         }
+
+        [HttpGet]
+        [Route("GetRoomQRCodeImage/{roomCode}.png")]
+        public async Task<IActionResult> GetRoomQRCodeImage(string roomCode)
+        {
+            try
+            {
+                byte[] image = await TabletService.GetRoomQRCodeImage(roomCode);
+
+                return File(image, "image/png", $"{roomCode}.png");
+            }
+            catch (Exception)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError);
+            }
+        }
     }
 }
-

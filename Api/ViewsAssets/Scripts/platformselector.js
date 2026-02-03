@@ -144,25 +144,43 @@ function CopyUniqueIdForiOSToClipboard() {
 
 function CopyTextToClipboard(text) {
 
-	try {
-		//createTextArea
-		var textArea = document.createElement('textArea');
-		textArea.value = text;
-		document.body.appendChild(textArea);
-	
-		//SelectText
-		var range = document.createRange();
-		range.selectNodeContents(textArea);
-		var selection = window.getSelection();
-		selection.removeAllRanges();
-		selection.addRange(range);
-		textArea.setSelectionRange(0, 999999);
+	if (!navigator.clipboard) 
+	{
+		try {
+			//createTextArea
+			var textArea = document.createElement('textArea');
+			textArea.value = text;
+			document.body.appendChild(textArea);
 
-		//copyToClipboard
-		document.execCommand('copy');
-		document.body.removeChild(textArea);
+			//SelectText
+			var range = document.createRange();
+			range.selectNodeContents(textArea);
+			var selection = window.getSelection();
+			selection.removeAllRanges();
+			selection.addRange(range);
+			textArea.setSelectionRange(0, 999999);
 
-	} catch (exception) {
+			//copyToClipboard
+			document.execCommand('copy');
+			document.body.removeChild(textArea);
 
+		} catch (exception) {
+
+		}
+	}
+	else{
+		try{
+
+			navigator.clipboard.writeText(text)
+				.then(() => {
+					//console.log('Text copied to clipboard');
+				})
+				.catch(err => {
+					//console.error('Failed to copy text: ', err);
+				});			
+		}
+		catch(exception) {	
+			
+		}		
 	}
 }

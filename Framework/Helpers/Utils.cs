@@ -34,6 +34,11 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/PlatformSelector?uniqueId={reservationId}";
 		}
 
+		public static string GetPlatformSelectorPathForRoomNumber(string roomNumber)
+		{
+			return $"https://{Constants.ApplicationDomain}/PlatformSelectorForRoomNumber?roomNumber={roomNumber}";
+		}
+		
 		public static DateTime GetCurrentLocalDateTime()
 		{
 			TimeZoneInfo tzi = GetGreeceTimeZoneInfo();

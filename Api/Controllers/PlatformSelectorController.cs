@@ -4,7 +4,7 @@ namespace Api.Controllers
 {
 	[Route("[controller]")]
 	public class PlatformSelectorController : Controller
-	{
+	{ 
 		[HttpGet]
 		public IActionResult PlatformSelector()
 		{

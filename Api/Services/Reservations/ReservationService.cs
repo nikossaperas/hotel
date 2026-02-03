@@ -69,7 +69,7 @@ namespace Api.Services.Reservations
 
 				reservation.ReservationCode = reservationCode;
 
-				GenerateQRCode(reservationCode);
+				GenerateQRCodeForReservation(reservationCode);
 
 				await AddReservation(reservation);
 
@@ -106,7 +106,7 @@ namespace Api.Services.Reservations
 						if (isResercationDuplicate)
 							continue;
 
-						GenerateQRCode(reservation.ReservationCode);
+						GenerateQRCodeForReservation(reservation.ReservationCode);
 						await AddReservation(reservation);
 
 						if (!string.IsNullOrEmpty(reservation.EMail) && sendEmail)
@@ -612,7 +612,7 @@ namespace Api.Services.Reservations
 
 				if (!System.IO.File.Exists(QRCodesfilepath))
 				{
-					GenerateQRCode(reservation.ReservationCode);
+					GenerateQRCodeForReservation(reservation.ReservationCode);
 				}
 
 				byte[] pdfFile = GetPdfByteArray(reservation.ReservationCode);
@@ -772,7 +772,7 @@ namespace Api.Services.Reservations
 
                 if (!System.IO.File.Exists(QRCodesfilepath))
                 {
-                    GenerateQRCode(reservationCode);
+                    GenerateQRCodeForReservation(reservationCode);
                 }
 
                 var bytes = GetPdfByteArrayForTablet(reservationCode);
@@ -810,7 +810,7 @@ namespace Api.Services.Reservations
 			}
         }
 
-		private void GenerateQRCode(string reservationCode)
+		private void GenerateQRCodeForReservation(string reservationCode)
 		{
 			string contentRootPath = this.WebHostEnvironment.ContentRootPath;
 			string pathToQRCodes = contentRootPath + "\\Images\\QRCodes";
